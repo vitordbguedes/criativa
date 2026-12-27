@@ -12,7 +12,10 @@ function loop(id: string): string {
   const points = Array.from({ length: 15 }, (_, i) => {
     const angle = start + (i / 12.6) * Math.PI * 2;
     const drift = i * 0.22;
-    return [50 + Math.cos(angle) * (47 + jitter(i) * 0.5 - drift), 50 + Math.sin(angle) * (46 + jitter(i + 20) * 0.6 - drift)];
+    return [
+      50 + Math.cos(angle) * (47 + jitter(i) * 0.5 - drift),
+      50 + Math.sin(angle) * (46 + jitter(i + 20) * 0.6 - drift),
+    ];
   }) as [number, number][];
   let path = `M${fixed(points[0] as [number, number])}`;
   for (let i = 1; i < points.length - 1; i++) {

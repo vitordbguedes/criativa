@@ -22,7 +22,12 @@ export function Sheet({ ui, frames, onOpen, onMark, reason }: Props) {
   function move(event: KeyboardEvent, index: number) {
     const frame = frames[index];
     if (!frame) return;
-    const steps: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: frames.length - 1 - index };
+    const steps: Record<string, number> = {
+      ArrowRight: 1,
+      ArrowLeft: -1,
+      Home: -index,
+      End: frames.length - 1 - index,
+    };
     const key = event.key.toLowerCase();
     if (event.key in steps) focus(index + (steps[event.key] as number));
     else if (event.key === "ArrowDown" || event.key === "ArrowUp") focus(nextRow(index, event.key === "ArrowDown"));
@@ -80,7 +85,13 @@ export function Sheet({ ui, frames, onOpen, onMark, reason }: Props) {
                 onFocus={() => setAt(i)}
                 onPointerEnter={() => setAt(i)}
               >
-                <img src={photoUrl(photo.id, "small")} alt="" width={photo.width} height={photo.height} decoding="async" />
+                <img
+                  src={photoUrl(photo.id, "small")}
+                  alt=""
+                  width={photo.width}
+                  height={photo.height}
+                  decoding="async"
+                />
                 {choice && <Circle id={photo.id} own={choice === "yes"} />}
               </button>
               <div className="edge">

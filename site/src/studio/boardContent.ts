@@ -1,7 +1,7 @@
 import { type BoardSwatch, boardPalette, collage, type Direction, type Lang } from "@criativa/motor";
 import type { Notes } from "../data/notes.ts";
 import type { Ui } from "../i18n/ui.ts";
-import { describe } from "./explain.ts";
+import { directionLine } from "./explain.ts";
 import type { Frame } from "./view.ts";
 
 /** Área das fotos na prancha, na proporção do arquivo de 1920 por 1080. */
@@ -36,7 +36,7 @@ export function boardContent(
   return {
     frames: chosen,
     boxes: collage(ratios, PHOTO_AREA.width, PHOTO_AREA.height, PHOTO_AREA.gap),
-    direction: describe(ui, direction),
+    direction: directionLine(ui, direction),
     subjects: direction.subjects.map(({ word }) => label(word)),
     avoid: [...(direction.noPeople ? [ui.noPeople] : []), ...direction.avoid.map(({ word }) => label(word))],
     palette: chosen.length ? boardPalette(chosen.map((frame) => frame.photo)) : [],
@@ -71,7 +71,9 @@ export function boardText(ui: Ui, lang: Lang, board: BoardContent): string {
     block(ui.avoid, board.care),
     block(
       ui.credits,
-      board.frames.map(({ photo, alt }) => `${alt} ${ui.credit.replace("{author}", photo.credit.author)}. ${photo.credit.source}`),
+      board.frames.map(
+        ({ photo, alt }) => `${alt} ${ui.credit.replace("{author}", photo.credit.author)}. ${photo.credit.source}`,
+      ),
     ),
   ]
     .filter(Boolean)

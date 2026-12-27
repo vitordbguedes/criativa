@@ -41,5 +41,5 @@ export function index(links: Record<string, Record<number, number>>, lang: "pt" 
         .join("")}`,
     ]),
   );
-  return new WordIndex({ lang, photos: 100, words });
+  return new WordIndex({ lang, photos: 100, words, spelling: {} });
 }
