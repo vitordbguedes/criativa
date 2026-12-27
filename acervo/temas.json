@@ -1,0 +1,54 @@
+{
+  "noite": {
+    "rotulos": ["Night", "Neon", "Neon sign", "Street", "City", "Metropolitan area", "Traffic", "Downtown", "Skyline", "Cityscape", "Street light", "Midnight", "Darkness", "Dusk", "Alley", "Nightclub"],
+    "frases": ["a city street at night with neon light and wet asphalt", "light trails of traffic at night", "a dark urban alley lit by a street lamp", "city skyline at night", "a lonely figure walking in the city at night"]
+  },
+  "corpo": {
+    "rotulos": ["Running", "Athlete", "Jogging", "Marathon", "Long-distance running", "Cycling", "Sprint", "Jumping", "Skateboarding", "Swimming", "Skateboard", "Bicycle", "Track and field athletics", "Athletics", "Gymnastics", "Ultramarathon", "Half marathon", "Exercise", "Physical fitness", "Dance", "Ballet", "Surfing", "Climbing"],
+    "frases": ["a runner in motion blur", "the legs of a runner on the road", "silhouette of a person jumping", "a dancer frozen in mid air", "a cyclist speeding with panning blur", "a swimmer under water"]
+  },
+  "bebida": {
+    "rotulos": ["Drink", "Iced coffee", "Juice", "Smoothie", "Ice", "Drinking straw", "Ice cream", "Latte", "Milkshake", "Cocktail", "Lemonade", "Tea", "Espresso", "Cappuccino", "Frappé coffee", "Non-alcoholic beverage", "Fruit", "Watermelon", "Strawberry"],
+    "frases": ["an iced coffee in a tall glass", "a colorful cold drink with a straw", "bright fruit on a colored background", "a hand holding a cold drink in the sun", "coffee and milk swirling in a glass", "a melting ice cream"]
+  },
+  "verao": {
+    "rotulos": ["Beach", "Swimming pool", "Umbrella", "Sunglasses", "Vacation", "Sand", "Sun hat", "Flip-flops", "Leisure", "Hammock", "Surfing"],
+    "frases": ["colorful beach umbrellas from above", "a swimming pool with bright blue water", "summer afternoon at the beach", "friends jumping into the water", "sunglasses and bright summer light"]
+  },
+  "cuidado": {
+    "rotulos": ["Yoga", "Massage", "Pilates", "Walking", "Finger", "Barefoot", "Physical fitness", "Ballet", "Dance"],
+    "frases": ["two hands touching gently", "a person stretching in soft light", "a yoga pose by a window", "bare feet walking on the floor", "a hand resting on a shoulder", "an old person walking slowly in a park"]
+  },
+  "oficio": {
+    "rotulos": ["Bakery", "Sewing", "Blacksmith", "Carpenter", "Mechanic", "Workshop", "Market", "Marketplace", "Pottery", "Welding", "Baker", "Sewing machine", "Cooking", "Chef", "Factory", "Metalworking", "Butcher", "Potter's wheel", "Knitting", "Tool", "Hand tool", "Weaving", "Hairdresser", "Barber", "Fisherman"],
+    "frases": ["hands kneading bread dough", "hands sewing fabric on a machine", "a craftsman working in his workshop", "a mechanic fixing an engine", "tools hanging on a workshop wall", "a street market stall in the morning light", "hands shaping clay on a potter's wheel"]
+  },
+  "serra": {
+    "rotulos": ["Fog", "Mist", "Mountain", "Snow", "Winter", "Log cabin", "Forest", "Lake", "Frost", "Haze", "Mountain range", "Freezing", "Cottage", "Morning", "Valley", "Fell", "Alps", "Sunrise"],
+    "frases": ["minimal foggy landscape with empty space", "a cabin in the mountains in winter", "a lone tree in the snow", "misty forest in cold tones", "a calm lake at dawn", "layers of mountains in the haze"]
+  },
+  "arquitetura": {
+    "rotulos": ["Architecture", "Facade", "Concrete", "Stairs", "Skyscraper", "Ceiling", "Symmetry", "Brutalist architecture", "Daylighting", "Handrail", "Tower block", "Reflection", "Shadow", "Column", "Arch"],
+    "frases": ["minimal concrete architecture with hard shadows", "a spiral staircase from above", "geometric lines of a modern facade", "an empty corridor with light and shadow", "black and white architectural detail"]
+  },
+  "materia": {
+    "rotulos": ["Textile", "Pattern", "Sand", "Metal", "Paper", "Drop", "Ceramic", "Rust", "Wool", "Leather", "Smoke", "Feather", "Rock", "Wood"],
+    "frases": ["close up of fabric texture", "water drops on a surface", "wood grain texture", "smoke on a black background", "crumpled paper with side light", "sand dunes with sharp shadows", "rusty metal surface"]
+  },
+  "cor": {
+    "rotulos": ["Balloon", "Paint", "Umbrella", "Graffiti", "Mural", "Rainbow", "Petal", "Street art", "Kite", "Parachute", "Hot air balloon", "Candy"],
+    "frases": ["a brightly painted wall with one object", "colorful balloons against the sky", "bold color blocks", "colored powder and paint", "a single flower on a plain background"]
+  },
+  "palco": {
+    "rotulos": ["Concert", "Stage", "Crowd", "Festival", "Musician", "Guitar", "Audience", "Performance", "Fireworks", "Rock concert", "Music venue", "Disc jockey", "Drum", "Microphone", "Lighting", "Event"],
+    "frases": ["silhouettes of a crowd in front of stage lights", "raised hands at a concert", "a musician in backlight and smoke", "fireworks over a crowd", "a guitar player's hands on stage"]
+  },
+  "casa": {
+    "rotulos": ["Room", "Lamp", "Book", "Kitchen", "Houseplant", "Bed", "Bedroom", "Couch", "Desk", "Bookcase", "Flowerpot", "Candle", "Curtain", "Light fixture", "Shelf", "Vase", "Chair"],
+    "frases": ["a quiet room with window light", "a chair next to a window", "a plant in a pot against a white wall", "an unmade bed in morning light", "a lamp glowing in a dark room", "books on a wooden shelf"]
+  },
+  "cliche": {
+    "rotulos": ["Hospital", "Medical equipment", "Physician", "Syringe", "Laboratory", "Suit", "Businessperson", "Office supplies", "Office chair", "Medicine", "Medical", "Stethoscope", "Clinic", "Meeting", "Handshake", "Calculator", "Computer keyboard", "Conference hall", "Surgeon", "White-collar worker", "Operating theater"],
+    "frases": ["an empty hospital corridor", "a stethoscope", "a handshake between businessmen in suits", "an empty office with desks and computers", "a calculator and charts on a desk", "surgical gloves and medical instruments"]
+  }
+}

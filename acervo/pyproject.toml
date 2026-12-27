@@ -1,0 +1,13 @@
+[project]
+name = "criativa-acervo"
+version = "1.0.0"
+description = "Monta o acervo de fotos e o índice de palavras da crIAtiva"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
