@@ -1,0 +1,71 @@
+import { type Evidence, FORMATS, type Format, MAX_BRIEF } from "@criativa/motor";
+import type { Example } from "../data/examples.ts";
+import type { Ui } from "../i18n/ui.ts";
+import { segments } from "./view.ts";
+
+interface Props {
+  ui: Ui;
+  brief: string;
+  evidence: Evidence[];
+  format: Format | null;
+  examples: Example[];
+  example: string | null;
+  onBrief(text: string): void;
+  onFormat(format: Format | null): void;
+  onExample(example: Example): void;
+}
+
+export function Brief({ ui, brief, evidence, format, examples, example, onBrief, onFormat, onExample }: Props) {
+  return (
+    <div className="brief">
+      <label className="field" htmlFor="briefing">
+        {ui.brief}
+      </label>
+      <div className="paper">
+        {/* O texto marcado fica atrás de um campo transparente: a pessoa edita texto comum. */}
+        <div className="marked" aria-hidden="true">
+          {segments(brief, evidence).map((part, i) =>
+            part.mark ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: os trechos não têm identidade própria
+              <mark key={i} className={part.mark}>
+                {part.text}
+              </mark>
+            ) : (
+              part.text
+            ),
+          )}
+          {"\n"}
+        </div>
+        <textarea
+          id="briefing"
+          value={brief}
+          maxLength={MAX_BRIEF}
+          placeholder={ui.placeholder}
+          spellCheck={false}
+          onChange={(event) => onBrief(event.target.value)}
+        />
+      </div>
+      <div className="choices">
+        <fieldset>
+          <legend>{ui.examples}</legend>
+          {examples.map((item) => (
+            <button type="button" key={item.id} aria-pressed={item.id === example} onClick={() => onExample(item)}>
+              {item.name}
+            </button>
+          ))}
+        </fieldset>
+        <label className="format">
+          <span>{ui.format}</span>
+          <select value={format ?? ""} onChange={(event) => onFormat((event.target.value || null) as Format | null)}>
+            <option value="">{ui.anyFormat}</option>
+            {FORMATS.map((name) => (
+              <option key={name} value={name}>
+                {ui.formats[name]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </div>
+  );
+}

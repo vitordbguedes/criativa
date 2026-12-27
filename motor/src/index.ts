@@ -4,6 +4,7 @@ export * from "./crop.ts";
 export * from "./layout.ts";
 export * from "./learn.ts";
 export * from "./measure.ts";
+export * from "./pack.ts";
 export * from "./rank.ts";
 export * from "./reader.ts";
 export * from "./score.ts";

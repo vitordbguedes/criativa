@@ -1,0 +1,137 @@
+import {
+  type Account,
+  type Answer,
+  ask,
+  type Axis,
+  type CatalogPhoto,
+  type Direction,
+  type Evidence,
+  type Format,
+  type Lang,
+  learn,
+  type Mark,
+  rank,
+  readBrief,
+  type Vetoed,
+  type WordIndex,
+} from "@criativa/motor";
+
+/** Quantas fotos cabem na folha e quantas a crIAtiva já circula para a prancha. */
+export const SHEET_SIZE = 24;
+export const BOARD_SIZE = 6;
+/** Abaixo disto a melhor foto do acervo ainda é fraca para a palavra. */
+const COVERED = 0.5;
+
+export interface Catalog {
+  lang: Lang;
+  photos: CatalogPhoto[];
+  byId: ReadonlyMap<string, CatalogPhoto>;
+  words: WordIndex;
+  /** Descrição de cada foto no idioma da página. */
+  alt: Record<string, string>;
+}
+
+/** O que a pessoa fez. É tudo o que precisa ser guardado para refazer a folha. */
+export interface Input {
+  brief: string;
+  format: Format | null;
+  marks: Mark[];
+  answers: Answer[];
+  manual: Partial<Record<Axis, number>>;
+}
+
+export type Choice = "yes" | "suggested" | null;
+/** O vetor de semelhança só serve ao cálculo e não precisa chegar à tela. */
+export type ShownPhoto = Omit<CatalogPhoto, "embedding">;
+
+export interface Frame {
+  photo: ShownPhoto;
+  account: Account;
+  alt: string;
+  choice: Choice;
+}
+
+export interface View {
+  evidence: Evidence[];
+  /** Direção já ajustada pelas marcas, pelas respostas e pela mão. */
+  direction: Direction;
+  frames: Frame[];
+  vetoed: { photo: ShownPhoto; alt: string; because: string | null }[];
+  counts: { all: number; allowed: number; onSubject: number };
+  question: { axis: Axis; low: ShownPhoto; high: ShownPhoto } | null;
+  /** Assuntos que o briefing cita e o acervo não cobre. */
+  missing: string[];
+}
+
+export function compute(catalog: Catalog, input: Input): View {
+  const { photos, byId, words, alt } = catalog;
+  const reading = readBrief(input.brief, catalog.lang, words);
+  const asked: Direction = { ...reading.direction, format: input.format ?? reading.direction.format };
+  const { direction, taste } = learn(asked, input.marks, input.answers, input.manual, byId);
+  const out = new Set(input.marks.filter((mark) => mark.kind === "no").map((mark) => mark.id));
+  const yes = new Set(input.marks.filter((mark) => mark.kind === "yes").map((mark) => mark.id));
+
+  // Folga na lista para a pergunta olhar além do que está na folha.
+  const sheet = rank(photos, direction, words, { size: SHEET_SIZE * 2, taste, out });
+  const chosen = sheet.picks.filter((pick) => yes.has(pick.photo.id));
+  const others = sheet.picks.filter((pick) => !yes.has(pick.photo.id));
+  const picks = [...chosen, ...others].slice(0, SHEET_SIZE).sort((a, b) => b.account.score - a.account.score);
+  const suggested = new Set(
+    others.slice(0, Math.max(0, BOARD_SIZE - chosen.length)).map((pick) => pick.photo.id),
+  );
+  const question = ask(sheet.picks, direction, input.answers);
+
+  return {
+    evidence: reading.evidence,
+    direction,
+    frames: picks.map(({ photo, account }) => ({
+      photo: strip(byId.get(photo.id) as CatalogPhoto),
+      account,
+      alt: alt[photo.id] ?? "",
+      choice: yes.has(photo.id) ? "yes" : suggested.has(photo.id) ? "suggested" : null,
+    })),
+    vetoed: sheet.vetoed.map(({ photo, because }: Vetoed) => ({
+      photo: strip(byId.get(photo.id) as CatalogPhoto),
+      alt: alt[photo.id] ?? "",
+      because,
+    })),
+    counts: sheet.counts,
+    question: question && {
+      axis: question.axis,
+      low: strip(byId.get(question.low.id) as CatalogPhoto),
+      high: strip(byId.get(question.high.id) as CatalogPhoto),
+    },
+    missing: asked.subjects.filter(({ word }) => words.best(word) < COVERED).map(({ word }) => word),
+  };
+}
+
+function strip({ embedding: _, ...photo }: CatalogPhoto): ShownPhoto {
+  return photo;
+}
+
+/**
+ * Depois de uma marca, quem fica na folha não sai do lugar: só a foto que
+ * perdeu a vaga é trocada. A pessoa está com o olho naquela posição, e a folha
+ * inteira pulando a cada clique faria perder o fio.
+ */
+export function settle(before: string[], after: string[]): string[] {
+  const stays = new Set(after);
+  const entering = after.filter((id) => !before.includes(id));
+  const kept = before.map((id) => (stays.has(id) ? id : entering.shift())).filter((id) => id !== undefined);
+  return [...kept, ...entering];
+}
+
+/** Junta os trechos do briefing que pesaram, para sublinhar ou riscar. */
+export function segments(text: string, evidence: Evidence[]): { text: string; mark: "in" | "out" | null }[] {
+  const parts: { text: string; mark: "in" | "out" | null }[] = [];
+  let at = 0;
+  for (const item of evidence) {
+    if (item.start < at) continue;
+    if (item.start > at) parts.push({ text: text.slice(at, item.start), mark: null });
+    const denied = item.kind === "avoid" || (item.kind === "axis" && item.flipped);
+    parts.push({ text: text.slice(item.start, item.end), mark: denied ? "out" : "in" });
+    at = item.end;
+  }
+  if (at < text.length) parts.push({ text: text.slice(at), mark: null });
+  return parts;
+}
