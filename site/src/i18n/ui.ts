@@ -34,6 +34,14 @@ export interface Ui {
   previous: string;
   next: string;
   why: string;
+  /** Posição da foto na fila das fotos medidas. {n} é uma porcentagem. */
+  facts: Record<Axis, { low: string; high: string }>;
+  /** {words} aparecem na foto. */
+  shows: string;
+  /** O briefing pede {axis} {asked}, e a foto é {has}. */
+  but: string;
+  noReason: string;
+  noCut: string;
   parts: { subject: string; mood: string; format: string; marks: string };
   weight: string;
   value: string;

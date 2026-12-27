@@ -1,4 +1,4 @@
-import { type Pixels } from "@criativa/motor";
+import type { Pixels } from "@criativa/motor";
 import sharp from "sharp";
 
 /** Abre a foto no tamanho em que as medidas são feitas, sempre em sRGB. */

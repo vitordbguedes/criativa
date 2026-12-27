@@ -46,7 +46,14 @@ export function Detail(props: Props) {
       }}
     >
       <div className="stage">
-        <figure style={{ aspectRatio: `${photo.width} / ${photo.height}`, "--ratio": photo.width / photo.height } as React.CSSProperties}>
+        <figure
+          style={
+            {
+              aspectRatio: `${photo.width} / ${photo.height}`,
+              "--ratio": photo.width / photo.height,
+            } as React.CSSProperties
+          }
+        >
           <img src={photoUrl(photo.id, "large")} alt={alt} width={photo.width} height={photo.height} />
           {crop && <Window window={crop.window} free={crop.free} />}
           {choice && !cut && <Circle id={photo.id} own={choice === "yes"} />}
@@ -69,7 +76,12 @@ export function Detail(props: Props) {
         </header>
         <p className="alt">{alt}</p>
         <div className="verdict">
-          <button type="button" className="yes" aria-pressed={choice === "yes"} onClick={() => onMark(choice === "yes" ? null : "yes")}>
+          <button
+            type="button"
+            className="yes"
+            aria-pressed={choice === "yes"}
+            onClick={() => onMark(choice === "yes" ? null : "yes")}
+          >
             <CircleIcon />
             {ui.yes}
           </button>

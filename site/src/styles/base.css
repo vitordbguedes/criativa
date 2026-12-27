@@ -1,0 +1,199 @@
+@import "@fontsource-variable/special-gothic/standard.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+
+/*
+ * Mesa de luz e folha de contato. Cinza neutro é o fundo em que fotógrafo
+ * julga cor, porque não puxa a foto para nenhum lado. O vermelho é um lápis:
+ * só aparece onde houve decisão.
+ */
+:root {
+  --ground: #d3d4d1;
+  --paper: #fbfcfa;
+  --ink: #131312;
+  --soft: #494946;
+  --line: #a7a8a4;
+  --hair: #d9dad7;
+  --black: #0e0e0d;
+  --edge: #cbc8bf;
+  --edge-soft: #8f8d86;
+  --red: #cf2a10;
+  --pencil: #f0432a;
+  --sans: "Special Gothic Variable", "Arial Narrow", Arial, sans-serif;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --side: clamp(20px, 4vw, 56px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px / 1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+select,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+mark {
+  background: none;
+  color: inherit;
+}
+
+/* Sublinhado e risco do lápis. O traço é um pouco torto porque é um traço. */
+mark.in {
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: none;
+}
+
+mark.out {
+  text-decoration: line-through 2px var(--red);
+}
+
+.link {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 12px;
+  top: 8px;
+  z-index: 10;
+  background: var(--paper);
+  padding: 6px 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 6px 22px;
+  min-height: 46px;
+  padding: 8px var(--side) 8px 24px;
+  font-size: 15px;
+}
+
+.top a {
+  text-decoration: none;
+}
+
+.top a:hover {
+  text-decoration: underline 1px;
+}
+
+.top .name {
+  font-weight: 700;
+}
+
+.top nav {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.top nav a {
+  color: var(--soft);
+}
+
+.top nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .top {
+    padding: 8px 18px;
+    flex-wrap: wrap;
+  }
+
+  .top nav {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

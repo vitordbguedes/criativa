@@ -161,7 +161,12 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
               ? ui.failed
               : ui.count.replace("{shown}", String(frames.length)).replace("{all}", String(view.counts.all))}
             {view.vetoed.length > 0 && (
-              <button type="button" className="link" aria-expanded={showVetoed} onClick={() => setShowVetoed(!showVetoed)}>
+              <button
+                type="button"
+                className="link"
+                aria-expanded={showVetoed}
+                onClick={() => setShowVetoed(!showVetoed)}
+              >
                 {ui.vetoed.replace("{n}", String(view.vetoed.length))}
               </button>
             )}
@@ -177,7 +182,13 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
           <ul className="vetoed">
             {view.vetoed.map(({ photo, alt, because }) => (
               <li key={photo.id}>
-                <img src={photoUrl(photo.id, "small")} alt={alt} width={photo.width} height={photo.height} loading="lazy" />
+                <img
+                  src={photoUrl(photo.id, "small")}
+                  alt={alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
                 <span>{because === null ? ui.vetoedPeople : ui.vetoedBecause.replace("{word}", label(because))}</span>
               </li>
             ))}

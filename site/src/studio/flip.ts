@@ -7,6 +7,7 @@ import { type RefObject, useLayoutEffect, useRef } from "react";
 export function useFlip(container: RefObject<HTMLElement | null>, key: string): void {
   const places = useRef(new Map<string, DOMRect>());
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a chave muda quando a ordem muda, e só aí há o que animar
   useLayoutEffect(() => {
     const root = container.current;
     if (!root) return;
@@ -20,10 +21,16 @@ export function useFlip(container: RefObject<HTMLElement | null>, key: string): 
       next.set(id, now);
       if (still || first) continue;
       if (!before) {
-        element.animate([{ opacity: 0, filter: "brightness(2.4)" }, { opacity: 1, filter: "none" }], {
-          duration: 520,
-          easing: "ease-out",
-        });
+        element.animate(
+          [
+            { opacity: 0, filter: "brightness(2.4)" },
+            { opacity: 1, filter: "none" },
+          ],
+          {
+            duration: 520,
+            easing: "ease-out",
+          },
+        );
         continue;
       }
       const dx = before.left - now.left;
@@ -38,6 +45,5 @@ export function useFlip(container: RefObject<HTMLElement | null>, key: string): 
       );
     }
     places.current = next;
-    // A chave muda quando a ordem muda: é o único momento em que há o que animar.
   }, [container, key]);
 }

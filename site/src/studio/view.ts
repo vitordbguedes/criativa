@@ -1,8 +1,8 @@
 import {
   type Account,
   type Answer,
-  ask,
   type Axis,
+  ask,
   type CatalogPhoto,
   type Direction,
   type Evidence,
@@ -76,9 +76,7 @@ export function compute(catalog: Catalog, input: Input): View {
   const chosen = sheet.picks.filter((pick) => yes.has(pick.photo.id));
   const others = sheet.picks.filter((pick) => !yes.has(pick.photo.id));
   const picks = [...chosen, ...others].slice(0, SHEET_SIZE).sort((a, b) => b.account.score - a.account.score);
-  const suggested = new Set(
-    others.slice(0, Math.max(0, BOARD_SIZE - chosen.length)).map((pick) => pick.photo.id),
-  );
+  const suggested = new Set(others.slice(0, Math.max(0, BOARD_SIZE - chosen.length)).map((pick) => pick.photo.id));
   const question = ask(sheet.picks, direction, input.answers);
 
   return {

@@ -13,6 +13,8 @@ export interface WordFile {
   lang: Lang;
   photos: number;
   words: Record<string, string>;
+  /** Forma escrita das palavras que perdem acento ou apóstrofo na chave. */
+  spelling: Record<string, string>;
 }
 
 /** A partir daqui a palavra conta como assunto. Abaixo, só serve para evitar. */
@@ -115,6 +117,10 @@ export class WordIndex implements Vocabulary {
       if (Object.hasOwn(this.file.words, stem + to)) return stem + to;
     }
     return null;
+  }
+
+  spelling(key: string): string {
+    return this.file.spelling[key] ?? key;
   }
 
   isVisual(key: string): boolean {

@@ -60,11 +60,13 @@ export function explain(ui: Ui, lang: Lang, account: Account, direction: Directi
 }
 
 /** A direção inteira numa linha, para abrir a prancha. */
-export function describe(ui: Ui, direction: Direction): string {
+export function directionLine(ui: Ui, direction: Direction): string {
   const parts = (Object.entries(direction.targets) as [Axis, { value: number; weight: number }][])
     .filter(([, target]) => target.weight >= 0.35 && Math.abs(target.value - 0.5) >= 0.1)
     .sort((a, b) => b[1].weight - a[1].weight)
-    .map(([axis, target]) => `${ui.axes[axis].name.toLowerCase()} ${ui.axes[axis][target.value < 0.5 ? "low" : "high"]}`);
+    .map(
+      ([axis, target]) => `${ui.axes[axis].name.toLowerCase()} ${ui.axes[axis][target.value < 0.5 ? "low" : "high"]}`,
+    );
   return parts.length ? `${capital(parts.join(", "))}.` : "";
 }
 
