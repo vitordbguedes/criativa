@@ -1,0 +1,23 @@
+{
+  "name": "criativa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["motor", "acervo", "avaliacao", "site", "api"],
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "types": "npm run types --workspaces --if-present",
+    "test": "vitest run",
+    "build": "npm run build -w site",
+    "dev": "npm run dev -w site",
+    "e2e": "npm run e2e -w site"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.0",
+    "vitest": "5.1.2"
+  }
+}

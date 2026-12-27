@@ -1,0 +1,27 @@
+{
+  "name": "@criativa/site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "types": "astro check",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "@criativa/motor": "1.0.0",
+    "astro": "7.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

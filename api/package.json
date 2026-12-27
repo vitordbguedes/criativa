@@ -1,0 +1,13 @@
+{
+  "name": "@criativa/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0", "@criativa/motor": "1.0.0" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

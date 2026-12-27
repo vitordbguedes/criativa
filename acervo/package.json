@@ -1,0 +1,8 @@
+{
+  "name": "@criativa/acervo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "types": "tsc --noEmit" },
+  "dependencies": { "@criativa/motor": "1.0.0", "sharp": "0.35.6" }
+}
