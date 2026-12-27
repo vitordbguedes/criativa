@@ -1,15 +1,9 @@
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
+import relativo from "./relativo.mjs";
 
 export default defineConfig({
-  site: "https://vitordbguedes.github.io",
-  base: "/criativa",
-  trailingSlash: "always",
-  integrations: [react()],
-  i18n: {
-    defaultLocale: "pt",
-    locales: ["pt", "en", "es", "it", "fr"],
-    routing: { prefixDefaultLocale: false },
-  },
-  build: { assets: "arquivos" },
+  site: "https://vitordbguedes.github.io/criativa/",
+  integrations: [react(), relativo()],
+  build: { assets: "arquivos", format: "file" },
 });
