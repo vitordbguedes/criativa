@@ -123,6 +123,8 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
   return (
     <div className="studio">
       <div className="desk">
+        <h1>{ui.title}</h1>
+        <p className="lead">{ui.lead}</p>
         <Brief
           ui={ui}
           brief={state.brief}

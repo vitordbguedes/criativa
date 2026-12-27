@@ -1,0 +1,82 @@
+---
+import type { Lang } from "@criativa/motor";
+import { examplesFor } from "../data/examples.ts";
+import { initialOf } from "../data/initial.ts";
+import { notesOf } from "../data/notes.ts";
+import { LANG_NAMES } from "../i18n/ui.ts";
+import { UI } from "../i18n/index.ts";
+import { TEXT } from "../i18n/article.ts";
+import Studio from "../studio/Studio.tsx";
+import Article from "./Article.astro";
+import "../styles/base.css";
+import "../styles/studio.css";
+import "../styles/article.css";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const text = TEXT[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const path = (to: Lang) => (to === "pt" ? base : `${base}${to}/`);
+const portfolio = `https://vitordbguedes.github.io/vitor-guedes-portfolio/${lang === "pt" ? "" : `${lang}/`}`;
+const canonical = new URL(path(lang), Astro.site);
+const langs = Object.keys(LANG_NAMES) as Lang[];
+const htmlLang = lang === "pt" ? "pt-BR" : lang;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>crIAtiva. {ui.title}</title>
+    <meta name="description" content={ui.lead} />
+    <meta name="theme-color" content="#d3d4d1" />
+    <link rel="icon" href={`${base}icone.svg`} type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    {langs.map((to) => <link rel="alternate" hreflang={to === "pt" ? "pt-BR" : to} href={new URL(path(to), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(base, Astro.site)} />
+    <meta property="og:title" content={`crIAtiva. ${ui.title}`} />
+    <meta property="og:description" content={ui.lead} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(`${base}cartao.png`, Astro.site)} />
+    <script is:inline define:vars={{ base, lang }}>
+      // O portfólio manda o idioma no endereço (?lang=xx).
+      const asked = new URLSearchParams(location.search).get("lang");
+      if (asked && asked !== lang && ["pt", "en", "es", "it", "fr"].includes(asked)) {
+        location.replace(base + (asked === "pt" ? "" : `${asked}/`) + location.hash);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#ferramenta">{text.skip}</a>
+    <header class="top">
+      <a href={portfolio}>Vitor Guedes</a>
+      <span class="name">crIAtiva</span>
+      <nav aria-label={text.languages}>
+        {
+          langs.map((to) => (
+            <a href={path(to)} hreflang={to} lang={to} aria-current={to === lang ? "page" : undefined} aria-label={LANG_NAMES[to]}>
+              {to.toUpperCase()}
+            </a>
+          ))
+        }
+        <a href="https://github.com/vitordbguedes/criativa">{text.code}</a>
+      </nav>
+    </header>
+    <main>
+      <div id="ferramenta">
+        <Studio client:load lang={lang} ui={ui} notes={notesOf(lang)} examples={examplesFor(lang)} initial={initialOf(lang)} />
+      </div>
+      <Article lang={lang} />
+    </main>
+    <footer class="foot">
+      <p>{text.footer}</p>
+      <p><a href={portfolio}>{text.back}</a></p>
+    </footer>
+  </body>
+</html>
