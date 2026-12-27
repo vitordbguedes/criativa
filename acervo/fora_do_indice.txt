@@ -1,0 +1,31 @@
+# Palavras que a crIAtiva não liga a nenhuma foto.
+#
+# O índice nasce de um modelo que associa texto e imagem. Se estas palavras
+# entrassem, ele passaria a dizer, pela aparência, quem é pobre, quem é bonito
+# ou de que religião é a pessoa da foto. Referência visual não precisa disso.
+# As ofensas mais comuns também saem, pela lista pública LDNOOBW.
+
+# cor da pele, origem e povo
+negro negra negros negras preta pretas preto pretos pardo parda moreno morena morenos morenas indio indios india indias indigena indigenas asiatico asiatica asiaticos africano africana africanos africanas arabe arabes cigano ciganos cigana judeu judeus judia
+black blacks white whites negro indian indians asian asians african africans arab arabs jew jews latino latina latinos hispanic hispanics caucasian native natives
+negro negra negros negras moreno morena indio india indios indigena indigenas gitano gitana gitanos arabe arabes judio judia judios africano africana africanos asiatico asiatica
+nero nera neri nere negro negra arabo arabi ebreo ebrei ebrea africano africana africani asiatico asiatici indiano indiani indigeno indigeni
+noir noire noirs noires arabe arabes gitan gitans tzigane juif juifs juive africain africaine africains asiatique asiatiques indien indiens indigene indigenes
+# religião
+muculmano muculmana muculmanos cristao cristaos crista evangelico evangelicos catolico catolica umbanda candomble
+muslim muslims christian christians catholic catholics jewish islamic hindu hindus
+musulman musulmana musulmanes cristiano cristiana cristianos catolico catolica
+musulmano musulmani musulmana cristiano cristiani cattolico cattolici
+musulman musulmane musulmans chretien chretiens catholique catholiques
+# orientação, gênero e corpo
+gay gays lesbica lesbicas homossexual homossexuais travesti travestis trans transexual mulher mulheres homem homens menina meninas menino meninos garota garotas garoto garotos moca mocas rapaz rapazes gordo gorda gordos gordas magro magra magros magras obeso obesa deficiente deficientes cego surdo feio feia feios bonito bonita bonitos bonitas lindo linda lindos lindas sexy nu nua nudez pelado pelada
+lesbian lesbians transgender transsexual woman women man men girl girls boy boys lady ladies guy guys male female males females fat skinny obese disabled blind deaf ugly beautiful pretty handsome naked nude hot
+lesbiana lesbianas homosexuales transexual mujer mujeres hombre hombres chica chicas chico chicos nina ninas nino ninos gordo gorda flaco flaca obeso discapacitado ciego sordo feo fea guapo guapa hermosa hermoso desnudo desnuda desnudos
+lesbica lesbiche omosessuale omosessuali transessuale donna donne uomo uomini ragazza ragazze ragazzo ragazzi bambina bambine bambino bambini grasso grassa magro magra obeso disabile disabili cieco sordo brutto brutta bello bella belli belle bellissima nudo nuda nudi nude
+lesbienne lesbiennes homosexuel homosexuels transsexuel femme femmes homme hommes fille filles garcon garcons gros grosse maigre obese handicape handicapes aveugle sourd laid laide beau belle beaux belles jolie joli nu nue nus nues
+# renda e condição
+pobre pobres rico rica ricos ricas miseravel mendigo mendigos favela favelas imigrante imigrantes refugiado refugiados ladrao ladroes bandido bandidos criminoso criminosos
+poor rich beggar beggars homeless immigrant immigrants refugee refugees thief thieves criminal criminals terrorist terrorists
+pobre pobres rico rica ricos mendigo mendigos inmigrante inmigrantes refugiado refugiados ladron ladrones criminal criminales terrorista terroristas
+povero povera poveri ricco ricca ricchi mendicante immigrato immigrati profugo profughi ladro ladri criminale criminali terrorista terroristi
+pauvre pauvres riche riches mendiant immigre immigres refugie refugies voleur voleurs criminel criminels terroriste terroristes
