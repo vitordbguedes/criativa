@@ -1,7 +1,8 @@
 """Passa as fotos candidatas pelo SigLIP 2 e guarda um vetor por foto.
 
 É o passo mais demorado do acervo (cerca de 13 fotos por segundo em 4 núcleos)
-e só precisa rodar de novo quando a lista de candidatas muda.
+e só precisa rodar de novo quando a lista de candidatas muda. Se cair no meio,
+volta de onde parou.
 
     python acervo/vetores.py --dados <pasta> --modelo <pasta>
 """
@@ -36,19 +37,23 @@ def main() -> None:
 
     ids = [photo["id"] for photo in json.loads((args.dados / "candidatas.json").read_text())]
     model = SigLIP2(args.modelo)
-    vectors = np.zeros((len(ids), 768), np.float16)
 
+    target = args.dados / "vetores.npy"
+    vectors = np.zeros((len(ids), 768), np.float16)
     done = 0
+    if target.exists():
+        saved = np.load(target)
+        done = len(saved)
+        vectors[:done] = saved
+
     with ThreadPoolExecutor(3) as pool:
-        for group in batched(ids, BATCH):
+        for group in batched(ids[done:], BATCH):
             images = pool.map(load, (args.dados / "fotos" / f"{photo_id}.jpg" for photo_id in group))
             vectors[done : done + len(group)] = model.images(np.stack(list(images)))
             done += len(group)
-            if done % (BATCH * 20) == 0:
+            if done % (BATCH * 20) == 0 or done == len(ids):
+                np.save(target, vectors[:done])
                 print(f"{done} de {len(ids)}", flush=True)
-
-    np.save(args.dados / "vetores.npy", vectors)
-    print("pronto", flush=True)
 
 
 if __name__ == "__main__":
