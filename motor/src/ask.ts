@@ -36,10 +36,13 @@ export function ask(top: Ranked[], direction: Direction, answers: Answer[]): Que
 }
 
 function gainOf(axis: Axis, top: Ranked[], direction: Direction): number {
-  const total = top.reduce((sum, item) => sum + item.account.score, 0) || 1;
-  const center = top.reduce((sum, item) => sum + item.photo.axes[axis] * item.account.score, 0) / total;
-  const variance =
-    top.reduce((sum, item) => sum + (item.photo.axes[axis] - center) ** 2 * item.account.score, 0) / total;
+  // Mais um: com o briefing vazio todas têm nota zero, e é aí que a pergunta mais ajuda.
+  const weights = top.map((item) => item.account.score + 1);
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const mean = (value: (photo: Photo) => number) =>
+    top.reduce((sum, item, i) => sum + value(item.photo) * (weights[i] as number), 0) / total;
+  const center = mean((photo) => photo.axes[axis]);
+  const variance = mean((photo) => (photo.axes[axis] - center) ** 2);
   const known = Math.min(1, (direction.targets[axis]?.weight ?? 0) / 1.2);
   return Math.sqrt(variance) * (1 - 0.75 * known);
 }

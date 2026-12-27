@@ -191,7 +191,9 @@ export function readBrief(text: string, lang: Lang, vocabulary: Vocabulary): Rea
     const cue = rulesOfLang.cues.match(tokens, i);
     const asFormat = rulesOfLang.formats.match(tokens, i);
     const term = findTerm(tokens, i, vocabulary);
-    const size = Math.max(cue.size, asFormat.size, term?.size ?? 0, 1);
+    const more = rulesOfLang.more.size(tokens, i);
+    const less = rulesOfLang.less.size(tokens, i);
+    const size = Math.max(cue.size, asFormat.size, term?.size ?? 0, more, less, 1);
     const { start } = token;
     const { end } = tokens[i + size - 1] as Token;
     const denied = negated[i] === true;
@@ -234,7 +236,8 @@ export function readBrief(text: string, lang: Lang, vocabulary: Vocabulary): Rea
       }
     }
 
-    force = rulesOfLang.more.size(tokens, i) ? 1.3 : rulesOfLang.less.size(tokens, i) ? 0.6 : 1;
+    // "Muita cor" já é uma pista inteira; "muito" sozinho reforça a próxima.
+    force = cue.size === size ? 1 : more === size ? 1.3 : less === size ? 0.6 : 1;
     i += size - 1;
   }
 
