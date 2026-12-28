@@ -3,9 +3,9 @@ import type { Lang } from "@criativa/motor";
 import { examplesFor } from "../data/examples.ts";
 import { initialOf } from "../data/initial.ts";
 import { notesOf } from "../data/notes.ts";
-import { LANG_NAMES } from "../i18n/ui.ts";
-import { UI } from "../i18n/index.ts";
 import { TEXT } from "../i18n/article.ts";
+import { UI } from "../i18n/index.ts";
+import { LANG_NAMES } from "../i18n/ui.ts";
 import Studio from "../studio/Studio.tsx";
 import Article from "./Article.astro";
 import "../styles/base.css";
@@ -20,7 +20,9 @@ const { lang } = Astro.props;
 const ui = UI[lang];
 const text = TEXT[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const path = (to: Lang) => (to === "pt" ? base : `${base}${to}/`);
+// Com build.format "file", cada idioma é um .html na raiz.
+const path = (to: Lang) => (to === "pt" ? base : `${base}${to}.html`);
+const paths = Object.fromEntries((Object.keys(LANG_NAMES) as Lang[]).map((to) => [to, path(to)]));
 const portfolio = `https://vitordbguedes.github.io/vitor-guedes-portfolio/${lang === "pt" ? "" : `${lang}/`}`;
 const canonical = new URL(path(lang), Astro.site);
 const langs = Object.keys(LANG_NAMES) as Lang[];
@@ -44,9 +46,9 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(`${base}cartao.png`, Astro.site)} />
-    <script is:inline define:vars={{ base, lang }}>
+    <script is:inline define:vars={{ paths, lang }}>
       // O portfólio manda o idioma no endereço (?lang=xx) ou na chave vg-lang.
-      const langs = ["pt", "en", "es", "it", "fr"];
+      const langs = Object.keys(paths);
       const asked = new URLSearchParams(location.search).get("lang")?.slice(0, 2).toLowerCase();
       let next = asked;
       if (!next && lang === "pt") {
@@ -55,7 +57,7 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
         } catch {}
       }
       if (next && next !== lang && langs.includes(next)) {
-        location.replace(base + (next === "pt" ? "" : `${next}/`) + location.hash);
+        location.replace(paths[next] + location.hash);
       }
     </script>
   </head>
