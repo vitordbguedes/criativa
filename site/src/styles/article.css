@@ -1,0 +1,394 @@
+/*
+ * O artigo fica no papel, abaixo da mesa. Uma coluna de leitura em serifa,
+ * títulos na mesma sans da ferramenta e o vermelho só onde há resultado.
+ */
+/* No lugar da ferramenta, enquanto o acervo não está publicado. */
+.pending {
+  background: var(--paper);
+  padding: 28px var(--side) 32px 24px;
+}
+
+.pending h1 {
+  max-width: 24ch;
+  font-size: 25px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.pending p {
+  margin-top: 10px;
+  font: 400 18px / 1.5 var(--serif);
+  color: var(--soft);
+}
+
+.article {
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+  padding: 0 var(--side) 24px;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr);
+  /* Sem espaço entre linhas: o título ocupa várias linhas implícitas, e cada uma somaria o vão. */
+  column-gap: clamp(24px, 4vw, 64px);
+  padding: 44px 0 48px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.block:last-child {
+  border-bottom: 0;
+}
+
+.block > * {
+  grid-column: 2;
+  max-width: 68ch;
+}
+
+.block > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  font-size: 25px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.prose p,
+.intro,
+.steps p,
+.roles dd,
+.limits li,
+.measure p,
+.honest {
+  font: 400 18px / 1.55 var(--serif);
+}
+
+.prose p + p {
+  margin-top: 14px;
+}
+
+.prose .small {
+  margin-top: 12px;
+  font: 400 14px / 1.4 var(--sans);
+}
+
+/* A mesma palavra, quatro fotos */
+
+.same {
+  max-width: none;
+  margin-top: 28px;
+}
+
+.ask {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.same figure {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.same ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.same img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--hair);
+}
+
+.same li .small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+
+.same figcaption {
+  margin-top: 10px;
+  font: 400 17px / 1.45 var(--serif);
+}
+
+/* Como ela decide */
+
+.steps {
+  counter-reset: step;
+  margin-top: 22px;
+  border-top: 2px solid var(--ink);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.2em 9em minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 12px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  font-size: 14px;
+  color: var(--soft);
+  padding-top: 3px;
+}
+
+.steps h3 {
+  font-size: 17px;
+  font-weight: 700;
+  padding-top: 1px;
+}
+
+.subhead {
+  margin-top: 32px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.roles {
+  margin-top: 8px;
+}
+
+.roles > div,
+.record > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 4px 20px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.roles dt,
+.record dt {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-top: 2px;
+}
+
+/* O que eu medi */
+
+.measure {
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.measure h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.measure table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.measure th,
+.measure td {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.measure thead th {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--soft);
+  line-height: 1.3;
+}
+
+.measure tbody td {
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.measure .small {
+  margin-top: 12px;
+  font: 400 14px / 1.4 var(--sans);
+}
+
+.meters li {
+  display: grid;
+  grid-template-columns: minmax(10em, 1.3fr) minmax(0, 2fr) 3em;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 15px;
+}
+
+.meter {
+  height: 10px;
+  background: linear-gradient(90deg, var(--ink) calc(var(--share) * 100%), var(--hair) 0);
+}
+
+.meters .ours .meter {
+  background: linear-gradient(90deg, var(--red) calc(var(--share) * 100%), var(--hair) 0);
+}
+
+.meters .ours {
+  font-weight: 700;
+}
+
+.meters .value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve {
+  margin-top: 14px;
+}
+
+.curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 400 13px var(--sans);
+}
+
+.curve .rule {
+  stroke: var(--line);
+}
+
+.curve polyline {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+}
+
+.curve circle {
+  fill: var(--red);
+}
+
+.curve text {
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.curve .tick {
+  fill: var(--soft);
+}
+
+.honest {
+  margin-top: 30px;
+  padding-left: 14px;
+  border-left: 2px solid var(--red);
+}
+
+.evidence .link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+/* Limites, próximo passo e ficha */
+
+.limits li {
+  position: relative;
+  padding: 10px 0 12px 22px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.limits li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.95em;
+  width: 10px;
+  border-top: 2px solid var(--red);
+}
+
+.measures {
+  counter-reset: measure;
+  margin-top: 18px;
+}
+
+.measures li {
+  counter-increment: measure;
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  padding: 9px 0 10px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.measures li::before {
+  content: counter(measure);
+  color: var(--soft);
+}
+
+.record dd {
+  font-size: 16px;
+}
+
+/* Rodapé */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 18px var(--side) 28px 24px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.foot p:first-child {
+  max-width: 72ch;
+}
+
+@media (max-width: 860px) {
+  .block {
+    display: block;
+    padding: 32px 0 36px;
+  }
+
+  .block > h2 {
+    position: static;
+    margin-bottom: 14px;
+  }
+
+  .same ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps li {
+    grid-template-columns: 2em minmax(0, 1fr);
+  }
+
+  .steps li p {
+    grid-column: 2;
+  }
+
+  .roles > div,
+  .record > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meters li {
+    grid-template-columns: minmax(0, 1fr) 3em;
+  }
+
+  .meter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
