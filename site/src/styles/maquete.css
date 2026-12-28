@@ -1,0 +1,137 @@
+/*
+ * Topo da página: o briefing de exemplo à esquerda e, à direita, a maquete
+ * da leitura dele. As cores da folha moram aqui para o canvas ler.
+ */
+.hero {
+  --sheet: #e6e7e3;
+  --sheet-side: #b3b4af;
+  --sheet-line: rgb(19 19 18 / 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 24px clamp(28px, 4vw, 64px);
+  align-items: center;
+  background: var(--paper);
+  padding: 28px var(--side) 36px 24px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 58ch;
+}
+
+.hero h1 {
+  max-width: 24ch;
+  font-size: 25px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.hero .lead {
+  font: 400 18px / 1.5 var(--serif);
+  color: var(--soft);
+}
+
+.hero .pending {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.hero .example {
+  margin-top: 6px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--ink);
+}
+
+.hero .example .label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+}
+
+.hero .brief {
+  margin-top: 6px;
+  font: 400 18px / 1.55 var(--serif);
+}
+
+.hero .lead,
+.hero .brief,
+.hero .caption {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.hero mark[data-etapa] {
+  transition: text-decoration-color 0.45s ease;
+}
+
+.hero[data-vivo] mark[data-etapa]:not(.lida) {
+  text-decoration-color: transparent;
+}
+
+.hero .caption {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.maquete-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  touch-action: pan-y;
+}
+
+.maquete-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 18px 28px;
+  }
+
+  /* No celular a maquete vem logo depois da abertura, antes do briefing que ela lê. */
+  .hero-text {
+    display: contents;
+  }
+
+  .hero h1,
+  .hero .lead {
+    order: 1;
+  }
+
+  .hero .pending {
+    order: 2;
+  }
+
+  .maquete-stage {
+    order: 3;
+    width: calc(100% + 36px);
+    margin-inline: -18px;
+  }
+
+  .hero .example {
+    order: 4;
+  }
+
+  .hero .caption {
+    order: 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero mark[data-etapa] {
+    transition: none;
+  }
+}

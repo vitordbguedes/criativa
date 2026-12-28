@@ -2,27 +2,6 @@
  * O artigo fica no papel, abaixo da mesa. Uma coluna de leitura em serifa,
  * títulos na mesma sans da ferramenta e o vermelho só onde há resultado.
  */
-/* No lugar da ferramenta, enquanto o acervo não está publicado. */
-.pending {
-  background: var(--paper);
-  padding: 28px var(--side) 32px 24px;
-}
-
-.pending h1 {
-  max-width: 24ch;
-  font-size: 25px;
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.008em;
-  text-wrap: balance;
-}
-
-.pending p {
-  margin-top: 10px;
-  font: 400 18px / 1.5 var(--serif);
-  color: var(--soft);
-}
-
 .article {
   background: var(--paper);
   border-top: 2px solid var(--ink);
@@ -69,6 +48,7 @@
 .honest {
   font: 400 18px / 1.55 var(--serif);
 }
+
 
 .prose p + p {
   margin-top: 14px;

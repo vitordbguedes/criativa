@@ -8,6 +8,12 @@ export const pt: Text = {
   footer:
     "Projeto autoral de Vitor Guedes. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.",
   pending: "O acervo interativo da ferramenta está sendo publicado.",
+  model: {
+    label: "Briefing de exemplo",
+    caption:
+      "Esta é a leitura que o motor da crIAtiva faz do briefing de exemplo. Cada palavra sublinhada cai no eixo que ela move, e o relevo sobe onde as palavras concordam, até o peso que o motor dá ao eixo. A linha vermelha liga os alvos: é a direção que a busca vai seguir. Só entram os eixos de clima, porque assunto e veto dependem do acervo. O formato dos morros é ilustrativo.",
+    aria: "Maquete dos oito eixos de direção de arte, com o relevo da leitura do briefing de exemplo.",
+  },
   problem: {
     title: "O briefing sai em palavras e volta em imagem",
     body: [
