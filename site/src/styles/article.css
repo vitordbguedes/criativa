@@ -52,14 +52,21 @@
 /* Parágrafos longos justificados, com hifenização no idioma da página. */
 .prose p:not(.small),
 .intro,
-.steps p,
-.roles dd,
-.limits li,
 .measure p:not(.small),
 .honest,
 .same figcaption {
   text-align: justify;
   hyphens: auto;
+}
+
+/* Colunas estreitas só justificam quando há largura para não abrir buracos entre as palavras. */
+@media (min-width: 600px) {
+  .steps p,
+  .roles dd,
+  .limits li {
+    text-align: justify;
+    hyphens: auto;
+  }
 }
 
 .prose p + p {
