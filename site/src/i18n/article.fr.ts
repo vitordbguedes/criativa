@@ -8,6 +8,12 @@ export const fr: Text = {
   footer:
     "Projet personnel de Vitor Guedes. Construit avec Claude Code ; la règle métier, la décision produit et la validation sont les miennes.",
   pending: "Le fonds interactif de l'outil est en cours de publication.",
+  model: {
+    label: "Brief d'exemple",
+    caption:
+      "Voici la lecture que le moteur de crIAtiva fait du brief d'exemple. Chaque mot souligné tombe sur l'axe qu'il déplace, et le relief monte là où les mots s'accordent, jusqu'au poids que le moteur donne à l'axe. La ligne rouge relie les cibles : c'est la direction que suivra la recherche. Seuls les axes d'ambiance entrent ici, car le sujet et les vetos dépendent du fonds. La forme des reliefs est illustrative.",
+    aria: "Maquette des huit axes de direction artistique, avec le relief de la lecture du brief d'exemple.",
+  },
   problem: {
     title: "Le brief part en mots et revient en image",
     body: [

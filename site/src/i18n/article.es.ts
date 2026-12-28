@@ -8,6 +8,12 @@ export const es: Text = {
   footer:
     "Proyecto propio de Vitor Guedes. Construido con Claude Code; la regla de negocio, la decisión de producto y la validación son mías.",
   pending: "La colección interactiva de la herramienta se está publicando.",
+  model: {
+    label: "Briefing de ejemplo",
+    caption:
+      "Esta es la lectura que el motor de crIAtiva hace del briefing de ejemplo. Cada palabra subrayada cae en el eje que mueve, y el relieve sube donde las palabras coinciden, hasta el peso que el motor da al eje. La línea roja une los objetivos: es la dirección que seguirá la búsqueda. Solo entran los ejes de clima, porque el asunto y los vetos dependen de la colección. La forma de los montes es ilustrativa.",
+    aria: "Maqueta de los ocho ejes de dirección de arte, con el relieve de la lectura del briefing de ejemplo.",
+  },
   problem: {
     title: "El briefing sale en palabras y vuelve en imagen",
     body: [
