@@ -4,9 +4,11 @@ export const fr: Text = {
   skip: "Aller à l'outil",
   languages: "Langues",
   code: "Code",
-  back: "Retour au portfolio",
   footer:
     "Projet personnel de Vitor Guedes. Construit avec Claude Code ; la règle métier, la décision produit et la validation sont les miennes.",
+  by: "par",
+  portfolio: "Portfolio",
+  copyright: "© 2026 Vitor Guedes · crIAtiva, projet original. Tous droits réservés.",
   pending: "Le fonds interactif de l'outil est en cours de publication.",
   model: {
     label: "Brief d'exemple",
