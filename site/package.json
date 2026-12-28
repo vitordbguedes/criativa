@@ -16,16 +16,16 @@
     "@fontsource-variable/source-serif-4": "^6.0.1",
     "@fontsource-variable/special-gothic": "^6.0.0",
     "astro": "7.5.3",
-    "d3-contour": "^4.0.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
-    "@types/d3-contour": "^3.0.6",
     "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0"
   }
 }

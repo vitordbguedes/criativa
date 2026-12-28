@@ -6,20 +6,13 @@ export const pt: Text = {
   code: "Código",
   footer:
     "Projeto autoral de Vitor Guedes. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",
-  by: "por",
+  by: "Projeto de Vitor Guedes",
   portfolio: "Portfólio",
-  copyright: "© 2026 Vitor Guedes · crIAtiva, projeto autoral. Todos os direitos reservados.",
-  pending: "A ferramenta com fotos ainda não está no ar. Por enquanto, veja a leitura que o motor faz de um briefing.",
-  model: {
-    label: "Briefing de exemplo",
-    caption:
-      "Esta é a leitura que o motor da crIAtiva faz do briefing de exemplo. Cada palavra sublinhada cai no eixo que ela move, e o relevo sobe onde as palavras concordam, até o peso que o motor dá ao eixo. A linha vermelha liga os alvos: é a direção que a busca vai seguir. Só entram os eixos de clima, porque assunto e veto dependem do acervo. O formato dos morros é ilustrativo.",
-    aria: "Maquete dos oito eixos de direção de arte, com o relevo da leitura do briefing de exemplo.",
-  },
+  copyright: "© 2026 Vitor Guedes. Todos os direitos reservados.",
   problem: {
     title: "O briefing sai em palavras e volta em imagem",
     body: [
-      "Trabalho com estratégia de marca, atendimento e planejamento na Camila. A direção criativa chegava ao design só por escrito: acolhedor, moderno, com energia. Cada pessoa imaginava uma foto, e a diferença só aparecia quando a peça voltava pronta.",
+      "Trabalho com marca, atendimento e planejamento. A direção criativa chegava ao design só por escrito: acolhedor, moderno, com energia. Cada pessoa imaginava uma foto, e a diferença só aparecia quando a peça voltava pronta.",
       "Numa pesquisa com mais de 1.700 profissionais em mais de 70 países, 80% das pessoas de marketing disseram escrever bons briefings. Nas agências criativas, 10% concordaram.",
       "Fiz a crIAtiva para essa conversa acontecer antes do layout, com fotos na mesa em vez de adjetivos. Ela serve a quem escreve o pedido e a quem desenha a peça.",
     ],
@@ -51,6 +44,15 @@ export const pt: Text = {
         "Cada marca move o alvo dos eixos. O eixo em que as fotos aprovadas concordam ganha peso, e o briefing nunca sai da conta.",
       ],
       ["Pergunta", "Quando as melhores fotos discordam em algo que o briefing não disse, ela mostra duas e pergunta."],
+    ],
+    scene: [
+      "{all} fotos, perto umas das outras quando se parecem",
+      "A linha vermelha é o que o briefing pede em luz, cor e espaço livre",
+      "{vetoed} fotos eliminadas",
+      "Cada coluna é uma faixa de nota, da pior para a melhor",
+      "{sheet} fotos na folha",
+      "{marks} marcas, {changed} fotos trocadas",
+      "As duas fotos da pergunta",
     ],
     who: "Quem faz o quê",
     roles: [

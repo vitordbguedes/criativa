@@ -1,99 +1,74 @@
 /*
- * O artigo fica no papel, abaixo da mesa. Uma coluna de leitura em serifa,
- * títulos na mesma sans da ferramenta e o vermelho só onde há resultado.
+ * O artigo. Título grande em cima, texto numa coluna confortável no meio da
+ * página e o vermelho só onde há resultado.
  */
 .article {
-  background: var(--paper);
-  border-top: 2px solid var(--ink);
-  padding: 0 var(--side) 24px;
+  margin-top: clamp(56px, 8vw, 120px);
 }
 
 .block {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr);
-  /* Sem espaço entre linhas: o título ocupa várias linhas implícitas, e cada uma somaria o vão. */
-  column-gap: clamp(24px, 4vw, 64px);
-  padding: 44px 0 48px;
-  border-bottom: 1px solid var(--hair);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 104px) var(--side);
 }
 
-.block:last-child {
-  border-bottom: 0;
-}
-
-.block > * {
-  grid-column: 2;
-  max-width: 68ch;
+.block + .block {
+  padding-top: 0;
 }
 
 .block > h2 {
-  grid-column: 1;
-  grid-row: 1 / span 20;
-  align-self: start;
-  position: sticky;
-  top: 16px;
-  font-size: 25px;
-  line-height: 1.12;
+  max-width: 15em;
+  margin-bottom: clamp(22px, 2.6vw, 38px);
+  font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.prose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px clamp(24px, 3vw, 48px);
 }
 
 .prose p,
 .intro,
-.steps p,
-.roles dd,
-.limits li,
 .measure p,
 .honest {
-  font: 400 18px / 1.55 var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
-/* Parágrafos longos justificados, com hifenização no idioma da página. */
-.prose p:not(.small),
 .intro,
-.measure p:not(.small),
-.honest,
-.same figcaption {
-  text-align: justify;
-  hyphens: auto;
+.measure p {
+  max-width: 62ch;
 }
 
-/* Colunas estreitas só justificam quando há largura para não abrir buracos entre as palavras. */
-@media (min-width: 600px) {
-  .steps p,
-  .roles dd,
-  .limits li {
-    text-align: justify;
-    hyphens: auto;
-  }
-}
-
-.prose p + p {
-  margin-top: 14px;
+.block .small {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--soft);
 }
 
 .prose .small {
-  margin-top: 12px;
-  font: 400 14px / 1.4 var(--sans);
+  grid-column: 1 / -1;
 }
 
 /* A mesma palavra, quatro fotos */
 
 .same {
-  max-width: none;
-  margin-top: 28px;
+  margin-top: clamp(32px, 4vw, 56px);
 }
 
 .ask {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .same figure {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  margin-top: 18px;
 }
 
 .same ul {
@@ -106,6 +81,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 10px;
   background: var(--hair);
 }
 
@@ -117,78 +93,46 @@
 
 .same figcaption {
   margin-top: 10px;
-  font: 400 17px / 1.45 var(--serif);
-}
-
-/* Como ela decide */
-
-.steps {
-  counter-reset: step;
-  margin-top: 22px;
-  border-top: 2px solid var(--ink);
-}
-
-.steps li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 2.2em 9em minmax(0, 1fr);
-  gap: 4px 12px;
-  padding: 12px 0 14px;
-  border-bottom: 1px solid var(--line);
-}
-
-.steps li::before {
-  content: counter(step);
-  font-size: 14px;
-  color: var(--soft);
-  padding-top: 3px;
-}
-
-.steps h3 {
-  font-size: 17px;
-  font-weight: 700;
-  padding-top: 1px;
-}
-
-.subhead {
-  margin-top: 32px;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.roles {
-  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
 .roles > div,
 .record > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 4px 20px;
-  padding: 10px 0 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 4px 32px;
+  padding: 16px 0 18px;
   border-top: 1px solid var(--line);
 }
 
 .roles dt,
 .record dt {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.35;
-  padding-top: 2px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.roles dd,
+.record dd {
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 /* O que eu medi */
 
 .measure {
-  margin-top: 30px;
-  padding-top: 14px;
-  border-top: 2px solid var(--ink);
+  margin-top: 20px;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-radius: var(--round);
+  background: var(--paper);
 }
 
 .measure h3 {
-  font-size: 17px;
-  font-weight: 700;
-  margin-bottom: 6px;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.15;
+  font-weight: 600;
+  margin-bottom: 10px;
 }
 
 .measure table {
@@ -221,7 +165,6 @@
 
 .measure .small {
   margin-top: 12px;
-  font: 400 14px / 1.4 var(--sans);
 }
 
 .meters li {
@@ -287,8 +230,9 @@
 }
 
 .honest {
-  margin-top: 30px;
-  padding-left: 14px;
+  max-width: 62ch;
+  margin-top: 32px;
+  padding-left: 16px;
   border-left: 2px solid var(--red);
 }
 
@@ -300,77 +244,102 @@
 
 /* Limites, próximo passo e ficha */
 
-.limits li {
-  position: relative;
-  padding: 10px 0 12px 22px;
-  border-bottom: 1px solid var(--hair);
+.limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 0 clamp(24px, 3vw, 48px);
 }
 
-.limits li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.95em;
-  width: 10px;
-  border-top: 2px solid var(--red);
+.limits li {
+  padding: 16px 0 22px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .measures {
   counter-reset: measure;
-  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
 }
 
 .measures li {
   counter-increment: measure;
-  display: grid;
-  grid-template-columns: 2.2em minmax(0, 1fr);
-  padding: 9px 0 10px;
-  border-top: 1px solid var(--line);
-  font-size: 16px;
+  padding: 20px 22px 24px;
+  border-radius: var(--round);
+  background: var(--paper);
+  font-size: 19px;
+  line-height: 1.35;
 }
 
 .measures li::before {
   content: counter(measure);
+  display: block;
+  margin-bottom: 26px;
+  font-size: 15px;
   color: var(--soft);
-}
-
-.record dd {
-  font-size: 16px;
 }
 
 /* Rodapé */
 
 .foot {
-  padding: 18px var(--side) 28px 24px;
-  font-size: 14px;
+  padding: 28px var(--side) 36px;
+  border-top: 1px solid var(--hair);
+  font-size: 15px;
   color: var(--soft);
 }
 
-.foot p:first-child {
-  max-width: 72ch;
+.made {
+  max-width: 68ch;
+}
+
+.authorship {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 26px;
+}
+
+.authorship .author {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-left: auto;
+}
+
+.links a {
+  color: var(--ink);
+  text-decoration-color: #ffffff50;
+}
+
+.links a:hover {
+  text-decoration-color: currentColor;
 }
 
 @media (max-width: 860px) {
-  .block {
-    display: block;
-    padding: 32px 0 36px;
-  }
-
-  .block > h2 {
-    position: static;
-    margin-bottom: 14px;
-  }
-
   .same ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .steps li {
-    grid-template-columns: 2em minmax(0, 1fr);
+  .measures {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .steps li p {
-    grid-column: 2;
+  .measures li::before {
+    margin-bottom: 8px;
+  }
+
+  .links {
+    margin-left: 0;
   }
 
   .roles > div,

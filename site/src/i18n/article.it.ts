@@ -6,20 +6,13 @@ export const it: Text = {
   code: "Codice",
   footer:
     "Progetto personale di Vitor Guedes. Costruito con agenti di IA; la regola di business, la decisione di prodotto e la validazione sono mie.",
-  by: "di",
+  by: "Progetto di Vitor Guedes",
   portfolio: "Portfolio",
-  copyright: "© 2026 Vitor Guedes · crIAtiva, progetto originale. Tutti i diritti riservati.",
-  pending: "Lo strumento con le foto non è ancora online. Per ora, guarda come il motore legge un brief.",
-  model: {
-    label: "Brief di esempio",
-    caption:
-      "Questa è la lettura che il motore di crIAtiva fa del brief di esempio. Ogni parola sottolineata cade sull'asse che sposta, e il rilievo sale dove le parole concordano, fino al peso che il motore dà all'asse. La linea rossa unisce gli obiettivi: è la direzione che seguirà la ricerca. Entrano solo gli assi di atmosfera, perché soggetto e veti dipendono dall'archivio. La forma dei rilievi è illustrativa.",
-    aria: "Plastico degli otto assi di direzione artistica, con il rilievo della lettura del brief di esempio.",
-  },
+  copyright: "© 2026 Vitor Guedes. Tutti i diritti riservati.",
   problem: {
     title: "Il brief parte in parole e torna in immagine",
     body: [
-      "Lavoro in strategia di marca, account e pianificazione da Camila. La direzione creativa arrivava al design solo per iscritto: accogliente, moderno, pieno di energia. Ognuno immaginava una foto diversa, e la differenza veniva fuori solo quando il pezzo tornava finito.",
+      "Lavoro in strategia di marca, account e pianificazione. La direzione creativa arrivava al design solo per iscritto: accogliente, moderno, pieno di energia. Ognuno immaginava una foto diversa, e la differenza veniva fuori solo quando il pezzo tornava finito.",
       "In un sondaggio su più di 1.700 professionisti in più di 70 paesi, l'80% di chi lavora nel marketing ha detto di scrivere buoni brief. Nelle agenzie creative, era d'accordo il 10%.",
       "Ho creato crIAtiva perché questa conversazione avvenga prima del layout, con le foto sul tavolo al posto degli aggettivi. Serve a chi scrive la richiesta e a chi disegna il pezzo.",
     ],
@@ -54,6 +47,15 @@ export const it: Text = {
         "Chiede",
         "Quando le foto migliori non sono d'accordo su qualcosa che il brief non ha detto, ne mostra due e chiede.",
       ],
+    ],
+    scene: [
+      "{all} foto, più vicine quando si somigliano",
+      "La linea rossa è ciò che il brief chiede per luce, colore e spazio libero",
+      "{vetoed} foto eliminate",
+      "Ogni colonna è una fascia di punteggio, dalla peggiore alla migliore",
+      "{sheet} foto nel provino",
+      "{marks} segni, {changed} foto sostituite",
+      "Le due foto della domanda",
     ],
     who: "Chi fa cosa",
     roles: [

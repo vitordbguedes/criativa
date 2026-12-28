@@ -6,20 +6,13 @@ export const fr: Text = {
   code: "Code",
   footer:
     "Projet personnel de Vitor Guedes. Construit avec des agents d'IA ; la règle métier, la décision produit et la validation sont les miennes.",
-  by: "par",
+  by: "Projet de Vitor Guedes",
   portfolio: "Portfolio",
-  copyright: "© 2026 Vitor Guedes · crIAtiva, projet original. Tous droits réservés.",
-  pending: "L'outil avec les photos n'est pas encore en ligne. En attendant, voyez comment le moteur lit un brief.",
-  model: {
-    label: "Brief d'exemple",
-    caption:
-      "Voici la lecture que le moteur de crIAtiva fait du brief d'exemple. Chaque mot souligné tombe sur l'axe qu'il déplace, et le relief monte là où les mots s'accordent, jusqu'au poids que le moteur donne à l'axe. La ligne rouge relie les cibles : c'est la direction que suivra la recherche. Seuls les axes d'ambiance entrent ici, car le sujet et les vetos dépendent du fonds. La forme des reliefs est illustrative.",
-    aria: "Maquette des huit axes de direction artistique, avec le relief de la lecture du brief d'exemple.",
-  },
+  copyright: "© 2026 Vitor Guedes. Tous droits réservés.",
   problem: {
     title: "Le brief part en mots et revient en image",
     body: [
-      "Je travaille en stratégie de marque, en gestion de clientèle et en planning chez Camila. La direction créative n'arrivait au design que par écrit : chaleureux, moderne, plein d'énergie. Chacun imaginait une photo, et l'écart n'apparaissait que lorsque la pièce revenait terminée.",
+      "Je travaille en stratégie de marque, en gestion de clientèle et en planning. La direction créative n'arrivait au design que par écrit : chaleureux, moderne, plein d'énergie. Chacun imaginait une photo, et l'écart n'apparaissait que lorsque la pièce revenait terminée.",
       "Dans une enquête auprès de plus de 1 700 professionnels dans plus de 70 pays, 80 % des gens du marketing ont dit écrire de bons briefs. Dans les agences créatives, 10 % étaient d'accord.",
       "J'ai fait crIAtiva pour que cette conversation ait lieu avant la mise en page, avec des photos sur la table au lieu d'adjectifs. Elle sert à celui qui écrit la demande et à celui qui dessine la pièce.",
     ],
@@ -54,6 +47,15 @@ export const fr: Text = {
         "Demande",
         "Quand les meilleures photos divergent sur un point que le brief n'a pas précisé, elle en montre deux et demande.",
       ],
+    ],
+    scene: [
+      "{all} photos, plus proches quand elles se ressemblent",
+      "La ligne rouge est ce que le brief demande en lumière, couleur et espace libre",
+      "{vetoed} photos éliminées",
+      "Chaque colonne est une tranche de note, de la moins bonne à la meilleure",
+      "{sheet} photos sur la planche contact",
+      "{marks} marques, {changed} photos remplacées",
+      "Les deux photos de la question",
     ],
     who: "Qui fait quoi",
     roles: [

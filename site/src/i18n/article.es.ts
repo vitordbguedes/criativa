@@ -6,20 +6,13 @@ export const es: Text = {
   code: "Código",
   footer:
     "Proyecto propio de Vitor Guedes. Construido con agentes de IA; la regla de negocio, la decisión de producto y la validación son mías.",
-  by: "de",
+  by: "Proyecto de Vitor Guedes",
   portfolio: "Portafolio",
-  copyright: "© 2026 Vitor Guedes · crIAtiva, proyecto de autoría propia. Todos los derechos reservados.",
-  pending: "La herramienta con fotos todavía no está en línea. Por ahora, mira cómo el motor lee un briefing.",
-  model: {
-    label: "Briefing de ejemplo",
-    caption:
-      "Esta es la lectura que el motor de crIAtiva hace del briefing de ejemplo. Cada palabra subrayada cae en el eje que mueve, y el relieve sube donde las palabras coinciden, hasta el peso que el motor da al eje. La línea roja une los objetivos: es la dirección que seguirá la búsqueda. Solo entran los ejes de clima, porque el asunto y los vetos dependen de la colección. La forma de los montes es ilustrativa.",
-    aria: "Maqueta de los ocho ejes de dirección de arte, con el relieve de la lectura del briefing de ejemplo.",
-  },
+  copyright: "© 2026 Vitor Guedes. Todos los derechos reservados.",
   problem: {
     title: "El briefing sale en palabras y vuelve en imagen",
     body: [
-      "Trabajo en estrategia de marca, atención al cliente y planificación en Camila. La dirección creativa llegaba al diseño solo por escrito: acogedor, moderno, con energía. Cada persona imaginaba una foto, y la diferencia solo aparecía cuando la pieza volvía terminada.",
+      "Trabajo en estrategia de marca, atención al cliente y planificación. La dirección creativa llegaba al diseño solo por escrito: acogedor, moderno, con energía. Cada persona imaginaba una foto, y la diferencia solo aparecía cuando la pieza volvía terminada.",
       "En una encuesta a más de 1.700 profesionales de más de 70 países, el 80% de la gente de marketing dijo que escribe buenos briefings. En las agencias creativas, el 10% estuvo de acuerdo.",
       "Hice crIAtiva para que esta conversación ocurra antes del diseño, con fotos sobre la mesa en lugar de adjetivos. Sirve a quien escribe el pedido y a quien diseña la pieza.",
     ],
@@ -51,6 +44,15 @@ export const es: Text = {
         "Cada marca mueve el objetivo de los ejes. El eje en el que coinciden las fotos aprobadas gana peso, y el briefing nunca sale de la cuenta.",
       ],
       ["Pregunta", "Cuando las mejores fotos discrepan en algo que el briefing no dijo, muestra dos y pregunta."],
+    ],
+    scene: [
+      "{all} fotos, más cerca cuanto más se parecen",
+      "La línea roja es lo que pide el briefing en luz, color y espacio libre",
+      "{vetoed} fotos eliminadas",
+      "Cada columna es un rango de nota, de la peor a la mejor",
+      "{sheet} fotos en la hoja",
+      "{marks} marcas, {changed} fotos cambiadas",
+      "Las dos fotos de la pregunta",
     ],
     who: "Quién hace qué",
     roles: [

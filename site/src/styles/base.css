@@ -2,25 +2,39 @@
 @import "@fontsource-variable/source-serif-4/wght.css";
 
 /*
- * Mesa de luz e folha de contato. Cinza neutro é o fundo em que fotógrafo
- * julga cor, porque não puxa a foto para nenhum lado. O vermelho é um lápis:
- * só aparece onde houve decisão.
+ * Sala escura e folha de contato. O grafite quase neutro deixa a foto mandar na
+ * cor. O vermelho é um lápis: só aparece onde houve decisão. A prancha pronta é
+ * a única coisa clara da página, como papel em cima da mesa de luz (.lit).
  */
 :root {
-  --ground: #d3d4d1;
-  --paper: #fbfcfa;
+  --ground: #0b0c0e;
+  --paper: #141518;
+  --raised: #1c1e22;
+  --ink: #f3f1ec;
+  --soft: #b3b1ab;
+  --line: #4a4c51;
+  --hair: #2a2c30;
+  --black: #0b0c0e;
+  --edge: #cbc8bf;
+  --edge-soft: #98968f;
+  --red: #ff5a36;
+  --pencil: #ff5a36;
+  --cold: #0f5c68;
+  --round: 22px;
+  --sans: "Special Gothic Variable", "Arial Narrow", Arial, sans-serif;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --side: clamp(18px, 3.4vw, 56px);
+  color-scheme: dark;
+}
+
+.lit {
+  --paper: #f7f6f2;
   --ink: #131312;
   --soft: #494946;
   --line: #a7a8a4;
   --hair: #d9dad7;
-  --black: #0e0e0d;
-  --edge: #cbc8bf;
-  --edge-soft: #8f8d86;
   --red: #cf2a10;
-  --pencil: #f0432a;
-  --sans: "Special Gothic Variable", "Arial Narrow", Arial, sans-serif;
-  --serif: "Source Serif 4 Variable", Georgia, serif;
-  --side: clamp(20px, 4vw, 56px);
+  color-scheme: light;
 }
 
 *,
@@ -36,6 +50,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  scrollbar-color: #4a4c51 #0b0c0e;
+}
+
+::selection {
+  background: #ff5a3655;
 }
 
 body {
@@ -145,60 +164,195 @@ mark.out {
   padding: 6px 12px;
 }
 
+/* Topo: três pílulas soltas sobre a luz do fundo. */
+
 .top {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
-  gap: 6px 22px;
-  min-height: 46px;
-  padding: 8px var(--side) 8px 24px;
-  font-size: 15px;
+  gap: 10px;
+  padding: 16px var(--side) 0;
+  font-size: 14.5px;
 }
 
 .top a {
   text-decoration: none;
 }
 
-.top a:hover {
-  text-decoration: underline 1px;
-}
-
-.top .name {
-  font-weight: 700;
-}
-
+.top > *,
 .top nav {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-left: auto;
+  height: 40px;
+  border-radius: 20px;
 }
 
-.top .langs {
-  display: flex;
-  gap: 14px;
+.top .author,
+.top nav,
+.top .code {
+  background: #ffffff12;
+  backdrop-filter: blur(14px);
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.top .author {
+  padding: 0 16px 0 11px;
+}
+
+.top .name {
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.top nav {
+  gap: 2px;
+  margin-left: auto;
+  padding: 0 5px;
 }
 
 .top nav a {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 30px;
+  border-radius: 15px;
   color: var(--soft);
 }
 
-.top .langs a:hover,
-.top .langs a[aria-current] {
+.top nav a[aria-current] {
+  background: var(--ink);
+  color: #0b0c0e;
+  font-weight: 600;
+}
+
+.top .code {
+  padding: 0 17px;
+}
+
+.top .author,
+.top .code,
+.top nav a {
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.top .author:hover,
+.top .code:hover {
+  background: #ffffff26;
+}
+
+.top nav a:not([aria-current]):hover {
+  background: #ffffff1c;
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
+}
+
+/* Abertura: título grande sobre a luz que vaza no filme. */
+
+.opening-band {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  padding: clamp(26px, 4.4vw, 60px) var(--side) clamp(26px, 3vw, 44px);
+}
+
+.leak {
+  position: absolute;
+  inset: -130px 0 -260px;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      42% 74% at calc(92% + var(--px) * 4%) calc(20% + var(--py) * 5%),
+      #ff7a3dd9 0,
+      #d6401d99 28%,
+      #7a1e1650 58%,
+      transparent 78%
+    ),
+    radial-gradient(38% 60% at calc(66% - var(--px) * 5%) -8%, #0f6f7dc0 0, #0c414d70 46%, transparent 76%),
+    radial-gradient(34% 60% at 4% 100%, #0d3b4a80 0, transparent 74%), var(--ground);
+  -webkit-mask-image: linear-gradient(#000 52%, transparent);
+  mask-image: linear-gradient(#000 52%, transparent);
+  transition: background 0.5s ease-out;
+}
+
+/* Grão de filme sobre a luz. */
+.leak::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+
+.opening-band h1 {
+  max-width: 17em;
+  font-size: clamp(38px, 5.7vw, 92px);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: clamp(16px, 1.9vw, 28px);
+}
+
+.under .lead {
+  max-width: 34em;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.45;
+  color: #dedbd4;
+  text-wrap: pretty;
+}
+
+.project-of {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.project-of:hover {
+  text-decoration: underline 1px;
 }
 
 @media (max-width: 720px) {
   .top {
-    padding: 8px 18px;
     flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
   }
 
-  .top nav,
-  .top .langs {
-    gap: 10px;
+  .top nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+  }
+
+  .top nav a {
+    flex: 1;
+  }
+
+  .top .code {
+    margin-left: auto;
   }
 }
 

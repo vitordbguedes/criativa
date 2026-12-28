@@ -1,0 +1,49 @@
+---
+import type { Lang } from "@criativa/motor";
+import { TEXT } from "../i18n/article.ts";
+import { UI } from "../i18n/index.ts";
+import { tell } from "../mesa/plan.ts";
+
+/** "Como ela decide": o texto passa e o acervo se reorganiza atrás, com as contas do motor. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { decide } = TEXT[lang];
+const { axes } = UI[lang];
+const { plan, facts } = tell(lang);
+const captions = decide.scene.map((line) =>
+  line.replaceAll(/\{(\w+)\}/g, (_, name: string) => String(facts[name as keyof typeof facts])),
+);
+const ends = (["light", "color", "air"] as const).map((axis) => [axes[axis].low, axes[axis].high]);
+---
+
+<section class="process" aria-labelledby="decide" data-mesa={JSON.stringify({ plan, ends })}>
+  <div class="scene" aria-hidden="true"><canvas></canvas></div>
+  <div class="story">
+    <div class="step opening" data-passo>
+      <h2 id="decide">{decide.title}</h2>
+      <p>{decide.intro}</p>
+      <p class="reading">{captions[0]}</p>
+    </div>
+    <ol>
+      {
+        decide.steps.map(([name, step], i) => (
+          <li class="step" data-passo>
+            <span class="count" aria-hidden="true">{i + 1}</span>
+            <h3>{name}</h3>
+            <p>{step}</p>
+            <p class="reading">{captions[i + 1]}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { start } from "../mesa/start.ts";
+
+  for (const section of document.querySelectorAll<HTMLElement>("[data-mesa]")) start(section);
+</script>

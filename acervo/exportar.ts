@@ -38,6 +38,9 @@ interface Candidate {
   origem: string;
 }
 
+/** Grade do quadro com todas as fotos. A cena do site usa os mesmos números. */
+const ATLAS = { cols: 21, rows: 20, w: 96, h: 72 };
+
 const [folder] = process.argv.slice(2);
 if (!folder) throw new Error("Falta a pasta de dados");
 const here = (path: string) => new URL(path, import.meta.url);
@@ -96,6 +99,24 @@ await Promise.all(
     }
   }),
 );
+
+// Todas as fotos num quadro só: a cena em 3D desenha o acervo inteiro com uma textura.
+await sharp({ create: { width: ATLAS.cols * ATLAS.w, height: ATLAS.rows * ATLAS.h, channels: 3, background: "#000" } })
+  .composite(
+    await Promise.all(
+      cards.map(async (card, at) => ({
+        input: await sharp(`${folder}/fotos/${card.id}.jpg`)
+          .rotate()
+          .toColourspace("srgb")
+          .resize({ width: ATLAS.w, height: ATLAS.h, fit: "cover", position: "attention" })
+          .toBuffer(),
+        left: (at % ATLAS.cols) * ATLAS.w,
+        top: Math.floor(at / ATLAS.cols) * ATLAS.h,
+      })),
+    ),
+  )
+  .webp({ quality: 68 })
+  .toFile(pathOf(images, "todas.webp"));
 
 await writeFile(new URL("acervo.json", data), JSON.stringify(photos.map(pack)));
 for (const lang of LANGS) {

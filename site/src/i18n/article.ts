@@ -10,14 +10,9 @@ export interface Text {
   languages: string;
   code: string;
   footer: string;
-  /** Assinatura do topo: "{by} Vitor✦". */
   by: string;
   portfolio: string;
   copyright: string;
-  /** Aparece no lugar da ferramenta enquanto o acervo não está em public/dados. */
-  pending: string;
-  /** Maquete do topo: a leitura do primeiro briefing de exemplo. */
-  model: { label: string; caption: string; aria: string };
   problem: {
     title: string;
     body: string[];
@@ -30,6 +25,8 @@ export interface Text {
     title: string;
     intro: string;
     steps: [name: string, text: string][];
+    /** Legenda da cena em 3D: a abertura e uma por passo. */
+    scene: string[];
     who: string;
     roles: [who: string, what: string][];
   };

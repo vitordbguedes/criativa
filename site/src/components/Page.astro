@@ -1,22 +1,18 @@
 ---
 import type { Lang } from "@criativa/motor";
 import { examplesFor } from "../data/examples.ts";
-import { hasCatalog, initialOf } from "../data/initial.ts";
+import { initialOf } from "../data/initial.ts";
 import { notesOf } from "../data/notes.ts";
-import serifItalic from "../fonts/instrument-serif/instrument-serif-latin-400-italic.woff2?url";
-import serifNormal from "../fonts/instrument-serif/instrument-serif-latin-400-normal.woff2?url";
 import { TEXT } from "../i18n/article.ts";
 import { UI } from "../i18n/index.ts";
 import { LANG_NAMES } from "../i18n/ui.ts";
 import Studio from "../studio/Studio.tsx";
 import Article from "./Article.astro";
-import Maquete from "./Maquete.astro";
-import SigMark from "./SigMark.astro";
+import Seal from "./Seal.astro";
 import "../styles/base.css";
 import "../styles/studio.css";
 import "../styles/article.css";
-import "../styles/maquete.css";
-import "../styles/selo.css";
+import "../styles/process.css";
 
 interface Props {
   lang: Lang;
@@ -28,7 +24,9 @@ const text = TEXT[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 // Com build.format "file", cada idioma é um .html na raiz.
 const path = (to: Lang) => (to === "pt" ? base : `${base}${to}.html`);
-const paths = Object.fromEntries((Object.keys(LANG_NAMES) as Lang[]).map((to) => [to, path(to)]));
+/** Todas as páginas ficam na mesma pasta: o link relativo funciona em qualquer endereço. */
+const file = (to: Lang) => (to === "pt" ? "./" : `./${to}.html`);
+const paths = Object.fromEntries((Object.keys(LANG_NAMES) as Lang[]).map((to) => [to, file(to)]));
 const portfolio = "https://vitordbguedes.github.io/vitor-guedes-portfolio/";
 const linkedin = "https://www.linkedin.com/in/vitormbguedes";
 const canonical = new URL(path(lang), Astro.site);
@@ -45,9 +43,7 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
     <meta name="description" content={ui.lead} />
     <meta name="author" content="Vitor Guedes" />
     <meta name="copyright" content="© 2026 Vitor Guedes" />
-    <meta name="theme-color" content="#d3d4d1" />
-    <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={serifItalic} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0b0c0e" />
     <link rel="icon" href={`${base}icone.svg`} type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {langs.map((to) => <link rel="alternate" hreflang={to === "pt" ? "pt-BR" : to} href={new URL(path(to), Astro.site)} />)}
@@ -75,29 +71,25 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
   <body>
     <a class="skip" href="#ferramenta">{text.skip}</a>
     <header class="top">
-      <span class="title">
-        <span class="name">crIAtiva</span>
-        <a class="byline" href={portfolio} target="_blank" rel="noopener">{text.by} <SigMark /></a>
-      </span>
+      <a class="author" href={portfolio}><Seal size={20} /> <span>Vitor Guedes</span></a>
+      <span class="name">crIAtiva</span>
       <nav aria-label={text.languages}>
-        <span class="langs">
-          {
-            langs.map((to) => (
-              <a
-                href={path(to)}
-                hreflang={to}
-                lang={to}
-                title={LANG_NAMES[to]}
-                aria-current={to === lang ? "true" : undefined}
-                data-idioma-alvo={to}
-              >
-                {to.toUpperCase()}
-              </a>
-            ))
-          }
-        </span>
-        <a href="https://github.com/vitordbguedes/criativa">{text.code}</a>
+        {
+          langs.map((to) => (
+            <a
+              href={file(to)}
+              hreflang={to}
+              lang={to}
+              title={LANG_NAMES[to]}
+              aria-current={to === lang ? "true" : undefined}
+              data-idioma-alvo={to}
+            >
+              {to.toUpperCase()}
+            </a>
+          ))
+        }
       </nav>
+      <a class="code" href="https://github.com/vitordbguedes/criativa">{text.code}</a>
     </header>
     <script is:inline>
       document.querySelectorAll("[data-idioma-alvo]").forEach((link) => {
@@ -110,32 +102,47 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
       });
     </script>
     <main>
+      <div class="opening-band">
+        <div class="leak" aria-hidden="true"></div>
+        <h1>{ui.title}</h1>
+        <div class="under">
+          <p class="lead">{ui.lead}</p>
+          <a class="project-of" href={portfolio}><Seal size={18} /> {text.by}</a>
+        </div>
+      </div>
       <div id="ferramenta">
-        {
-          hasCatalog() ? (
-            <>
-              <Studio client:load lang={lang} ui={ui} notes={notesOf(lang)} examples={examplesFor(lang)} initial={initialOf(lang)} />
-              <Maquete lang={lang} heading={false} />
-            </>
-          ) : (
-            <Maquete lang={lang} heading>
-              <p class="pending">{text.pending}</p>
-            </Maquete>
-          )
-        }
+        <Studio
+          client:load
+          lang={lang}
+          ui={ui}
+          notes={notesOf(lang)}
+          examples={examplesFor(lang)}
+          initial={initialOf(lang)}
+        />
       </div>
       <Article lang={lang} />
     </main>
     <footer class="foot">
-      <p>{text.footer}</p>
-      <div class="selo">
-        <a class="selo-sig" href={portfolio} target="_blank" rel="noopener"><SigMark full /></a>
-        <p class="selo-copy">{text.copyright}</p>
-        <p class="selo-links">
-          <a href={portfolio} target="_blank" rel="noopener">{text.portfolio} <span aria-hidden="true">↗</span></a>
-          <a href={linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <p class="made">{text.footer}</p>
+      <div class="authorship">
+        <a class="author" href={portfolio}><Seal size={26} /> <span>Vitor Guedes</span></a>
+        <p>{text.copyright}</p>
+        <p class="links">
+          <a href={portfolio}>{text.portfolio}</a>
+          <a href={linkedin}>LinkedIn</a>
+          <a href="https://github.com/vitordbguedes/criativa">{text.code}</a>
         </p>
       </div>
     </footer>
+    <script>
+      // A luz do fundo acompanha o cursor, de leve. Quem pediu menos movimento não recebe isso.
+      const band = document.querySelector<HTMLElement>(".opening-band");
+      if (band && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+        band.addEventListener("pointermove", (event) => {
+          band.style.setProperty("--px", String(event.clientX / innerWidth - 0.5));
+          band.style.setProperty("--py", String(event.clientY / band.clientHeight - 0.5));
+        });
+      }
+    </script>
   </body>
 </html>

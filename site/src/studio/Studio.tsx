@@ -123,32 +123,32 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
   return (
     <div className="studio">
       <div className="desk">
-        <h1>{ui.title}</h1>
-        <p className="lead">{ui.lead}</p>
-        <Brief
-          ui={ui}
-          brief={state.brief}
-          evidence={input.brief === state.brief ? view.evidence : []}
-          format={state.format ?? direction.format}
-          examples={examples}
-          example={state.example}
-          onBrief={(text) => act({ type: "brief", text })}
-          onFormat={(format) => act({ type: "format", format })}
-          onExample={(example) => act({ type: "example", example })}
-        />
-        <Reading
-          ui={ui}
-          direction={direction}
-          manual={state.manual}
-          frames={frames}
-          missing={view.missing}
-          label={label}
-          onAxis={(axis, value) => act({ type: "axis", axis, value })}
-          onReset={() => act({ type: "resetAxes" })}
-        />
+        <div className="pinned">
+          <Brief
+            ui={ui}
+            brief={state.brief}
+            evidence={input.brief === state.brief ? view.evidence : []}
+            format={state.format ?? direction.format}
+            examples={examples}
+            example={state.example}
+            onBrief={(text) => act({ type: "brief", text })}
+            onFormat={(format) => act({ type: "format", format })}
+            onExample={(example) => act({ type: "example", example })}
+          />
+          <Reading
+            ui={ui}
+            direction={direction}
+            manual={state.manual}
+            frames={frames}
+            missing={view.missing}
+            label={label}
+            onAxis={(axis, value) => act({ type: "axis", axis, value })}
+            onReset={() => act({ type: "resetAxes" })}
+          />
+        </div>
       </div>
 
-      <div className={tab === "sheet" ? "table dark" : "table"}>
+      <div className={tab === "sheet" ? "table" : "table lit"}>
         <header className="bar">
           <div role="tablist" aria-label={ui.sheet}>
             <button type="button" role="tab" aria-selected={tab === "sheet"} onClick={() => setTab("sheet")}>

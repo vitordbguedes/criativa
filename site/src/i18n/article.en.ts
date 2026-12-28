@@ -6,20 +6,13 @@ export const en: Text = {
   code: "Code",
   footer:
     "Personal project by Vitor Guedes. Built with AI agents; the business rules, the product decisions and the validation are mine.",
-  by: "by",
+  by: "A project by Vitor Guedes",
   portfolio: "Portfolio",
-  copyright: "© 2026 Vitor Guedes · crIAtiva, an original project. All rights reserved.",
-  pending: "The tool with photos is not live yet. For now, see how the engine reads a brief.",
-  model: {
-    label: "Example brief",
-    caption:
-      "This is how the crIAtiva engine reads the example brief. Each underlined word lands on the axis it moves, and the terrain rises where the words agree, up to the weight the engine gives that axis. The red line joins the targets: it is the direction the search will take. Only the mood axes are shown, because subject and vetoes depend on the photo collection. The shape of the hills is illustrative.",
-    aria: "Scale model of the eight art direction axes, raised by the reading of the example brief.",
-  },
+  copyright: "© 2026 Vitor Guedes. All rights reserved.",
   problem: {
     title: "The brief goes out in words and comes back as an image",
     body: [
-      "I work in brand strategy, account management and planning at Camila. Creative direction reached design only in writing: cozy, modern, full of energy. Each person pictured a different photo, and the gap only showed when the piece came back finished.",
+      "I work in brand strategy, account management and planning. Creative direction reached design only in writing: cozy, modern, full of energy. Each person pictured a different photo, and the gap only showed when the piece came back finished.",
       "In a survey of more than 1,700 professionals in more than 70 countries, 80% of marketers said they write good briefs. Among creative agencies, 10% agreed.",
       "I made crIAtiva so this conversation happens before the layout, with photos on the table instead of adjectives. It serves the person who writes the request and the person who designs the piece.",
     ],
@@ -54,6 +47,15 @@ export const en: Text = {
         "Each mark moves the target on the axes. The axis on which the approved photos agree gains weight, and the brief never leaves the calculation.",
       ],
       ["Asks", "When the best photos disagree on something the brief did not say, it shows two and asks."],
+    ],
+    scene: [
+      "{all} photos, closer together when they look alike",
+      "The red line is what the brief asks for in light, colour and free space",
+      "{vetoed} photos removed",
+      "Each column is a score range, from worst to best",
+      "{sheet} photos on the sheet",
+      "{marks} marks, {changed} photos replaced",
+      "The two photos in the question",
     ],
     who: "Who does what",
     roles: [

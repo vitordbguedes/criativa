@@ -1,12 +1,13 @@
 ---
 import type { Lang } from "@criativa/motor";
-import { catalogOf, hasCatalog } from "../data/initial.ts";
+import { catalogOf } from "../data/initial.ts";
 import { RESULTS } from "../data/results.ts";
 import { sameWord } from "../data/sameWord.ts";
 import { TEXT } from "../i18n/article.ts";
 import { UI } from "../i18n/index.ts";
 import { photoUrl } from "../studio/assets.ts";
 import { fact } from "../studio/explain.ts";
+import Process from "./Process.astro";
 
 interface Props {
   lang: Lang;
@@ -16,10 +17,10 @@ const { lang } = Astro.props;
 const text = TEXT[lang];
 const ui = UI[lang];
 const locale = lang === "pt" ? "pt-BR" : lang;
-const catalog = hasCatalog() ? catalogOf(lang) : null;
+const catalog = catalogOf(lang);
 const results = RESULTS;
 
-const known: Record<string, number | undefined> = { n: catalog?.photos.length, tests: results?.tests };
+const known: Record<string, number | undefined> = { n: catalog.photos.length, tests: results?.tests };
 const number = new Intl.NumberFormat(locale);
 const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
@@ -37,7 +38,7 @@ function fill(line: string, values: object = known): string | null {
 }
 
 const capital = (line: string) => line.charAt(0).toUpperCase() + line.slice(1);
-const sets = catalog ? text.problem.words.flatMap((word) => sameWord(catalog, word) ?? []) : [];
+const sets = text.problem.words.flatMap((word) => sameWord(catalog, word) ?? []);
 const limits = text.limits.items.map((item) => fill(item)).filter((item) => item !== null);
 const record = text.record.rows.flatMap(([name, value]) => {
   const filled = fill(value);
@@ -75,7 +76,7 @@ const point = (value: number, at: number) => {
                   <li>
                     <img
                       src={photoUrl(photo.id, "small")}
-                      alt={catalog?.alt[photo.id] ?? ""}
+                      alt={catalog.alt[photo.id] ?? ""}
                       width={photo.width}
                       height={photo.height}
                       loading="lazy"
@@ -99,20 +100,10 @@ const point = (value: number, at: number) => {
     }
   </section>
 
-  <section class="block" aria-labelledby="decide">
-    <h2 id="decide">{text.decide.title}</h2>
-    <p class="intro">{text.decide.intro}</p>
-    <ol class="steps">
-      {
-        text.decide.steps.map(([name, step]) => (
-          <li>
-            <h3>{name}</h3>
-            <p>{step}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <h3 class="subhead">{text.decide.who}</h3>
+  <Process lang={lang} />
+
+  <section class="block" aria-labelledby="quem">
+    <h2 id="quem">{text.decide.who}</h2>
     <dl class="roles">
       {
         text.decide.roles.map(([who, what]) => (

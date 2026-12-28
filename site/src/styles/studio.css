@@ -1,7 +1,13 @@
 .studio {
   display: grid;
   grid-template-columns: minmax(360px, 27vw) minmax(0, 1fr);
-  min-height: calc(100svh - 46px);
+  margin: 0 var(--side);
+  border-radius: var(--round);
+  overflow: clip;
+  background: var(--black);
+  box-shadow:
+    0 0 0 1px #ffffff14,
+    0 40px 90px -30px #000;
 }
 
 .desk {
@@ -9,26 +15,15 @@
   padding: 22px 24px 28px;
 }
 
-.desk h1 {
-  font-size: 25px;
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.008em;
-  text-wrap: balance;
-}
-
-.desk .lead {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.42;
-  color: var(--soft);
+/* O briefing fica à vista enquanto a folha rola. */
+@media (min-width: 861px) and (min-height: 820px) {
+  .pinned {
+    position: sticky;
+    top: 22px;
+  }
 }
 
 /* Briefing */
-
-.brief {
-  margin-top: 20px;
-}
 
 .field,
 .reading h2 {
@@ -72,11 +67,11 @@
 }
 
 .paper textarea::selection {
-  background: #cf2a1033;
+  background: #ff5a3644;
 }
 
 .paper textarea::placeholder {
-  color: #6c6c68;
+  color: #98968f;
 }
 
 .choices {
@@ -87,34 +82,40 @@
 .choices fieldset {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 14px;
+  gap: 6px;
 }
 
 .choices legend {
   float: left;
+  width: 100%;
+  margin-bottom: 2px;
   color: var(--soft);
 }
 
 .choices fieldset button {
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
+  padding: 5px 12px 6px;
+  border-radius: 16px;
+  background: #ffffff10;
   text-align: left;
+  line-height: 1.3;
+  transition: background-color 0.2s;
 }
 
 .choices fieldset button:hover {
-  text-decoration-thickness: 2px;
+  background: #ffffff24;
 }
 
 .choices fieldset button[aria-pressed="true"] {
-  text-decoration: none;
-  font-weight: 700;
+  background: var(--ink);
+  color: #0b0c0e;
+  font-weight: 600;
 }
 
 .format {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 14px;
 }
 
 .format span {
@@ -123,12 +124,20 @@
 
 .format select {
   appearance: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23131312' stroke-width='1.5'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23f3f1ec' stroke-width='1.5'/%3E%3C/svg%3E")
     no-repeat right center;
   border: 0;
   border-bottom: 1px solid var(--ink);
   border-radius: 0;
   padding: 1px 18px 1px 0;
+}
+
+.format option {
+  background: var(--paper);
+}
+
+.lit .format select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23131312' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 /* Leitura */
@@ -185,7 +194,7 @@
 }
 
 .axis.quiet {
-  color: #6c6c68;
+  color: #98968f;
 }
 
 .track {
@@ -205,7 +214,7 @@
   position: absolute;
   top: 7px;
   height: 11px;
-  border-left: 1px solid #13131266;
+  border-left: 1px solid #f3f1ec70;
 }
 
 .track input {
@@ -237,18 +246,18 @@
 }
 
 .quiet .track i {
-  border-color: #13131233;
+  border-color: #f3f1ec38;
 }
 
 .quiet .track input::-webkit-slider-thumb {
   background: var(--paper);
-  border: 1px solid #8a8a86;
+  border: 1px solid #98968f;
   height: 13px;
 }
 
 .quiet .track input::-moz-range-thumb {
   background: var(--paper);
-  border: 1px solid #8a8a86;
+  border: 1px solid #98968f;
   height: 13px;
   box-sizing: border-box;
 }
@@ -266,9 +275,13 @@
   min-width: 0;
 }
 
-.table.dark {
+.table:not(.lit) {
   background: var(--black);
   color: var(--edge);
+}
+
+.lit {
+  color: var(--ink);
 }
 
 .bar {
@@ -298,7 +311,7 @@
   box-shadow: 0 2px 0 currentColor;
 }
 
-.dark .bar [aria-selected="true"] {
+.table:not(.lit) .bar [aria-selected="true"] {
   color: #fff;
 }
 
@@ -337,6 +350,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 2px;
+  transition: filter 0.35s;
+}
+
+/* A foto sob o cursor acende e as outras baixam a luz. */
+@media (hover: hover) {
+  .strips:has(.photo:hover) .photo:not(:hover) img {
+    filter: brightness(0.62);
+  }
 }
 
 .photo:focus-visible {
@@ -417,7 +439,7 @@
   min-height: 54px;
   margin-top: 8px;
   padding-top: 11px;
-  border-top: 1px solid #34332f;
+  border-top: 1px solid #2a2c30;
   font-size: 15.5px;
   line-height: 1.42;
   color: #eceae4;
@@ -450,7 +472,7 @@
   align-items: end;
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid #34332f;
+  border-top: 1px solid #2a2c30;
 }
 
 .question h2 {
@@ -502,7 +524,7 @@
   gap: 14px 12px;
   margin: 2px 0 16px;
   padding: 14px 0 16px;
-  border-block: 1px solid #34332f;
+  border-block: 1px solid #2a2c30;
   font-size: 13.5px;
   line-height: 1.3;
 }
@@ -615,7 +637,8 @@
   justify-content: center;
   gap: 8px;
   height: 44px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
   font-weight: 600;
 }
 
@@ -626,17 +649,17 @@
 }
 
 .verdict button:hover {
-  background: #fff;
+  background: var(--raised);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .verdict [aria-pressed="true"] {
   background: var(--ink);
-  color: #fff;
+  color: #0b0c0e;
 }
 
 .verdict [aria-pressed="true"] .icon {
-  color: var(--pencil);
+  color: #cf2a10;
 }
 
 .facts h3 {
@@ -812,7 +835,8 @@
 }
 
 .deliver .main {
-  padding: 9px 18px;
+  padding: 9px 20px;
+  border-radius: 22px;
   background: var(--ink);
   color: #fff;
   font-weight: 600;
@@ -836,8 +860,12 @@
     display: block;
   }
 
+  .studio {
+    margin: 0 8px;
+  }
+
   .desk {
-    padding: 6px 18px 20px;
+    padding: 18px 16px 20px;
   }
 
   .table {
@@ -907,6 +935,7 @@
   }
 
   .top,
+  .opening-band,
   .desk,
   .bar,
   .deliver,

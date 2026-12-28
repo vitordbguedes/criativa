@@ -97,7 +97,7 @@ export function Board({ ui, lang, notes, frames, direction, label, onOpen }: Pro
             <div className="palette">
               {board.palette.map(({ hex, share, ink }) => (
                 <span key={hex} style={{ background: hex, color: ink, flexGrow: Math.max(0.06, share) }}>
-                  {hex.toUpperCase()}
+                  {share > 0.09 && hex.toUpperCase()}
                 </span>
               ))}
             </div>
