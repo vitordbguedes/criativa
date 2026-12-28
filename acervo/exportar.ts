@@ -60,8 +60,15 @@ await Promise.all(
       const [people, motion, distance] = card.scene;
       const image = sharp(path).rotate().toColourspace("srgb");
       const { width, height } = await image.metadata();
-      await image.clone().resize({ height: 300 }).webp({ quality: 74 }).toFile(pathOf(images, `p/${card.id}.webp`));
-      await image.clone().webp({ quality: 78 }).toFile(pathOf(images, `g/${card.id}.webp`));
+      await image
+        .clone()
+        .resize({ height: 300 })
+        .webp({ quality: 74 })
+        .toFile(pathOf(images, `p/${card.id}.webp`));
+      await image
+        .clone()
+        .webp({ quality: 78 })
+        .toFile(pathOf(images, `g/${card.id}.webp`));
       photos[at] = {
         id: card.id,
         width: width as number,
