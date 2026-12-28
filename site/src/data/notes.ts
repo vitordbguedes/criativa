@@ -1,4 +1,9 @@
 import type { Lang } from "@criativa/motor";
+import { en } from "./notes.en.ts";
+import { es } from "./notes.es.ts";
+import { fr } from "./notes.fr.ts";
+import { it } from "./notes.it.ts";
+import { pt } from "./notes.pt.ts";
 
 /**
  * O que aproveitar de cada foto e o que não levar, em frases reutilizáveis.
@@ -10,7 +15,8 @@ export interface Notes {
   care: Record<string, string>;
 }
 
-/** As frases de cada código ainda não estão no repositório. Sem elas, os trechos de uso e cuidado ficam vazios. */
-export function notesOf(_lang: Lang): Notes {
-  return { use: {}, care: {} };
+const NOTES: Record<Lang, Notes> = { pt, en, es, it, fr };
+
+export function notesOf(lang: Lang): Notes {
+  return NOTES[lang];
 }

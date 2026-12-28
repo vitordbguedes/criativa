@@ -27,7 +27,7 @@ export const VETO = 0.5;
 /** "Sem gente" aceita uma figura mínima na paisagem, mais que isso não. */
 export const PEOPLE_LIMIT = 0.3;
 /** Entre a melhor nota e a variedade, quanto vale a nota. */
-export const RELEVANCE = 0.72;
+export const RELEVANCE = 0.9;
 
 /**
  * O que o briefing manda evitar elimina a foto. Se fosse desconto, uma foto de

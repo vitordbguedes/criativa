@@ -19,6 +19,9 @@ import {
 /** Quantas fotos cabem na folha e quantas a crIAtiva já circula para a prancha. */
 export const SHEET_SIZE = 24;
 export const BOARD_SIZE = 6;
+/** Daqui para baixo da melhor nota a foto só encheria espaço. A folha encolhe, mas não some. */
+const WORTH_SHOWING = 0.5;
+const SMALLEST_SHEET = 12;
 /** Abaixo disto a melhor foto do acervo ainda é fraca para a palavra. */
 const COVERED = 0.5;
 
@@ -75,7 +78,11 @@ export function compute(catalog: Catalog, input: Input): View {
   const sheet = rank(photos, direction, words, { size: SHEET_SIZE * 2, taste, out });
   const chosen = sheet.picks.filter((pick) => yes.has(pick.photo.id));
   const others = sheet.picks.filter((pick) => !yes.has(pick.photo.id));
-  const picks = [...chosen, ...others].slice(0, SHEET_SIZE).sort((a, b) => b.account.score - a.account.score);
+  const floor = WORTH_SHOWING * Math.max(0, ...sheet.picks.map((pick) => pick.account.score));
+  const picks = [...chosen, ...others]
+    .filter((pick, at) => at < Math.max(SMALLEST_SHEET, chosen.length) || pick.account.score >= floor)
+    .slice(0, SHEET_SIZE)
+    .sort((a, b) => b.account.score - a.account.score);
   const suggested = new Set(others.slice(0, Math.max(0, BOARD_SIZE - chosen.length)).map((pick) => pick.photo.id));
   const question = ask(sheet.picks, direction, input.answers);
 

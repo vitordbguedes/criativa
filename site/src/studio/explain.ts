@@ -4,13 +4,15 @@ import type { Ui } from "../i18n/ui.ts";
 /** Estes eixos são posição na fila de fotos medidas, então dá para dizer "mais escura que 88%". */
 const RANKED: ReadonlySet<Axis> = new Set(["light", "contrast", "temperature", "color", "air"]);
 
+const MIDDLE = [0.42, 0.58] as const;
+
 export function list(lang: Lang, items: string[]): string {
   return new Intl.ListFormat(lang, { type: "conjunction" }).format(items);
 }
 
 /** O que a foto tem naquele eixo, em palavras. Vazio quando ela está no meio do caminho. */
 export function fact(ui: Ui, axis: Axis, value: number): string {
-  if (value > 0.42 && value < 0.58) return "";
+  if (value > MIDDLE[0] && value < MIDDLE[1]) return "";
   const high = value >= 0.5;
   const text = ui.facts[axis][high ? "high" : "low"];
   // Arredonda para baixo e nunca diz 100%: a própria foto não é maior que ela mesma.
@@ -52,11 +54,17 @@ export function explain(ui: Ui, lang: Lang, account: Account, direction: Directi
       ui.but
         .replace("{axis}", ui.axes[hurt.axis].name.toLowerCase())
         .replace("{asked}", ui.axes[hurt.axis][side])
-        .replace("{has}", ui.axes[hurt.axis][hurt.has < 0.5 ? "low" : "high"]),
+        .replace("{has}", place(ui, hurt.axis, hurt.has)),
     );
   }
   if (!sentences.length && direction.subjects.length === 0 && !account.axes.length) return ui.noReason;
   return sentences.join(" ");
+}
+
+/** O lado do eixo em que a foto está. No meio do caminho, dizer um dos dois seria mentira. */
+function place(ui: Ui, axis: Axis, value: number): string {
+  if (value > MIDDLE[0] && value < MIDDLE[1]) return ui.middle;
+  return ui.axes[axis][value < 0.5 ? "low" : "high"];
 }
 
 /** A direção inteira numa linha, para abrir a prancha. */

@@ -40,6 +40,8 @@ export interface Ui {
   shows: string;
   /** O briefing pede {axis} {asked}, e a foto é {has}. */
   but: string;
+  /** A foto não está em nenhum dos dois lados do eixo. */
+  middle: string;
   noReason: string;
   noCut: string;
   parts: { subject: string; mood: string; format: string; marks: string };

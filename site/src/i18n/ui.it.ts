@@ -62,6 +62,7 @@ export const it: Ui = {
   },
   shows: "Mostra {words}.",
   but: "Perde punti su {axis}: {asked} nella richiesta, {has} nella foto.",
+  middle: "a metà strada",
   noReason: "Il brief è ancora vuoto. Queste sono le foto più diverse tra loro, per cominciare da qui.",
   noCut: "Foto intera",
   parts: { subject: "Soggetto", mood: "Clima", format: "Formato", marks: "I tuoi segni" },

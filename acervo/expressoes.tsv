@@ -158,3 +158,348 @@ flores secas	dried flowers	flores secas	fiori secchi	fleurs séchées
 roupa no varal	clothesline	ropa tendida	panni stesi	linge étendu
 moto antiga	vintage motorcycle	moto antigua	moto d'epoca	moto ancienne
 trabalho manual	manual work	trabajo manual	lavoro manuale	travail manuel
+padeiro	baker	panadero	panettiere	boulanger
+padeiros	bakers	panaderos	panettieri	boulangers
+costureira	seamstress	costurera	sarta	couturière
+costureiras	seamstresses	costureras	sarte	couturières
+alfaiate	tailor	sastre	sarto	tailleur
+mecânico	mechanic	mecánico	meccanico	mécanicien
+marceneiro	carpenter	carpintero	falegname	menuisier
+marcenaria	woodworking	carpintería	falegnameria	menuiserie
+sapateiro	shoemaker	zapatero	calzolaio	cordonnier
+barbeiro	barber	barbero	barbiere	barbier
+barbearia	barbershop	barbería	barbieria	salon de barbier
+cabeleireiro	hairdresser	peluquero	parrucchiere	coiffeur
+salão de beleza	beauty salon	salón de belleza	salone di bellezza	salon de beauté
+cozinheiro	cook	cocinero	cuoco	cuisinier
+chef de cozinha	chef	chef de cocina	chef di cucina	chef cuisinier
+garçom	waiter	camarero	cameriere	serveur
+barista	barista	barista	barista	barista
+feirante	market vendor	vendedor de mercado	venditore ambulante	vendeur de marché
+comerciante	shopkeeper	comerciante	commerciante	commerçant
+comerciantes	shopkeepers	comerciantes	commercianti	commerçants
+agricultor	farmer	agricultor	agricoltore	agriculteur
+agricultores	farmers	agricultores	agricoltori	agriculteurs
+pescador	fisherman	pescador	pescatore	pêcheur
+pescadores	fishermen	pescadores	pescatori	pêcheurs
+jardineiro	gardener	jardinero	giardiniere	jardinier
+pedreiro	bricklayer	albañil	muratore	maçon
+operário	factory worker	obrero	operaio	ouvrier
+operários	factory workers	obreros	operai	ouvriers
+soldador	welder	soldador	saldatore	soudeur
+soldagem	welding	soldadura	saldatura	soudure
+faíscas	sparks	chispas	scintille	étincelles
+eletricista	electrician	electricista	elettricista	électricien
+ceramista	potter	ceramista	ceramista	céramiste
+cerâmica	ceramics	cerámica	ceramica	céramique
+olaria	pottery	alfarería	terracotta	poterie
+artesão	craftsman	artesano	artigiano	artisan
+artesãos	craftsmen	artesanos	artigiani	artisans
+artesanato	handicraft	artesanía	artigianato	artisanat
+oficina	workshop	taller	officina	atelier
+ferramentas	tools	herramientas	attrezzi	outils
+enfermeira	nurse	enfermera	infermiera	infirmière
+dentista	dentist	dentista	dentista	dentiste
+veterinário	veterinarian	veterinario	veterinario	vétérinaire
+fisioterapia	physiotherapy	fisioterapia	fisioterapia	kinésithérapie
+farmácia	pharmacy	farmacia	farmacia	pharmacie
+professor	teacher	profesor	insegnante	professeur
+estudantes	students	estudiantes	studenti	étudiants
+músico	musician	músico	musicista	musicien
+músicos	musicians	músicos	musicisti	musiciens
+bailarina	ballerina	bailarina	ballerina	ballerine
+bailarinos	dancers	bailarines	ballerini	danseurs
+fotógrafo	photographer	fotógrafo	fotografo	photographe
+pintor	painter	pintor	pittore	peintre
+ciclista	cyclist	ciclista	ciclista	cycliste
+ciclistas	cyclists	ciclistas	ciclisti	cyclistes
+corredor de rua	runner	corredor	corridore	coureur
+corredores	runners	corredores	corridori	coureurs
+nadador	swimmer	nadador	nuotatore	nageur
+surfista	surfer	surfista	surfista	surfeur
+skatista	skateboarder	patinador	skater	skateur
+motociclista	motorcyclist	motociclista	motociclista	motard
+motorista	driver	conductor	autista	conducteur
+entregador	delivery person	repartidor	fattorino	livreur
+padaria	bakery	panadería	panificio	boulangerie
+confeitaria	pastry shop	pastelería	pasticceria	pâtisserie
+restaurante	restaurant	restaurante	ristorante	restaurant
+açougue	butcher shop	carnicería	macelleria	boucherie
+supermercado	supermarket	supermercado	supermercato	supermarché
+mercearia	grocery store	tienda de abarrotes	negozio di alimentari	épicerie
+vitrine	shop window	escaparate	vetrina	vitrine
+floricultura	flower shop	floristería	fioraio	fleuriste
+papelaria	stationery	papelería	cartoleria	papeterie
+livraria	bookstore	librería	libreria	librairie
+biblioteca	library	biblioteca	biblioteca	bibliothèque
+museu	museum	museo	museo	musée
+armazém	warehouse	almacén	magazzino	entrepôt
+fábrica	factory	fábrica	fabbrica	usine
+vinhedo	vineyard	viñedo	vigneto	vignoble
+plantação	plantation	plantación	piantagione	plantation
+trator	tractor	tractor	trattore	tracteur
+colheita	harvest	cosecha	raccolto	récolte
+trigo	wheat	trigo	grano	blé
+milho	corn	maíz	mais	maïs
+farinha	flour	harina	farina	farine
+forno	oven	horno	forno	four
+fornos	ovens	hornos	forni	fours
+macarrão	pasta	pasta	spaghetti	pâtes
+pizza	pizza	pizza	pizza	pizza
+hambúrguer	hamburger	hamburguesa	hamburger	hamburger
+sanduíche	sandwich	sándwich	panino	sandwich
+batata frita	french fries	papas fritas	patatine fritte	frites
+salada	salad	ensalada	insalata	salade
+sopa	soup	sopa	zuppa	soupe
+legumes	vegetables	verduras	verdure	légumes
+cenoura	carrot	zanahoria	carota	carotte
+tomate	tomato	tomate	pomodoro	tomate
+abóbora	pumpkin	calabaza	zucca	citrouille
+pimenta	pepper	pimienta	peperoncino	piment
+especiarias	spices	especias	spezie	épices
+maçã	apple	manzana	mela	pomme
+banana	banana	plátano	banana	banane
+morango	strawberry	fresa	fragola	fraise
+morangos	strawberries	fresas	fragole	fraises
+limão	lemon	limón	limone	citron
+limões	lemons	limones	limoni	citrons
+limonada	lemonade	limonada	limonata	limonade
+uva	grape	uva	uva	raisin
+melancia	watermelon	sandía	anguria	pastèque
+abacate	avocado	aguacate	avocado	avocat
+chá	tea	té	tè	thé
+mel	honey	miel	miele	miel
+chocolate	chocolate	chocolate	cioccolato	chocolat
+biscoito	cookie	galleta	biscotto	biscuit
+panqueca	pancake	panqueque	pancake	crêpe
+café da manhã	breakfast	desayuno	colazione	petit déjeuner
+aperitivo	aperitif	aperitivo	aperitivo	apéritif
+piquenique	picnic	picnic	picnic	pique nique
+churrasco	barbecue	barbacoa	grigliata	barbecue
+coquetel	cocktail	cóctel	cocktail	cocktail
+girafa	giraffe	jirafa	giraffa	girafe
+elefante	elephant	elefante	elefante	éléphant
+zebra	zebra	cebra	zebra	zèbre
+macaco	monkey	mono	scimmia	singe
+urso	bear	oso	orso	ours
+lobo	wolf	lobo	lupo	loup
+raposa	fox	zorro	volpe	renard
+coelho	rabbit	conejo	coniglio	lapin
+ovelha	sheep	oveja	pecora	mouton
+galinha	chicken	gallina	gallina	poule
+pato	duck	pato	anatra	canard
+coruja	owl	búho	gufo	hibou
+águia	eagle	águila	aquila	aigle
+pinguim	penguin	pingüino	pinguino	manchot
+golfinho	dolphin	delfín	delfino	dauphin
+baleia	whale	ballena	balena	baleine
+tubarão	shark	tiburón	squalo	requin
+tartaruga	turtle	tortuga	tartaruga	tortue
+borboleta	butterfly	mariposa	farfalla	papillon
+borboletas	butterflies	mariposas	farfalle	papillons
+abelha	bee	abeja	ape	abeille
+aranha	spider	araña	ragno	araignée
+sapo	frog	rana	rana	grenouille
+filhote	puppy	cachorro	cucciolo	chiot
+astronauta	astronaut	astronauta	astronauta	astronaute
+foguete	rocket	cohete	razzo	fusée
+satélite	satellite	satélite	satellite	satellite
+drone	drone	dron	drone	drone
+submarino	submarine	submarino	sottomarino	sous marin
+helicóptero	helicopter	helicóptero	elicottero	hélicoptère
+veleiro	sailboat	velero	barca a vela	voilier
+canoa	canoe	canoa	canoa	canoë
+caminhão	truck	camión	camion	camion
+bicicleta	bicycle	bicicleta	bicicletta	vélo
+bicicletas	bicycles	bicicletas	biciclette	vélos
+patinete	scooter	patinete	monopattino	trottinette
+metrô	subway	metro	metropolitana	métro
+trilhos	railway tracks	vías del tren	binari	rails
+aeroporto	airport	aeropuerto	aeroporto	aéroport
+mala de viagem	suitcase	maleta	valigia	valise
+mochila	backpack	mochila	zaino	sac à dos
+mapa	map	mapa	mappa	carte routière
+trilha	hiking trail	sendero	sentiero	sentier
+caminhada	hiking	senderismo	escursionismo	randonnée
+acampamento	camping	campamento	campeggio	camping
+barraca	tent	tienda de campaña	tenda	tente
+fogueira	campfire	fogata	falò	feu de camp
+escalada	climbing	escalada	arrampicata	escalade
+natação	swimming	natación	nuoto	natation
+mergulho	diving	buceo	immersione	plongée
+esqui	skiing	esquí	sci	ski
+surfe	surfing	surf	surf	surf
+ioga	yoga	yoga	yoga	yoga
+boxe	boxing	boxeo	pugilato	boxe
+musculação	weightlifting	pesas	sollevamento pesi	musculation
+halteres	dumbbells	mancuernas	manubri	haltères
+ginástica	gymnastics	gimnasia	ginnastica	gymnastique
+medalha	medal	medalla	medaglia	médaille
+medalhas	medals	medallas	medaglie	médailles
+troféu	trophy	trofeo	trofeo	trophée
+pódio	podium	podio	podio	podium
+bandeira	flag	bandera	bandiera	drapeau
+bandeiras	flags	banderas	bandiere	drapeaux
+estádio	stadium	estadio	stadio	stade
+circo	circus	circo	circo	cirque
+carnaval	carnival	carnaval	carnevale	carnaval
+máscara	mask	máscara	maschera	masque
+balões	balloons	globos	palloncini	ballons de baudruche
+confete	confetti	confeti	coriandoli	confettis
+velas	candles	velas	candele	bougies
+presente	gift	regalo	regalo	cadeau
+casamento	wedding	boda	matrimonio	mariage
+buquê	bouquet	ramo de flores	bouquet	bouquet
+rosas	roses	rosas	rose	roses
+girassol	sunflower	girasol	girasole	tournesol
+tulipas	tulips	tulipanes	tulipani	tulipes
+cacto	cactus	cactus	cactus	cactus
+suculenta	succulent plant	suculenta	pianta grassa	plante grasse
+musgo	moss	musgo	muschio	mousse
+cogumelo	mushroom	seta	fungo	champignon
+palmeira	palm tree	palmera	palma	palmier
+cachoeira	waterfall	cascada	cascata	cascade
+deserto	desert	desierto	deserto	désert
+vulcão	volcano	volcán	vulcano	volcan
+geleira	glacier	glaciar	ghiacciaio	glacier
+caverna	cave	cueva	grotta	grotte
+penhasco	cliff	acantilado	scogliera	falaise
+neblina	fog	niebla	nebbia	brouillard
+névoa	mist	neblina	foschia	brume
+relâmpago	lightning	relámpago	fulmine	éclair
+arco íris	rainbow	arcoíris	arcobaleno	arc en ciel
+geada	frost	escarcha	brina	givre
+amanhecer	dawn	amanecer	alba	aube
+entardecer	dusk	atardecer	tramonto	crépuscule
+farol	lighthouse	faro	faro	phare
+moinho	windmill	molino	mulino a vento	moulin à vent
+castelo	castle	castillo	castello	château
+ruínas	ruins	ruinas	rovine	ruines
+fachada	facade	fachada	facciata	façade
+fachadas	facades	fachadas	facciate	façades
+arquitetura	architecture	arquitectura	architettura	architecture
+concreto	concrete	hormigón	calcestruzzo	béton
+tijolo	brick	ladrillo	mattone	brique
+mármore	marble	mármol	marmo	marbre
+azulejos	tiles	azulejos	piastrelle	carreaux
+escada	staircase	escalera	scala	escalier
+elevador	elevator	ascensor	ascensore	ascenseur
+varanda	balcony	balcón	balcone	balcon
+telhado	roof	tejado	tetto	toit
+telhados	rooftops	tejados	tetti	toits
+cortina	curtain	cortina	tenda da finestra	rideau
+sofá	sofa	sofá	divano	canapé
+poltrona	armchair	sillón	poltrona	fauteuil
+abajur	lamp	lámpara	lampada	lampe
+luminária	light fixture	luminaria	lampadario	luminaire
+lareira	fireplace	chimenea	camino	cheminée
+manta	blanket	manta	coperta	couverture
+travesseiro	pillow	almohada	cuscino	oreiller
+tapete	rug	alfombra	tappeto	tapis
+espelho	mirror	espejo	specchio	miroir
+relógio	clock	reloj	orologio	horloge
+estante	bookshelf	estantería	libreria di casa	étagère
+prateleiras	shelves	estantes	scaffali	étagères
+geladeira	refrigerator	nevera	frigorifero	réfrigérateur
+panela	cooking pot	olla	pentola	casserole
+colher de pau	wooden spoon	cuchara de madera	cucchiaio di legno	cuillère en bois
+xícara	teacup	taza	tazza	tasse
+bule	teapot	tetera	teiera	théière
+lápis	pencil	lápiz	matita	crayon
+caderno	notebook	cuaderno	quaderno	cahier
+jornal	newspaper	periódico	giornale	journal papier
+revista	magazine	revista	rivista	magazine
+envelope	envelope	sobre	busta	enveloppe
+máquina de escrever	typewriter	máquina de escribir	macchina da scrivere	machine à écrire
+calculadora	calculator	calculadora	calcolatrice	calculatrice
+gráfico	chart	gráfico	grafico	graphique
+notebook	laptop	portátil	portatile	ordinateur portable
+fones de ouvido	headphones	auriculares	cuffie	casque audio
+microfone	microphone	micrófono	microfono	microphone
+violino	violin	violín	violino	violon
+violão	acoustic guitar	guitarra acústica	chitarra acustica	guitare acoustique
+bateria	drum kit	batería	batteria musicale	batterie
+saxofone	saxophone	saxofón	sassofono	saxophone
+trompete	trumpet	trompeta	tromba	trompette
+videogame	video game	videojuego	videogioco	jeu vidéo
+brinquedo	toy	juguete	giocattolo	jouet
+brinquedos	toys	juguetes	giocattoli	jouets
+quebra cabeça	jigsaw puzzle	rompecabezas	puzzle	puzzle
+xadrez	chess	ajedrez	scacchi	échecs
+moedas	coins	monedas	monete	pièces de monnaie
+cédulas	banknotes	billetes	banconote	billets de banque
+moeda	coin	moneda	moneta	pièce de monnaie
+chave	key	llave	chiave	clé
+cadeado	padlock	candado	lucchetto	cadenas
+martelo de juiz	gavel	mazo de juez	martelletto del giudice	marteau de juge
+balança	scales	balanza	bilancia	balance
+engrenagens	gears	engranajes	ingranaggi	engrenages
+cabos	cables	cables	cavi	câbles
+placa de circuito	circuit board	placa de circuito	circuito stampato	circuit imprimé
+robô	robot	robot	robot	robot
+servidores	server racks	servidores	server	serveurs informatiques
+laboratório	laboratory	laboratorio	laboratorio	laboratoire
+microscópio	microscope	microscopio	microscopio	microscope
+estetoscópio	stethoscope	estetoscopio	stetoscopio	stéthoscope
+seringa	syringe	jeringa	siringa	seringue
+comprimidos	pills	pastillas	pillole	comprimés
+sabonete	soap	jabón	sapone	savon
+perfume	perfume	perfume	profumo	parfum
+batom	lipstick	pintalabios	rossetto	rouge à lèvres
+maquiagem	makeup	maquillaje	trucco	maquillage
+esmalte	nail polish	esmalte de uñas	smalto	vernis à ongles
+joias	jewelry	joyas	gioielli	bijoux
+anel	ring	anillo	anello	bague
+colar	necklace	collar	collana	collier
+relógio de pulso	wristwatch	reloj de pulsera	orologio da polso	montre
+tênis esportivo	sneakers	zapatillas	scarpe da ginnastica	baskets
+sapato de salto	high heels	tacones	tacchi alti	talons hauts
+botas	boots	botas	stivali	bottes
+jaqueta	jacket	chaqueta	giacca	veste
+casaco	coat	abrigo	cappotto	manteau
+terno	suit	traje	completo elegante	costume
+ternos	suits	trajes	completi eleganti	costumes
+gravata	tie	corbata	cravatta	cravate
+capacete	helmet	casco	casco	casque
+luvas	gloves	guantes	guanti	gants
+cachecol	scarf	bufanda	sciarpa	écharpe
+jeans	jeans	vaqueros	jeans	jean
+lã	wool	lana	lana	laine
+seda	silk	seda	seta	soie
+linho	linen	lino	lino	lin
+couro	leather	cuero	cuoio	cuir
+tecido	fabric	tela	tessuto	tissu
+tecidos	fabrics	telas	tessuti	tissus
+tricô	knitting	tejido de punto	lavoro a maglia	tricot
+bordado	embroidery	bordado	ricamo	broderie
+tatuagem	tattoo	tatuaje	tatuaggio	tatouage
+grafite	graffiti	grafiti	graffiti	graffiti
+escultura	sculpture	escultura	scultura	sculpture
+estátua	statue	estatua	statua	statue
+pintura	painting	pintura	dipinto	peinture
+mural	mural	mural	murale	fresque murale
+aquarela	watercolor	acuarela	acquerello	aquarelle
+giz	chalk	tiza	gesso	craie
+gelo	ice	hielo	ghiaccio	glace
+fumaça	smoke	humo	fumo	fumée
+vapor	steam	vapor	vapore	vapeur
+sombras	shadows	sombras	ombre	ombres
+silhueta	silhouette	silueta	sagoma	silhouette
+reflexo	reflection	reflejo	riflesso	reflet
+linhas	lines	líneas	linee	lignes
+textura	texture	textura	trama	texture
+padrão geométrico	geometric pattern	patrón geométrico	motivo geometrico	motif géométrique
+multidão	crowd	multitud	folla	foule
+abraço	hug	abrazo	abbraccio	câlin
+sorriso	smile	sonrisa	sorriso	sourire
+bebê	baby	bebé	neonato	bébé
+avós	grandparents	abuelos	nonni	grands parents
+barriga de grávida	pregnant belly	barriga de embarazada	pancione	ventre rond
+lixo reciclável	recycling	reciclaje	riciclaggio	recyclage
+garrafa de plástico	plastic bottle	botella de plástico	bottiglia di plastica	bouteille en plastique
+caixa de papelão	cardboard box	caja de cartón	scatola di cartone	carton
+contêineres	shipping containers	contenedores	container	conteneurs
+guindaste	crane	grúa	gru	grue
+porto	harbor	puerto	porto	port
+cais	pier	muelle	molo	jetée
+rio com barcos	river with boats	río con barcos	fiume con barche	rivière avec bateaux

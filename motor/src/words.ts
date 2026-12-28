@@ -92,10 +92,12 @@ const ENDINGS: Record<Lang, [from: string, to: string][]> = {
 
 export class WordIndex implements Vocabulary {
   readonly longest: number;
+  private readonly file: WordFile;
   private readonly decoded = new Map<string, Map<number, number>>();
   private readonly found = new Map<string, string | null>();
 
-  constructor(private readonly file: WordFile) {
+  constructor(file: WordFile) {
+    this.file = file;
     this.longest = Math.max(1, ...Object.keys(file.words).map((word) => word.split(" ").length));
   }
 

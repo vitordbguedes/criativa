@@ -81,22 +81,22 @@ def main() -> None:
     out.mkdir(exist_ok=True)
     for lang in LANGS:
         words = vocabulary(lang, blocked)
-        target = out / f"{lang}.npy"
-        (out / f"{lang}.json").write_text(json.dumps(words, ensure_ascii=False))
+        target, names = out / f"{lang}.npy", out / f"{lang}.json"
+        ready: dict[tuple[str, str], np.ndarray] = {}
         if target.exists():
-            continue
-        written = list(words.values())
+            ready = dict(zip(json.loads(names.read_text()).items(), np.load(target), strict=True))
+        missing = [item for item in words.items() if item not in ready]
         # A palavra solta erra em idioma pouco visto ("sable" vira outra coisa) e a frase
         # apaga o que é específico. A média das duas concorda mais entre idiomas.
-        vectors = np.concatenate(
-            [
-                model.texts(group) + model.texts([PHRASE[lang].format(word) for word in group])
-                for group in (written[i : i + BATCH] for i in range(0, len(written), BATCH))
-            ]
-        )
-        vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
-        np.save(target, vectors.astype(np.float16))
-        print(f"{lang}: {len(written)} palavras", flush=True)
+        for start in range(0, len(missing), BATCH):
+            group = missing[start : start + BATCH]
+            written = [word for _, word in group]
+            vectors = model.texts(written) + model.texts([PHRASE[lang].format(word) for word in written])
+            vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
+            ready.update(zip(group, vectors.astype(np.float16), strict=True))
+        np.save(target, np.stack([ready[item] for item in words.items()]))
+        names.write_text(json.dumps(words, ensure_ascii=False))
+        print(f"{lang}: {len(words)} palavras, {len(missing)} novas", flush=True)
 
 
 if __name__ == "__main__":

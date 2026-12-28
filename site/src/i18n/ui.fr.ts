@@ -62,6 +62,7 @@ export const fr: Ui = {
   },
   shows: "Montre {words}.",
   but: "Perd des points sur {axis} : {asked} dans la demande, {has} sur la photo.",
+  middle: "entre les deux",
   noReason: "Le brief est encore vide. Voici les photos les plus différentes entre elles, pour commencer par là.",
   noCut: "Photo entière",
   parts: { subject: "Sujet", mood: "Ambiance", format: "Format", marks: "Vos marques" },

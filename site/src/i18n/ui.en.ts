@@ -62,6 +62,7 @@ export const en: Ui = {
   },
   shows: "Shows {words}.",
   but: "Loses points on {axis}: {asked} in the brief, {has} in the photo.",
+  middle: "somewhere in between",
   noReason: "The brief is still empty. These are the photos that differ most from one another, so you can start here.",
   noCut: "Full photo",
   parts: { subject: "Subject", mood: "Mood", format: "Format", marks: "Your marks" },
