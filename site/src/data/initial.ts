@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { Lang, PackedPhoto, WordFile } from "@criativa/motor";
 import { toCatalog } from "../studio/catalog.ts";
 import type { Initial } from "../studio/Studio.tsx";
@@ -7,6 +7,11 @@ import { examplesFor } from "./examples.ts";
 
 const read = (name: string) => JSON.parse(readFileSync(`public/dados/${name}.json`, "utf8"));
 const ready = new Map<Lang, Catalog>();
+
+/** O acervo sai de `acervo/exportar.ts` e não fica no repositório enquanto não for exportado. */
+export function hasCatalog(): boolean {
+  return existsSync("public/dados/acervo.json");
+}
 
 export function catalogOf(lang: Lang): Catalog {
   let catalog = ready.get(lang);
