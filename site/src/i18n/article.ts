@@ -11,6 +11,8 @@ export interface Text {
   code: string;
   back: string;
   footer: string;
+  /** Aparece no lugar da ferramenta enquanto o acervo não está em public/dados. */
+  pending: string;
   problem: {
     title: string;
     body: string[];

@@ -7,6 +7,7 @@ export const fr: Text = {
   back: "Retour au portfolio",
   footer:
     "Projet personnel de Vitor Guedes. Construit avec Claude Code ; la règle métier, la décision produit et la validation sont les miennes.",
+  pending: "Le fonds interactif de l'outil est en cours de publication.",
   problem: {
     title: "Le brief part en mots et revient en image",
     body: [
