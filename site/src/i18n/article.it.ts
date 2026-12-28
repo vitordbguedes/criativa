@@ -8,6 +8,12 @@ export const it: Text = {
   footer:
     "Progetto personale di Vitor Guedes. Costruito con Claude Code; la regola di business, la decisione di prodotto e la validazione sono mie.",
   pending: "L'archivio interattivo dello strumento è in fase di pubblicazione.",
+  model: {
+    label: "Brief di esempio",
+    caption:
+      "Questa è la lettura che il motore di crIAtiva fa del brief di esempio. Ogni parola sottolineata cade sull'asse che sposta, e il rilievo sale dove le parole concordano, fino al peso che il motore dà all'asse. La linea rossa unisce gli obiettivi: è la direzione che seguirà la ricerca. Entrano solo gli assi di atmosfera, perché soggetto e veti dipendono dall'archivio. La forma dei rilievi è illustrativa.",
+    aria: "Plastico degli otto assi di direzione artistica, con il rilievo della lettura del brief di esempio.",
+  },
   problem: {
     title: "Il brief parte in parole e torna in immagine",
     body: [

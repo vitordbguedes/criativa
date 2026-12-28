@@ -13,6 +13,8 @@ export interface Text {
   footer: string;
   /** Aparece no lugar da ferramenta enquanto o acervo não está em public/dados. */
   pending: string;
+  /** Maquete do topo: a leitura do primeiro briefing de exemplo. */
+  model: { label: string; caption: string; aria: string };
   problem: {
     title: string;
     body: string[];
