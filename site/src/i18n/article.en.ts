@@ -8,6 +8,12 @@ export const en: Text = {
   footer:
     "Personal project by Vitor Guedes. Built with Claude Code; the business rules, the product decisions and the validation are mine.",
   pending: "The interactive photo collection is being published.",
+  model: {
+    label: "Example brief",
+    caption:
+      "This is how the crIAtiva engine reads the example brief. Each underlined word lands on the axis it moves, and the terrain rises where the words agree, up to the weight the engine gives that axis. The red line joins the targets: it is the direction the search will take. Only the mood axes are shown, because subject and vetoes depend on the photo collection. The shape of the hills is illustrative.",
+    aria: "Scale model of the eight art direction axes, raised by the reading of the example brief.",
+  },
   problem: {
     title: "The brief goes out in words and comes back as an image",
     body: [
