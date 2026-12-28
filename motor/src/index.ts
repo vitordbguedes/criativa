@@ -9,5 +9,6 @@ export * from "./rank.ts";
 export * from "./reader.ts";
 export * from "./score.ts";
 export * from "./share.ts";
+export { fold } from "./text.ts";
 export * from "./types.ts";
 export * from "./words.ts";

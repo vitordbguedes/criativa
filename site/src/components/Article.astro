@@ -1,0 +1,247 @@
+---
+import type { Lang } from "@criativa/motor";
+import { catalogOf, hasCatalog } from "../data/initial.ts";
+import { RESULTS } from "../data/results.ts";
+import { sameWord } from "../data/sameWord.ts";
+import { TEXT } from "../i18n/article.ts";
+import { UI } from "../i18n/index.ts";
+import { photoUrl } from "../studio/assets.ts";
+import { fact } from "../studio/explain.ts";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = TEXT[lang];
+const ui = UI[lang];
+const locale = lang === "pt" ? "pt-BR" : lang;
+const catalog = hasCatalog() ? catalogOf(lang) : null;
+const results = RESULTS;
+
+const known: Record<string, number | undefined> = { n: catalog?.photos.length, tests: results?.tests };
+const number = new Intl.NumberFormat(locale);
+const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
+const either = new Intl.ListFormat(lang, { type: "disjunction" });
+
+/** Troca cada {campo} pelo número. Se faltar algum, a frase inteira some em vez de sair sem número. */
+function fill(line: string, values: object = known): string | null {
+  let missing = false;
+  const filled = line.replaceAll(/\{(\w+)\}/g, (_, name: string) => {
+    const value: unknown = (values as Record<string, unknown>)[name];
+    if (typeof value !== "number") missing = true;
+    return typeof value === "number" ? number.format(value) : "";
+  });
+  return missing ? null : filled;
+}
+
+const capital = (line: string) => line.charAt(0).toUpperCase() + line.slice(1);
+const sets = catalog ? text.problem.words.flatMap((word) => sameWord(catalog, word) ?? []) : [];
+const limits = text.limits.items.map((item) => fill(item)).filter((item) => item !== null);
+const record = text.record.rows.flatMap(([name, value]) => {
+  const filled = fill(value);
+  return filled === null ? [] : [[name, filled] as const];
+});
+
+const reading = results?.reading;
+const order = results?.order;
+const learning = results?.learning;
+const orderRows = order ? (Object.keys(text.evidence.order.rows) as (keyof typeof order.rows)[]) : [];
+const curve = learning?.curve ?? [];
+const chart = { width: 560, height: 220, pad: 32 };
+const point = (value: number, at: number) => {
+  const x = chart.pad + (at / Math.max(1, curve.length - 1)) * (chart.width - chart.pad * 2);
+  const y = chart.height - chart.pad - (value / 24) * (chart.height - chart.pad * 2);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+};
+---
+
+<article class="article">
+  <section class="block problem" aria-labelledby="problema">
+    <h2 id="problema">{text.problem.title}</h2>
+    <div class="prose">
+      {text.problem.body.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="small">{text.problem.source}</p>
+    </div>
+    {
+      sets.length > 0 && (
+        <div class="same">
+          <p class="ask">{text.problem.ask}</p>
+          {sets.map((set) => (
+            <figure>
+              <ul>
+                {set.photos.map((photo) => (
+                  <li>
+                    <img
+                      src={photoUrl(photo.id, "small")}
+                      alt={catalog?.alt[photo.id] ?? ""}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                    />
+                    <span class="small">{fact(ui, set.axis, photo.axes[set.axis])}</span>
+                  </li>
+                ))}
+              </ul>
+              <figcaption>
+                {text.problem.answer
+                  .replace("{word}", set.word)
+                  .replace(
+                    "{diff}",
+                    `${capital(ui.axes[set.axis].name)}: ${either.format([ui.axes[set.axis].low, ui.axes[set.axis].high])}.`,
+                  )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <section class="block" aria-labelledby="decide">
+    <h2 id="decide">{text.decide.title}</h2>
+    <p class="intro">{text.decide.intro}</p>
+    <ol class="steps">
+      {
+        text.decide.steps.map(([name, step]) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{step}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <h3 class="subhead">{text.decide.who}</h3>
+    <dl class="roles">
+      {
+        text.decide.roles.map(([who, what]) => (
+          <div>
+            <dt>{who}</dt>
+            <dd>{what}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  {
+    reading && order && learning && (
+      <section class="block evidence" aria-labelledby="medi">
+        <h2 id="medi">{text.evidence.title}</h2>
+        <p class="intro">{text.evidence.intro}</p>
+
+        <div class="measure">
+          <h3>{text.evidence.reading.title}</h3>
+          <p>{fill(text.evidence.reading.text, reading)}</p>
+          <table>
+            <thead>
+              <tr>
+                <td />
+                <th scope="col">{text.evidence.reading.precision}</th>
+                <th scope="col">{text.evidence.reading.recall}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(Object.keys(text.evidence.reading.rows) as (keyof typeof reading.rows)[]).map((row) => (
+                <tr>
+                  <th scope="row">{text.evidence.reading.rows[row]}</th>
+                  <td>{percent.format(reading.rows[row].precision)}</td>
+                  <td>{percent.format(reading.rows[row].recall)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="measure">
+          <h3>{text.evidence.order.title}</h3>
+          <p>{fill(text.evidence.order.text, order)}</p>
+          <p class="small">{text.evidence.order.axis}</p>
+          <ul class="meters">
+            {orderRows.map((row) => (
+              <li class:list={{ ours: row === "full" }}>
+                <span class="label">{text.evidence.order.rows[row]}</span>
+                <span class="meter" style={`--share: ${Math.min(1, order.rows[row] / 6)}`} />
+                <span class="value">{decimal.format(order.rows[row])}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="measure">
+          <h3>{text.evidence.learning.title}</h3>
+          <p>{fill(text.evidence.learning.text, learning)}</p>
+          {curve.length > 1 && (
+            <figure class="curve">
+              <svg viewBox={`0 0 ${chart.width} ${chart.height}`} role="img" aria-label={text.evidence.learning.title}>
+                <line
+                  class="rule"
+                  x1={chart.pad}
+                  y1={chart.height - chart.pad}
+                  x2={chart.width - chart.pad}
+                  y2={chart.height - chart.pad}
+                />
+                <line class="rule" x1={chart.pad} y1={chart.pad} x2={chart.pad} y2={chart.height - chart.pad} />
+                <polyline points={curve.map(point).join(" ")} />
+                {curve.map((value, at) => {
+                  const [x, y] = point(value, at).split(",");
+                  return (
+                    <g>
+                      <circle cx={x} cy={y} r="3.5" />
+                      <text x={x} y={Number(y) - 10}>
+                        {decimal.format(value)}
+                      </text>
+                      <text class="tick" x={x} y={chart.height - chart.pad + 18}>
+                        {at}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+              <figcaption class="small">
+                {text.evidence.learning.axis}. {capital(text.evidence.learning.unit)}.
+              </figcaption>
+            </figure>
+          )}
+        </div>
+
+        <p class="honest">{text.evidence.honest}</p>
+        <p>
+          <a class="link" href="https://github.com/vitordbguedes/criativa/tree/main/avaliacao">
+            {text.evidence.more}
+          </a>
+        </p>
+      </section>
+    )
+  }
+
+  <section class="block" aria-labelledby="limites">
+    <h2 id="limites">{text.limits.title}</h2>
+    <ul class="limits">
+      {limits.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="proximo">
+    <h2 id="proximo">{text.next.title}</h2>
+    <p class="intro">{text.next.body}</p>
+    <ol class="measures">
+      {text.next.measures.map((measure) => <li>{measure}</li>)}
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="ficha">
+    <h2 id="ficha">{text.record.title}</h2>
+    <dl class="record">
+      {
+        record.map(([name, value]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</article>
