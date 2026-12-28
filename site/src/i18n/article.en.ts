@@ -5,11 +5,11 @@ export const en: Text = {
   languages: "Languages",
   code: "Code",
   footer:
-    "Personal project by Vitor Guedes. Built with Claude Code; the business rules, the product decisions and the validation are mine.",
+    "Personal project by Vitor Guedes. Built with AI agents; the business rules, the product decisions and the validation are mine.",
   by: "by",
   portfolio: "Portfolio",
   copyright: "© 2026 Vitor Guedes · crIAtiva, an original project. All rights reserved.",
-  pending: "The interactive photo collection is being published.",
+  pending: "The tool with photos is not live yet. For now, see how the engine reads a brief.",
   model: {
     label: "Example brief",
     caption:
@@ -59,7 +59,7 @@ export const en: Text = {
     roles: [
       [
         "AI models, once, before the site existed",
-        "Google's SigLIP 2 connected words and photos. Claude described each photo and what to take from it.",
+        "Google's SigLIP 2 connected words and photos. A vision model described each photo and what to take from it.",
       ],
       ["Rules in code, on every brief", "Read, veto, score, vary, ask and put together the explanation."],
       ["Person", "Write the request, mark the photos and approve the board."],
@@ -107,7 +107,7 @@ export const en: Text = {
       "The photos come from Open Images, and in a 2017 study more than 32% of those with a known location were from the United States. That weighs on what it shows for “home” or “city”.",
       "There are no identifiable faces and no children in the collection. Anyone who needs a portrait will be poorly served.",
       "The rules do not catch irony or references to a film, a director or a campaign.",
-      "Image bank search is ready and tested, but switched off. It depends on keys I have not registered yet.",
+      "It does not search image banks yet. That needs a server and access keys, which are not live.",
     ],
   },
   next: {
@@ -122,10 +122,10 @@ export const en: Text = {
   record: {
     title: "Project record",
     rows: [
-      ["Status", "Public prototype, with a full demo"],
+      ["Status", "Prototype in progress"],
       ["Period", "2026"],
       ["Role", "Product, decision rules, content and validation"],
-      ["Stack", "TypeScript, React, Astro, Cloudflare Workers, Claude API, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
       ["Data", "Fictional briefs and {n} real photos with an open licence"],
       ["Tests", "{tests} automated, on every change"],
     ],

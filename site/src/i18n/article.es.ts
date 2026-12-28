@@ -5,11 +5,11 @@ export const es: Text = {
   languages: "Idiomas",
   code: "Código",
   footer:
-    "Proyecto propio de Vitor Guedes. Construido con Claude Code; la regla de negocio, la decisión de producto y la validación son mías.",
+    "Proyecto propio de Vitor Guedes. Construido con agentes de IA; la regla de negocio, la decisión de producto y la validación son mías.",
   by: "de",
   portfolio: "Portafolio",
   copyright: "© 2026 Vitor Guedes · crIAtiva, proyecto de autoría propia. Todos los derechos reservados.",
-  pending: "La colección interactiva de la herramienta se está publicando.",
+  pending: "La herramienta con fotos todavía no está en línea. Por ahora, mira cómo el motor lee un briefing.",
   model: {
     label: "Briefing de ejemplo",
     caption:
@@ -56,7 +56,7 @@ export const es: Text = {
     roles: [
       [
         "Modelos de IA, una vez, antes de que existiera el sitio",
-        "SigLIP 2, de Google, conectó palabras y fotos. Claude describió cada foto y qué aprovechar de ella.",
+        "SigLIP 2, de Google, conectó palabras y fotos. Un modelo con visión describió cada foto y qué aprovechar de ella.",
       ],
       ["Regla en código, en cada briefing", "Leer, vetar, puntuar, variar, preguntar y armar la explicación."],
       ["Persona", "Escribir el pedido, marcar las fotos y aprobar la lámina."],
@@ -104,7 +104,7 @@ export const es: Text = {
       "Las fotos vienen de Open Images, y en un estudio de 2017 más del 32% de las que tenían un lugar conocido eran de Estados Unidos. Eso pesa en lo que muestra para “casa” o “ciudad”.",
       "No hay rostros identificables ni niños en la colección. Quien necesite un retrato quedará mal atendido.",
       "La regla no capta la ironía ni las referencias a una película, un director o una campaña.",
-      "La búsqueda en bancos de imágenes está lista y probada, pero apagada. Depende de claves que todavía no registré.",
+      "Todavía no busca en bancos de imágenes. Eso exige un servidor y claves de acceso, que no están en línea.",
     ],
   },
   next: {
@@ -119,10 +119,10 @@ export const es: Text = {
   record: {
     title: "Ficha del proyecto",
     rows: [
-      ["Estado", "Prototipo público, con demostración completa"],
+      ["Estado", "Prototipo en construcción"],
       ["Período", "2026"],
       ["Papel", "Producto, regla de decisión, contenido y validación"],
-      ["Stack", "TypeScript, React, Astro, Cloudflare Workers, API de Claude, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
       ["Datos", "Briefings ficticios y {n} fotos reales con licencia libre"],
       ["Pruebas", "{tests} automáticas, en cada cambio"],
     ],

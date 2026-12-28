@@ -5,11 +5,11 @@ export const pt: Text = {
   languages: "Idiomas",
   code: "Código",
   footer:
-    "Projeto autoral de Vitor Guedes. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.",
+    "Projeto autoral de Vitor Guedes. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",
   by: "por",
   portfolio: "Portfólio",
   copyright: "© 2026 Vitor Guedes · crIAtiva, projeto autoral. Todos os direitos reservados.",
-  pending: "O acervo interativo da ferramenta está sendo publicado.",
+  pending: "A ferramenta com fotos ainda não está no ar. Por enquanto, veja a leitura que o motor faz de um briefing.",
   model: {
     label: "Briefing de exemplo",
     caption:
@@ -56,7 +56,7 @@ export const pt: Text = {
     roles: [
       [
         "Modelos de IA, uma vez, antes de o site existir",
-        "O SigLIP 2, do Google, ligou palavras e fotos. O Claude descreveu cada foto e o que aproveitar dela.",
+        "O SigLIP 2, do Google, ligou palavras e fotos. Um modelo com visão descreveu cada foto e o que aproveitar dela.",
       ],
       ["Regra em código, a cada briefing", "Ler, vetar, dar nota, variar, perguntar e montar a explicação."],
       ["Pessoa", "Escrever o pedido, marcar as fotos e aprovar a prancha."],
@@ -104,7 +104,7 @@ export const pt: Text = {
       "As fotos vêm do Open Images, e num estudo de 2017 mais de 32% das que tinham lugar conhecido eram dos Estados Unidos. Isso pesa no que ela mostra para “casa” ou “cidade”.",
       "Não há rosto identificável nem criança no acervo. Quem precisa de retrato vai ser mal atendido.",
       "A regra não pega ironia nem referência a filme, diretor ou campanha.",
-      "A busca em bancos de imagem está pronta e testada, mas desligada. Ela depende de chaves que ainda não cadastrei.",
+      "Ela ainda não busca em bancos de imagem. Isso exige um servidor e chaves de acesso, que não estão no ar.",
     ],
   },
   next: {
@@ -119,10 +119,10 @@ export const pt: Text = {
   record: {
     title: "Ficha do projeto",
     rows: [
-      ["Estado", "Protótipo público, com demonstração completa"],
+      ["Estado", "Protótipo em construção"],
       ["Período", "2026"],
       ["Papel", "Produto, regra de decisão, conteúdo e validação"],
-      ["Stack", "TypeScript, React, Astro, Cloudflare Workers, API do Claude, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
       ["Dados", "Briefings fictícios e {n} fotos reais com licença livre"],
       ["Testes", "{tests} automáticos, em cada mudança"],
     ],

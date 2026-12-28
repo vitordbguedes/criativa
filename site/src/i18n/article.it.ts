@@ -5,11 +5,11 @@ export const it: Text = {
   languages: "Lingue",
   code: "Codice",
   footer:
-    "Progetto personale di Vitor Guedes. Costruito con Claude Code; la regola di business, la decisione di prodotto e la validazione sono mie.",
+    "Progetto personale di Vitor Guedes. Costruito con agenti di IA; la regola di business, la decisione di prodotto e la validazione sono mie.",
   by: "di",
   portfolio: "Portfolio",
   copyright: "© 2026 Vitor Guedes · crIAtiva, progetto originale. Tutti i diritti riservati.",
-  pending: "L'archivio interattivo dello strumento è in fase di pubblicazione.",
+  pending: "Lo strumento con le foto non è ancora online. Per ora, guarda come il motore legge un brief.",
   model: {
     label: "Brief di esempio",
     caption:
@@ -59,7 +59,7 @@ export const it: Text = {
     roles: [
       [
         "Modelli di IA, una volta, prima che il sito esistesse",
-        "SigLIP 2, di Google, ha collegato parole e foto. Claude ha descritto ogni foto e cosa prenderne.",
+        "SigLIP 2, di Google, ha collegato parole e foto. Un modello con visione ha descritto ogni foto e cosa prenderne.",
       ],
       [
         "Regola nel codice, a ogni brief",
@@ -110,7 +110,7 @@ export const it: Text = {
       "Le foto vengono da Open Images, e in uno studio del 2017 più del 32% di quelle con un luogo noto erano degli Stati Uniti. Questo pesa su ciò che mostra per “casa” o “città”.",
       "Nell'archivio non ci sono volti riconoscibili né bambini. Chi ha bisogno di un ritratto sarà servito male.",
       "La regola non coglie l'ironia né i riferimenti a un film, a un regista o a una campagna.",
-      "La ricerca nelle banche immagini è pronta e testata, ma spenta. Dipende da chiavi che non ho ancora registrato.",
+      "Non cerca ancora nelle banche immagini. Servono un server e chiavi di accesso, che non sono online.",
     ],
   },
   next: {
@@ -125,10 +125,10 @@ export const it: Text = {
   record: {
     title: "Scheda del progetto",
     rows: [
-      ["Stato", "Prototipo pubblico, con dimostrazione completa"],
+      ["Stato", "Prototipo in costruzione"],
       ["Periodo", "2026"],
       ["Ruolo", "Prodotto, regola di decisione, contenuti e validazione"],
-      ["Stack", "TypeScript, React, Astro, Cloudflare Workers, API di Claude, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
       ["Dati", "Brief di fantasia e {n} foto reali con licenza libera"],
       ["Test", "{tests} automatici, a ogni modifica"],
     ],

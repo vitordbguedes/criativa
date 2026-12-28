@@ -5,11 +5,11 @@ export const fr: Text = {
   languages: "Langues",
   code: "Code",
   footer:
-    "Projet personnel de Vitor Guedes. Construit avec Claude Code ; la règle métier, la décision produit et la validation sont les miennes.",
+    "Projet personnel de Vitor Guedes. Construit avec des agents d'IA ; la règle métier, la décision produit et la validation sont les miennes.",
   by: "par",
   portfolio: "Portfolio",
   copyright: "© 2026 Vitor Guedes · crIAtiva, projet original. Tous droits réservés.",
-  pending: "Le fonds interactif de l'outil est en cours de publication.",
+  pending: "L'outil avec les photos n'est pas encore en ligne. En attendant, voyez comment le moteur lit un brief.",
   model: {
     label: "Brief d'exemple",
     caption:
@@ -59,7 +59,7 @@ export const fr: Text = {
     roles: [
       [
         "Modèles d'IA, une fois, avant que le site existe",
-        "SigLIP 2, de Google, a relié mots et photos. Claude a décrit chaque photo et ce qu'il faut en retenir.",
+        "SigLIP 2, de Google, a relié mots et photos. Un modèle de vision a décrit chaque photo et ce qu'il faut en retenir.",
       ],
       [
         "Règle dans le code, à chaque brief",
@@ -110,7 +110,7 @@ export const fr: Text = {
       "Les photos viennent d'Open Images, et dans une étude de 2017 plus de 32 % de celles dont le lieu était connu venaient des États-Unis. Cela pèse sur ce qu'elle montre pour « maison » ou « ville ».",
       "Il n'y a ni visage identifiable ni enfant dans le fonds. Qui a besoin d'un portrait sera mal servi.",
       "La règle ne saisit ni l'ironie ni les références à un film, un réalisateur ou une campagne.",
-      "La recherche dans les banques d'images est prête et testée, mais désactivée. Elle dépend de clés que je n'ai pas encore enregistrées.",
+      "Elle ne cherche pas encore dans les banques d'images. Il faut un serveur et des clés d'accès, qui ne sont pas en ligne.",
     ],
   },
   next: {
@@ -125,10 +125,10 @@ export const fr: Text = {
   record: {
     title: "Fiche du projet",
     rows: [
-      ["Statut", "Prototype public, avec démonstration complète"],
+      ["Statut", "Prototype en construction"],
       ["Période", "2026"],
       ["Rôle", "Produit, règle de décision, contenu et validation"],
-      ["Stack", "TypeScript, React, Astro, Cloudflare Workers, API de Claude, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
       ["Données", "Briefs fictifs et {n} vraies photos sous licence libre"],
       ["Tests", "{tests} automatiques, à chaque changement"],
     ],
