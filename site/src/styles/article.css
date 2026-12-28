@@ -49,6 +49,18 @@
   font: 400 18px / 1.55 var(--serif);
 }
 
+/* Parágrafos longos justificados, com hifenização no idioma da página. */
+.prose p:not(.small),
+.intro,
+.steps p,
+.roles dd,
+.limits li,
+.measure p:not(.small),
+.honest,
+.same figcaption {
+  text-align: justify;
+  hyphens: auto;
+}
 
 .prose p + p {
   margin-top: 14px;
