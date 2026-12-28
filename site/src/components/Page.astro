@@ -45,10 +45,17 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(`${base}cartao.png`, Astro.site)} />
     <script is:inline define:vars={{ base, lang }}>
-      // O portfólio manda o idioma no endereço (?lang=xx).
-      const asked = new URLSearchParams(location.search).get("lang");
-      if (asked && asked !== lang && ["pt", "en", "es", "it", "fr"].includes(asked)) {
-        location.replace(base + (asked === "pt" ? "" : `${asked}/`) + location.hash);
+      // O portfólio manda o idioma no endereço (?lang=xx) ou na chave vg-lang.
+      const langs = ["pt", "en", "es", "it", "fr"];
+      const asked = new URLSearchParams(location.search).get("lang")?.slice(0, 2).toLowerCase();
+      let next = asked;
+      if (!next && lang === "pt") {
+        try {
+          next = localStorage.getItem("vg-lang");
+        } catch {}
+      }
+      if (next && next !== lang && langs.includes(next)) {
+        location.replace(base + (next === "pt" ? "" : `${next}/`) + location.hash);
       }
     </script>
   </head>
@@ -58,16 +65,35 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
       <a href={portfolio}>Vitor Guedes</a>
       <span class="name">crIAtiva</span>
       <nav aria-label={text.languages}>
-        {
-          langs.map((to) => (
-            <a href={path(to)} hreflang={to} lang={to} aria-current={to === lang ? "page" : undefined} aria-label={LANG_NAMES[to]}>
-              {to.toUpperCase()}
-            </a>
-          ))
-        }
+        <span class="langs">
+          {
+            langs.map((to) => (
+              <a
+                href={path(to)}
+                hreflang={to}
+                lang={to}
+                title={LANG_NAMES[to]}
+                aria-current={to === lang ? "true" : undefined}
+                data-idioma-alvo={to}
+              >
+                {to.toUpperCase()}
+              </a>
+            ))
+          }
+        </span>
         <a href="https://github.com/vitordbguedes/criativa">{text.code}</a>
       </nav>
     </header>
+    <script is:inline>
+      document.querySelectorAll("[data-idioma-alvo]").forEach((link) => {
+        link.addEventListener("click", () => {
+          try {
+            localStorage.setItem("vg-lang", link.getAttribute("data-idioma-alvo"));
+          } catch {}
+          if (location.hash) link.hash = location.hash;
+        });
+      });
+    </script>
     <main>
       <div id="ferramenta">
         <Studio client:load lang={lang} ui={ui} notes={notesOf(lang)} examples={examplesFor(lang)} initial={initialOf(lang)} />
