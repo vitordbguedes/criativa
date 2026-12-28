@@ -11,14 +11,38 @@ export interface Text {
   code: string;
   back: string;
   footer: string;
-  problem: { title: string; body: string[]; source: string; ask: string; words: [string, string, string]; answer: string };
-  decide: { title: string; intro: string; steps: [name: string, text: string][]; who: string; roles: [who: string, what: string][] };
+  problem: {
+    title: string;
+    body: string[];
+    source: string;
+    ask: string;
+    words: [string, string, string];
+    answer: string;
+  };
+  decide: {
+    title: string;
+    intro: string;
+    steps: [name: string, text: string][];
+    who: string;
+    roles: [who: string, what: string][];
+  };
   evidence: {
     title: string;
     intro: string;
     /** Frases com {campo}, preenchidas com avaliacao/resultados.json. */
-    reading: { title: string; text: string; rows: Record<"axes" | "avoid" | "subjects", string>; precision: string; recall: string };
-    order: { title: string; text: string; rows: Record<"full" | "noVeto" | "subject" | "mood" | "words" | "random", string>; axis: string };
+    reading: {
+      title: string;
+      text: string;
+      rows: Record<"axes" | "avoid" | "subjects", string>;
+      precision: string;
+      recall: string;
+    };
+    order: {
+      title: string;
+      text: string;
+      rows: Record<"full" | "noVeto" | "subject" | "mood" | "words" | "random", string>;
+      axis: string;
+    };
     learning: { title: string; text: string; axis: string; unit: string };
     honest: string;
     more: string;
