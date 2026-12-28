@@ -1,7 +1,7 @@
 ---
 import type { Lang } from "@criativa/motor";
 import { examplesFor } from "../data/examples.ts";
-import { initialOf } from "../data/initial.ts";
+import { hasCatalog, initialOf } from "../data/initial.ts";
 import { notesOf } from "../data/notes.ts";
 import { TEXT } from "../i18n/article.ts";
 import { UI } from "../i18n/index.ts";
@@ -98,7 +98,16 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
     </script>
     <main>
       <div id="ferramenta">
-        <Studio client:load lang={lang} ui={ui} notes={notesOf(lang)} examples={examplesFor(lang)} initial={initialOf(lang)} />
+        {
+          hasCatalog() ? (
+            <Studio client:load lang={lang} ui={ui} notes={notesOf(lang)} examples={examplesFor(lang)} initial={initialOf(lang)} />
+          ) : (
+            <div class="pending">
+              <h1>{ui.title}</h1>
+              <p>{text.pending}</p>
+            </div>
+          )
+        }
       </div>
       <Article lang={lang} />
     </main>

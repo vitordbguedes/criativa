@@ -7,6 +7,7 @@ export const es: Text = {
   back: "Volver al portafolio",
   footer:
     "Proyecto propio de Vitor Guedes. Construido con Claude Code; la regla de negocio, la decisión de producto y la validación son mías.",
+  pending: "La colección interactiva de la herramienta se está publicando.",
   problem: {
     title: "El briefing sale en palabras y vuelve en imagen",
     body: [
