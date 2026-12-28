@@ -341,10 +341,6 @@
 /* Rodapé */
 
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
   padding: 18px var(--side) 28px 24px;
   font-size: 14px;
   color: var(--soft);

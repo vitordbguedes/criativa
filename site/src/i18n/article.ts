@@ -9,8 +9,11 @@ export interface Text {
   skip: string;
   languages: string;
   code: string;
-  back: string;
   footer: string;
+  /** Assinatura do topo: "{by} Vitor✦". */
+  by: string;
+  portfolio: string;
+  copyright: string;
   /** Aparece no lugar da ferramenta enquanto o acervo não está em public/dados. */
   pending: string;
   /** Maquete do topo: a leitura do primeiro briefing de exemplo. */
