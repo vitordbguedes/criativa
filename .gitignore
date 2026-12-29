@@ -14,3 +14,4 @@ __pycache__/
 .dev.vars
 .DS_Store
 .ruff_cache/
+.vitest/

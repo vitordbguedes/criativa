@@ -1,0 +1,47 @@
+{
+  "tests": 118,
+  "reading": {
+    "total": 48,
+    "test": 24,
+    "rows": {
+      "axes": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9850746268656716
+      },
+      "avoid": {
+        "precision": 0.967741935483871,
+        "recall": 0.7894736842105263
+      },
+      "subjects": {
+        "precision": 0.7040816326530612,
+        "recall": 0.9078947368421053
+      }
+    }
+  },
+  "order": {
+    "briefs": 10,
+    "judged": 251,
+    "rows": {
+      "full": 3.2,
+      "noVeto": 3.2,
+      "subject": 2.9,
+      "mood": 0.8,
+      "words": 1.2,
+      "random": 0.3
+    }
+  },
+  "learning": {
+    "people": 60,
+    "curve": [
+      14,
+      14,
+      13.8,
+      14.1,
+      14.3,
+      14,
+      14.4,
+      14.3,
+      14.2
+    ]
+  }
+}

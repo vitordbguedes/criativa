@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "@criativa/motor";
+import { CODE_URL } from "../data/code.ts";
 import { catalogOf } from "../data/initial.ts";
 import { RESULTS } from "../data/results.ts";
 import { sameWord } from "../data/sameWord.ts";
@@ -26,13 +27,17 @@ const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximu
 const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
 const either = new Intl.ListFormat(lang, { type: "disjunction" });
 
+/** Médias, que levam sempre uma casa decimal. */
+const FRACTIONAL = new Set(["full", "words", "start", "end"]);
+
 /** Troca cada {campo} pelo número. Se faltar algum, a frase inteira some em vez de sair sem número. */
 function fill(line: string, values: object = known): string | null {
   let missing = false;
   const filled = line.replaceAll(/\{(\w+)\}/g, (_, name: string) => {
     const value: unknown = (values as Record<string, unknown>)[name];
     if (typeof value !== "number") missing = true;
-    return typeof value === "number" ? number.format(value) : "";
+    if (typeof value !== "number") return "";
+    return FRACTIONAL.has(name) ? decimal.format(value) : number.format(value);
   });
   return missing ? null : filled;
 }
@@ -143,6 +148,7 @@ const point = (value: number, at: number) => {
               ))}
             </tbody>
           </table>
+          <p class="finding">{text.evidence.reading.finding}</p>
         </div>
 
         <div class="measure">
@@ -158,6 +164,7 @@ const point = (value: number, at: number) => {
               </li>
             ))}
           </ul>
+          <p class="finding">{fill(text.evidence.order.finding, { briefs: order.briefs, ...order.rows })}</p>
         </div>
 
         <div class="measure">
@@ -173,16 +180,20 @@ const point = (value: number, at: number) => {
                   x2={chart.width - chart.pad}
                   y2={chart.height - chart.pad}
                 />
-                <line class="rule" x1={chart.pad} y1={chart.pad} x2={chart.pad} y2={chart.height - chart.pad} />
+                <text class="tick" x={chart.pad - 14} y={chart.pad + 5}>24</text>
+                <text class="tick" x={chart.pad - 14} y={chart.height - chart.pad + 5}>0</text>
                 <polyline points={curve.map(point).join(" ")} />
                 {curve.map((value, at) => {
                   const [x, y] = point(value, at).split(",");
                   return (
                     <g>
                       <circle cx={x} cy={y} r="3.5" />
-                      <text x={x} y={Number(y) - 10}>
-                        {decimal.format(value)}
-                      </text>
+                      <title>{`${at}: ${decimal.format(value)}`}</title>
+                      {(at === 0 || at === curve.length - 1) && (
+                        <text x={x} y={Number(y) - 10}>
+                          {decimal.format(value)}
+                        </text>
+                      )}
                       <text class="tick" x={x} y={chart.height - chart.pad + 18}>
                         {at}
                       </text>
@@ -191,18 +202,21 @@ const point = (value: number, at: number) => {
                 })}
               </svg>
               <figcaption class="small">
-                {text.evidence.learning.axis}. {capital(text.evidence.learning.unit)}.
+                {capital(text.evidence.learning.axis)}. {capital(text.evidence.learning.unit)}.
               </figcaption>
             </figure>
           )}
+          <p class="finding">{fill(text.evidence.learning.finding, { start: curve[0], end: curve.at(-1) })}</p>
         </div>
 
         <p class="honest">{text.evidence.honest}</p>
-        <p>
-          <a class="link" href="https://github.com/vitordbguedes/criativa/tree/main/avaliacao">
-            {text.evidence.more}
-          </a>
-        </p>
+        {CODE_URL && (
+          <p>
+            <a class="link" href={`${CODE_URL}/tree/main/avaliacao`}>
+              {text.evidence.more}
+            </a>
+          </p>
+        )}
       </section>
     )
   }

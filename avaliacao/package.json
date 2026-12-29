@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "dependencies": { "@criativa/motor": "1.0.0" }
+  "dependencies": {
+    "@criativa/motor": "1.0.0"
+  },
+  "scripts": {
+    "types": "tsc --noEmit",
+    "leitura": "node leitura/medir.ts"
+  }
 }

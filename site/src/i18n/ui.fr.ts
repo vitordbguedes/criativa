@@ -111,10 +111,10 @@ export const fr: Ui = {
   vetoedPeople: "il y a des personnes, et le brief n'en voulait pas",
   restore: "Revenir à la planche-contact",
   reset: "Revenir à ce que demande le brief",
-  loading: "Chargement du fonds",
   failed: "Le fonds ne s'est pas chargé. Vérifiez la connexion et rechargez la page.",
   demo: "Démonstration : briefs fictifs et fonds fermé de {n} photos sous licence libre.",
-  live: "Banques d'images connectées",
   searchBanks: "Chercher aussi dans les banques d'images",
   searching: "Recherche dans les banques",
+  banksFailed: "Les banques n'ont pas répondu. Réessayez dans quelques minutes.",
+  banksNote: "Les photos des banques viennent de leur propre recherche et n'ont pas de note crIAtiva.",
 };

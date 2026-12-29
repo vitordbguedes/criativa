@@ -81,12 +81,12 @@ export interface Ui {
   vetoedPeople: string;
   restore: string;
   reset: string;
-  loading: string;
   failed: string;
   demo: string;
-  live: string;
   searchBanks: string;
   searching: string;
+  banksFailed: string;
+  banksNote: string;
 }
 
 export const LANG_NAMES: Record<Lang, string> = {

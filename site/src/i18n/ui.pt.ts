@@ -111,10 +111,10 @@ export const pt: Ui = {
   vetoedPeople: "tem gente, e o briefing pediu sem",
   restore: "Voltar para a folha",
   reset: "Voltar ao que o briefing pede",
-  loading: "Carregando o acervo",
   failed: "O acervo não carregou. Confira a conexão e recarregue a página.",
   demo: "Demonstração: briefings fictícios e um acervo fechado de {n} fotos com licença livre.",
-  live: "Bancos de imagem ligados",
   searchBanks: "Buscar também nos bancos de imagem",
   searching: "Procurando nos bancos",
+  banksFailed: "Os bancos não responderam. Tente de novo em alguns minutos.",
+  banksNote: "Fotos dos bancos vêm pela busca deles e não têm nota da crIAtiva.",
 };

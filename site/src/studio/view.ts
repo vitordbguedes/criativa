@@ -10,6 +10,8 @@ import {
   type Lang,
   learn,
   type Mark,
+  type ModelReading,
+  mergeReading,
   rank,
   readBrief,
   type Vetoed,
@@ -66,9 +68,10 @@ export interface View {
   missing: string[];
 }
 
-export function compute(catalog: Catalog, input: Input): View {
+export function compute(catalog: Catalog, input: Input, model: ModelReading | null = null): View {
   const { photos, byId, words, alt } = catalog;
-  const reading = readBrief(input.brief, catalog.lang, words);
+  const byRules = readBrief(input.brief, catalog.lang, words);
+  const reading = model ? mergeReading(input.brief, model, byRules, words) : byRules;
   const asked: Direction = { ...reading.direction, format: input.format ?? reading.direction.format };
   const { direction, taste } = learn(asked, input.marks, input.answers, input.manual, byId);
   const out = new Set(input.marks.filter((mark) => mark.kind === "no").map((mark) => mark.id));

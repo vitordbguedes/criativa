@@ -167,6 +167,11 @@
   margin-top: 12px;
 }
 
+.measure .finding {
+  margin-top: 18px;
+  font-weight: 600;
+}
+
 .meters li {
   display: grid;
   grid-template-columns: minmax(10em, 1.3fr) minmax(0, 2fr) 3em;
@@ -354,5 +359,11 @@
   .meter {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .curve svg {
+    font-size: 22px;
   }
 }

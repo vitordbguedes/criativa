@@ -1,0 +1,67 @@
+{
+  "slug": "criativa",
+  "nome": "crIAtiva",
+  "estado": "prototipo",
+  "periodo": "2026",
+  "frase": {
+    "pt": "Lê um briefing e mostra o que ele pede em imagem, com o motivo de cada escolha.",
+    "en": "Reads a brief and shows what it asks for in images, with the reason behind each choice.",
+    "es": "Lee un briefing y muestra lo que pide en imágenes, con el motivo de cada elección.",
+    "it": "Legge un brief e mostra che cosa chiede in immagini, con il motivo di ogni scelta.",
+    "fr": "Lit un brief et montre ce qu'il demande en images, avec la raison de chaque choix."
+  },
+  "site": "p/criativa/",
+  "repo": "https://github.com/vitordbguedes/criativa",
+  "repo_publico": false,
+  "dados": "ficticios",
+  "numeros": [
+    {
+      "valor": "417",
+      "rotulo": {
+        "pt": "fotos com licença livre no acervo",
+        "en": "openly licensed photos in the collection",
+        "es": "fotos con licencia libre en la colección",
+        "it": "foto con licenza libera nell'archivio",
+        "fr": "photos sous licence libre dans le fonds"
+      },
+      "fonte": "CREDITOS.md"
+    },
+    {
+      "valor": "5",
+      "rotulo": {
+        "pt": "idiomas de leitura",
+        "en": "reading languages",
+        "es": "idiomas de lectura",
+        "it": "lingue di lettura",
+        "fr": "langues de lecture"
+      },
+      "fonte": "motor/src/lexicon"
+    },
+    {
+      "valor": "96%",
+      "rotulo": {
+        "pt": "das pistas de clima apontadas estavam certas, em 24 briefings de prova",
+        "en": "of the mood cues it pointed to were right, across 24 held-out briefs",
+        "es": "de las pistas de clima señaladas eran correctas, en 24 briefings de prueba",
+        "it": "degli indizi di atmosfera indicati erano giusti, su 24 brief di prova",
+        "fr": "des indices d'ambiance signalés étaient justes, sur 24 briefs d'épreuve"
+      },
+      "fonte": "avaliacao/resultados.json"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Astro",
+    "three.js",
+    "Python",
+    "SigLIP 2"
+  ],
+  "conferido": {
+    "chaves": true,
+    "dados_pessoais": true,
+    "clientes": true,
+    "em": "2026-12-29",
+    "commit": "630f1f8"
+  }
+}

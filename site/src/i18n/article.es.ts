@@ -18,7 +18,7 @@ export const es: Text = {
     ],
     source: "BetterBriefs Project, publicado por el IPA en 2021",
     ask: "Las cuatro fotos encajan con la misma palabra. ¿Cuál imaginaste?",
-    words: ["acogedor", "energía", "simple"],
+    words: ["energía", "calma", "natural"],
     answer: "Quien lee “{word}” en el pedido puede imaginar cualquiera de ellas. {diff}",
   },
   decide: {
@@ -71,13 +71,17 @@ export const es: Text = {
     reading: {
       title: "¿Entiende el briefing?",
       text: "Escribí {total} briefings con respuestas correctas en cinco idiomas antes de la primera línea del léxico y aparté {test} solo para la prueba final.",
+      finding:
+        "El asunto es el punto débil: de cada diez asuntos que señala, unos tres no estaban en la respuesta correcta.",
       rows: { axes: "Clima", avoid: "Qué evitar", subjects: "Asunto" },
       precision: "De lo que señaló, cuánto era correcto",
       recall: "De lo que había para señalar, cuánto encontró",
     },
     order: {
       title: "¿Las primeras fotos son las correctas?",
-      text: "En {briefs} briefings, junté las fotos elegidas por cada variante, las mezclé y le di a cada una una nota de 0 a 3 sin saber de dónde venía. Son {judged} juicios.",
+      text: "En {briefs} briefings, junté las fotos elegidas por cada variante, las mezclé, y cada una recibió una nota de 0 a 3 sin indicación de su origen. Son {judged} juicios.",
+      finding:
+        "La regla completa pone {full} fotos adecuadas entre las seis primeras, y la búsqueda por palabra, {words}. La mitad de la hoja todavía necesita ojo humano. Quitar el veto no cambió esta cuenta en {briefs} briefings.",
       rows: {
         full: "crIAtiva completa",
         noVeto: "Sin el veto",
@@ -89,8 +93,10 @@ export const es: Text = {
       axis: "Fotos adecuadas entre las seis primeras",
     },
     learning: {
-      title: "¿Cuántas marcas hasta acertar?",
+      title: "¿Las marcas mejoran la hoja?",
       text: "Simulé {people} directores de arte con un gusto que la herramienta no conoce. Con cada marca, conté cuántas de las 24 fotos de la hoja estaban entre las 24 preferidas de cada uno.",
+      finding:
+        "Marcar casi no ayudó: la hoja pasó de {start} a {end} fotos correctas. El briefing ya resuelve la mayor parte, y ajustar los pesos con otros briefings no mejoró el resultado. Es la parte de la regla que yo reharía primero.",
       axis: "marcas hechas",
       unit: "fotos correctas en la hoja, de 24",
     },
@@ -106,7 +112,7 @@ export const es: Text = {
       "Las fotos vienen de Open Images, y en un estudio de 2017 más del 32% de las que tenían un lugar conocido eran de Estados Unidos. Eso pesa en lo que muestra para “casa” o “ciudad”.",
       "No hay rostros identificables ni niños en la colección. Quien necesite un retrato quedará mal atendido.",
       "La regla no capta la ironía ni las referencias a una película, un director o una campaña.",
-      "Todavía no busca en bancos de imágenes. Eso exige un servidor y claves de acceso, que no están en línea.",
+      "La lectura con un modelo y la búsqueda en bancos de imágenes están escritas y apagadas. Solo funcionaron en pruebas con respuestas simuladas, porque exigen servidor y claves.",
     ],
   },
   next: {
@@ -121,10 +127,10 @@ export const es: Text = {
   record: {
     title: "Ficha del proyecto",
     rows: [
-      ["Estado", "Prototipo en construcción"],
+      ["Estado", "Prototipo en funcionamiento, sin uso por un equipo"],
       ["Período", "2026"],
       ["Papel", "Producto, regla de decisión, contenido y validación"],
-      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, three.js, Python, SigLIP 2"],
       ["Datos", "Briefings ficticios y {n} fotos reales con licencia libre"],
       ["Pruebas", "{tests} automáticas, en cada cambio"],
     ],

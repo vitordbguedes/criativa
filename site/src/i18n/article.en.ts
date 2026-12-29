@@ -18,7 +18,7 @@ export const en: Text = {
     ],
     source: "BetterBriefs Project, published by the IPA in 2021",
     ask: "All four photos fit the same word. Which one did you picture?",
-    words: ["cozy", "energy", "simple"],
+    words: ["energy", "calm", "natural"],
     answer: "Anyone who reads “{word}” in the request could picture any of them. {diff}",
   },
   decide: {
@@ -74,13 +74,16 @@ export const en: Text = {
     reading: {
       title: "Does it understand the brief?",
       text: "I wrote {total} briefs with an answer key in five languages before the first line of the lexicon, and set aside {test} for the final test only.",
+      finding: "Subject is the weak spot: of every ten subjects it points to, about three were not in the answer key.",
       rows: { axes: "Mood", avoid: "What to avoid", subjects: "Subject" },
       precision: "Of what it flagged, how much was right",
       recall: "Of what there was to flag, how much it found",
     },
     order: {
       title: "Are the first photos the right ones?",
-      text: "For {briefs} briefs, I pooled the photos chosen by each variant, shuffled them and gave each one a score from 0 to 3 without knowing where it came from. That makes {judged} judgements.",
+      text: "For {briefs} briefs, I pooled the photos chosen by each variant, shuffled them, and each one was scored from 0 to 3 with no sign of where it came from. That makes {judged} judgements.",
+      finding:
+        "The full rules put {full} suitable photos among the first six, and word search puts {words}. Half the sheet still needs a human eye. Removing the veto did not change this count across {briefs} briefs.",
       rows: {
         full: "Full crIAtiva",
         noVeto: "Without the veto",
@@ -92,8 +95,10 @@ export const en: Text = {
       axis: "Suitable photos among the first six",
     },
     learning: {
-      title: "How many marks until it gets it right?",
+      title: "Do marks improve the sheet?",
       text: "I simulated {people} art directors with a taste the tool does not know. After each mark, I counted how many of the 24 photos on the sheet were among each one's 24 favourites.",
+      finding:
+        "Marking barely helped: the sheet went from {start} to {end} right photos. The brief already does most of the work, and tuning the weights on other briefs did not improve the result. It is the part of the rules I would redo first.",
       axis: "marks made",
       unit: "right photos on the sheet, out of 24",
     },
@@ -109,7 +114,7 @@ export const en: Text = {
       "The photos come from Open Images, and in a 2017 study more than 32% of those with a known location were from the United States. That weighs on what it shows for “home” or “city”.",
       "There are no identifiable faces and no children in the collection. Anyone who needs a portrait will be poorly served.",
       "The rules do not catch irony or references to a film, a director or a campaign.",
-      "It does not search image banks yet. That needs a server and access keys, which are not live.",
+      "Reading by a model and searching image banks are written and switched off. They have only run in tests with simulated answers, because they need a server and keys.",
     ],
   },
   next: {
@@ -124,10 +129,10 @@ export const en: Text = {
   record: {
     title: "Project record",
     rows: [
-      ["Status", "Prototype in progress"],
+      ["Status", "Working prototype, not yet used by a team"],
       ["Period", "2026"],
       ["Role", "Product, decision rules, content and validation"],
-      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, three.js, Python, SigLIP 2"],
       ["Data", "Fictional briefs and {n} real photos with an open licence"],
       ["Tests", "{tests} automated, on every change"],
     ],

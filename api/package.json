@@ -5,8 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "types": "tsc --noEmit"
   },
-  "dependencies": { "@anthropic-ai/sdk": "1.25.0", "@criativa/motor": "1.0.0" },
-  "devDependencies": { "wrangler": "4.177.0" }
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@criativa/motor": "1.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
 }

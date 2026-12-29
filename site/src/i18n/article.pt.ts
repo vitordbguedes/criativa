@@ -18,7 +18,7 @@ export const pt: Text = {
     ],
     source: "BetterBriefs Project, publicado pelo IPA em 2021",
     ask: "As quatro fotos passam pela mesma palavra. Qual delas você imaginou?",
-    words: ["acolhedor", "energia", "simples"],
+    words: ["energia", "calma", "natural"],
     answer: "Quem lê “{word}” no pedido pode imaginar qualquer uma. {diff}",
   },
   decide: {
@@ -71,13 +71,16 @@ export const pt: Text = {
     reading: {
       title: "Ela entende o briefing?",
       text: "Escrevi {total} briefings com gabarito em cinco idiomas antes da primeira linha do léxico e separei {test} só para a prova final.",
+      finding: "O assunto é o ponto fraco: de cada dez assuntos que ela aponta, cerca de três não estavam no gabarito.",
       rows: { axes: "Clima", avoid: "O que evitar", subjects: "Assunto" },
       precision: "Do que ela apontou, quanto estava certo",
       recall: "Do que havia para apontar, quanto ela achou",
     },
     order: {
       title: "As primeiras fotos são as certas?",
-      text: "Em {briefs} briefings, juntei as fotos escolhidas por cada variante, embaralhei e dei uma nota de 0 a 3 a cada uma sem saber de onde vinha. São {judged} julgamentos.",
+      text: "Em {briefs} briefings, juntei as fotos escolhidas por cada variante, embaralhei, e cada uma recebeu nota de 0 a 3 sem indicação de onde vinha. São {judged} julgamentos.",
+      finding:
+        "A regra completa põe {full} fotos adequadas entre as seis primeiras, e a busca por palavra, {words}. Metade da folha ainda precisa de olho humano. Tirar o veto não mudou essa conta em {briefs} briefings.",
       rows: {
         full: "crIAtiva completa",
         noVeto: "Sem o veto",
@@ -89,8 +92,10 @@ export const pt: Text = {
       axis: "Fotos adequadas entre as seis primeiras",
     },
     learning: {
-      title: "Quantas marcas até acertar?",
+      title: "As marcas melhoram a folha?",
       text: "Simulei {people} diretores de arte com um gosto que a ferramenta não conhece. A cada marca, contei quantas das 24 fotos da folha estavam entre as 24 preferidas de cada um.",
+      finding:
+        "Marcar quase não ajudou: a folha foi de {start} para {end} fotos certas. O briefing já resolve a maior parte, e ajustar os pesos em outros briefings não melhorou o resultado. É a parte da regra que eu refaria primeiro.",
       axis: "marcas feitas",
       unit: "fotos certas na folha, de 24",
     },
@@ -106,7 +111,7 @@ export const pt: Text = {
       "As fotos vêm do Open Images, e num estudo de 2017 mais de 32% das que tinham lugar conhecido eram dos Estados Unidos. Isso pesa no que ela mostra para “casa” ou “cidade”.",
       "Não há rosto identificável nem criança no acervo. Quem precisa de retrato vai ser mal atendido.",
       "A regra não pega ironia nem referência a filme, diretor ou campanha.",
-      "Ela ainda não busca em bancos de imagem. Isso exige um servidor e chaves de acesso, que não estão no ar.",
+      "A leitura por modelo e a busca em bancos de imagem estão escritas e desligadas. Só rodaram em testes com respostas simuladas, porque exigem servidor e chaves.",
     ],
   },
   next: {
@@ -121,10 +126,10 @@ export const pt: Text = {
   record: {
     title: "Ficha do projeto",
     rows: [
-      ["Estado", "Protótipo em construção"],
+      ["Estado", "Protótipo funcionando, sem uso por equipe"],
       ["Período", "2026"],
       ["Papel", "Produto, regra de decisão, conteúdo e validação"],
-      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, three.js, Python, SigLIP 2"],
       ["Dados", "Briefings fictícios e {n} fotos reais com licença livre"],
       ["Testes", "{tests} automáticos, em cada mudança"],
     ],

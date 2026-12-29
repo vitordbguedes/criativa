@@ -4,11 +4,13 @@ import type { Example } from "../data/examples.ts";
 import type { Notes } from "../data/notes.ts";
 import type { Ui } from "../i18n/ui.ts";
 import { photoUrl } from "./assets.ts";
+import { Banks } from "./Banks.tsx";
 import { Board } from "./Board.tsx";
 import { Brief } from "./Brief.tsx";
 import { loadCatalog } from "./catalog.ts";
 import { Detail } from "./Detail.tsx";
 import { explain } from "./explain.ts";
+import { useLive, useModelReading } from "./live.ts";
 import { Question } from "./Question.tsx";
 import { Reading } from "./Reading.tsx";
 import { Sheet } from "./Sheet.tsx";
@@ -90,7 +92,12 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
 
   // Digitar não pode travar: a folha acompanha o texto, mas o texto vem antes.
   const input = useDeferredValue(state);
-  const view = useMemo(() => (catalog ? compute(catalog, input) : initial.view), [catalog, input, initial.view]);
+  const live = useLive();
+  const model = useModelReading(live, input.brief, lang, input.example === null);
+  const view = useMemo(
+    () => (catalog ? compute(catalog, input, model) : initial.view),
+    [catalog, input, model, initial.view],
+  );
   const frames = useSettled(view.frames, input);
   const { direction } = view;
 
@@ -209,6 +216,13 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
                 high={view.question.high}
                 alt={catalog?.alt ?? {}}
                 onAnswer={(axis, side) => act({ type: "answer", axis, side })}
+              />
+            )}
+            {live.search && (
+              <Banks
+                ui={ui}
+                live={live}
+                query={model?.search || direction.subjects.map(({ word }) => label(word)).join(" ")}
               />
             )}
           </>

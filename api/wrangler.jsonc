@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "criativa",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "MODEL": "claude-haiku-5-5",
+    "ORIGINS": "https://vitordbguedes.github.io",
+    "DAILY_READINGS": "300",
+    "DAILY_SEARCHES": "300"
+  },
+  // O id sai de `wrangler kv namespace create USO` e entra no lugar deste na hora de publicar.
+  "kv_namespaces": [{ "binding": "USO", "id": "TROCAR" }],
+  "ratelimits": [{ "name": "RITMO", "namespace_id": "2701", "simple": { "limit": 12, "period": 60 } }],
+  "observability": { "enabled": true }
+}

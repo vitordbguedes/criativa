@@ -37,6 +37,8 @@ export interface Text {
     reading: {
       title: string;
       text: string;
+      /** O que o resultado diz, inclusive quando não favorece a ferramenta. */
+      finding: string;
       rows: Record<"axes" | "avoid" | "subjects", string>;
       precision: string;
       recall: string;
@@ -44,10 +46,12 @@ export interface Text {
     order: {
       title: string;
       text: string;
+      /** O que o resultado diz, inclusive quando não favorece a ferramenta. */
+      finding: string;
       rows: Record<"full" | "noVeto" | "subject" | "mood" | "words" | "random", string>;
       axis: string;
     };
-    learning: { title: string; text: string; axis: string; unit: string };
+    learning: { title: string; text: string; finding: string; axis: string; unit: string };
     honest: string;
     more: string;
   };

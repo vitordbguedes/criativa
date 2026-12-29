@@ -111,10 +111,10 @@ export const en: Ui = {
   vetoedPeople: "has people, and the brief asked for none",
   restore: "Back to the sheet",
   reset: "Go back to what the brief asks",
-  loading: "Loading the collection",
   failed: "The collection did not load. Check your connection and reload the page.",
   demo: "Demonstration: fictional briefs and a closed collection of {n} openly licensed photos.",
-  live: "Image banks connected",
   searchBanks: "Search the image banks too",
   searching: "Searching the banks",
+  banksFailed: "The banks did not answer. Try again in a few minutes.",
+  banksNote: "Bank photos come from their own search and have no crIAtiva score.",
 };

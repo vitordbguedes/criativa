@@ -111,10 +111,10 @@ export const es: Ui = {
   vetoedPeople: "tiene gente, y el briefing la pidió sin",
   restore: "Volver a la hoja",
   reset: "Volver a lo que pide el briefing",
-  loading: "Cargando la colección",
   failed: "La colección no cargó. Revisa la conexión y recarga la página.",
   demo: "Demostración: briefings ficticios y una colección cerrada de {n} fotos con licencia libre.",
-  live: "Bancos de imágenes conectados",
   searchBanks: "Buscar también en los bancos de imágenes",
   searching: "Buscando en los bancos",
+  banksFailed: "Los bancos no respondieron. Inténtalo de nuevo en unos minutos.",
+  banksNote: "Las fotos de los bancos vienen de su propia búsqueda y no tienen nota de crIAtiva.",
 };

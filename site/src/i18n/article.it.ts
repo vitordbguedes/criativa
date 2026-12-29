@@ -18,7 +18,7 @@ export const it: Text = {
     ],
     source: "BetterBriefs Project, pubblicato dall'IPA nel 2021",
     ask: "Le quattro foto rispondono alla stessa parola. Quale avevi immaginato?",
-    words: ["accogliente", "energia", "semplice"],
+    words: ["energia", "calma", "naturale"],
     answer: "Chi legge “{word}” nella richiesta può immaginare una qualsiasi di queste. {diff}",
   },
   decide: {
@@ -77,13 +77,16 @@ export const it: Text = {
     reading: {
       title: "Capisce il brief?",
       text: "Ho scritto {total} brief con le risposte corrette in cinque lingue prima della prima riga del lessico e ne ho messi da parte {test} solo per la prova finale.",
+      finding: "Il soggetto è il punto debole: su dieci soggetti che indica, circa tre non erano nella soluzione.",
       rows: { axes: "Clima", avoid: "Cosa evitare", subjects: "Soggetto" },
       precision: "Di ciò che ha indicato, quanto era giusto",
       recall: "Di ciò che c'era da indicare, quanto ha trovato",
     },
     order: {
       title: "Le prime foto sono quelle giuste?",
-      text: "Per {briefs} brief ho riunito le foto scelte da ogni variante, le ho mescolate e ho dato a ognuna un voto da 0 a 3 senza sapere da dove venisse. Sono {judged} giudizi.",
+      text: "Per {briefs} brief ho riunito le foto scelte da ogni variante, le ho mescolate, e ognuna ha ricevuto un voto da 0 a 3 senza indicazione della provenienza. Sono {judged} giudizi.",
+      finding:
+        "La regola completa mette {full} foto adatte tra le prime sei, e la ricerca per parola {words}. Metà del foglio ha ancora bisogno di un occhio umano. Togliere il veto non ha cambiato questo conto in {briefs} brief.",
       rows: {
         full: "crIAtiva completa",
         noVeto: "Senza il veto",
@@ -95,8 +98,10 @@ export const it: Text = {
       axis: "Foto adatte tra le prime sei",
     },
     learning: {
-      title: "Quanti segni prima di azzeccarci?",
+      title: "I segni migliorano il foglio?",
       text: "Ho simulato {people} art director con un gusto che lo strumento non conosce. A ogni segno ho contato quante delle 24 foto del foglio erano tra le 24 preferite di ognuno.",
+      finding:
+        "I segni hanno aiutato pochissimo: il foglio è passato da {start} a {end} foto giuste. Il brief fa già la maggior parte del lavoro, e regolare i pesi su altri brief non ha migliorato il risultato. È la parte della regola che rifarei per prima.",
       axis: "segni fatti",
       unit: "foto giuste nel foglio, su 24",
     },
@@ -112,7 +117,7 @@ export const it: Text = {
       "Le foto vengono da Open Images, e in uno studio del 2017 più del 32% di quelle con un luogo noto erano degli Stati Uniti. Questo pesa su ciò che mostra per “casa” o “città”.",
       "Nell'archivio non ci sono volti riconoscibili né bambini. Chi ha bisogno di un ritratto sarà servito male.",
       "La regola non coglie l'ironia né i riferimenti a un film, a un regista o a una campagna.",
-      "Non cerca ancora nelle banche immagini. Servono un server e chiavi di accesso, che non sono online.",
+      "La lettura con un modello e la ricerca nelle banche immagini sono scritte e spente. Hanno girato solo in test con risposte simulate, perché servono un server e delle chiavi.",
     ],
   },
   next: {
@@ -127,10 +132,10 @@ export const it: Text = {
   record: {
     title: "Scheda del progetto",
     rows: [
-      ["Stato", "Prototipo in costruzione"],
+      ["Stato", "Prototipo funzionante, non ancora usato da un team"],
       ["Periodo", "2026"],
       ["Ruolo", "Prodotto, regola di decisione, contenuti e validazione"],
-      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, three.js, Python, SigLIP 2"],
       ["Dati", "Brief di fantasia e {n} foto reali con licenza libera"],
       ["Test", "{tests} automatici, a ogni modifica"],
     ],

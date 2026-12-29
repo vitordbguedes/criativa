@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "@criativa/motor";
+import { CODE_URL } from "../data/code.ts";
 import { examplesFor } from "../data/examples.ts";
 import { initialOf } from "../data/initial.ts";
 import { notesOf } from "../data/notes.ts";
@@ -89,7 +90,7 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
           ))
         }
       </nav>
-      <a class="code" href="https://github.com/vitordbguedes/criativa">{text.code}</a>
+      {CODE_URL && <a class="code" href={CODE_URL}>{text.code}</a>}
     </header>
     <script is:inline>
       document.querySelectorAll("[data-idioma-alvo]").forEach((link) => {
@@ -130,7 +131,7 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
         <p class="links">
           <a href={portfolio}>{text.portfolio}</a>
           <a href={linkedin}>LinkedIn</a>
-          <a href="https://github.com/vitordbguedes/criativa">{text.code}</a>
+          {CODE_URL && <a href={CODE_URL}>{text.code}</a>}
         </p>
       </div>
     </footer>

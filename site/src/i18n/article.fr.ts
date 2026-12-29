@@ -18,7 +18,7 @@ export const fr: Text = {
     ],
     source: "BetterBriefs Project, publié par l'IPA en 2021",
     ask: "Les quatre photos répondent au même mot. Laquelle aviez-vous imaginée ?",
-    words: ["chaleureux", "énergie", "simple"],
+    words: ["énergie", "calme", "naturel"],
     answer: "Qui lit « {word} » dans la demande peut imaginer n'importe laquelle. {diff}",
   },
   decide: {
@@ -77,13 +77,17 @@ export const fr: Text = {
     reading: {
       title: "Comprend-elle le brief ?",
       text: "J'ai écrit {total} briefs avec un corrigé en cinq langues avant la première ligne du lexique et j'en ai mis {test} de côté pour l'épreuve finale.",
+      finding:
+        "Le sujet est le point faible : sur dix sujets qu'il désigne, environ trois n'étaient pas dans le corrigé.",
       rows: { axes: "Ambiance", avoid: "Ce qu'il faut éviter", subjects: "Sujet" },
       precision: "De ce qu'elle a signalé, quelle part était juste",
       recall: "De ce qu'il y avait à signaler, quelle part elle a trouvée",
     },
     order: {
       title: "Les premières photos sont-elles les bonnes ?",
-      text: "Sur {briefs} briefs, j'ai réuni les photos choisies par chaque variante, je les ai mélangées et j'ai donné à chacune une note de 0 à 3 sans savoir d'où elle venait. Cela fait {judged} jugements.",
+      text: "Sur {briefs} briefs, j'ai réuni les photos choisies par chaque variante, je les ai mélangées, et chacune a reçu une note de 0 à 3 sans indication de provenance. Cela fait {judged} jugements.",
+      finding:
+        "La règle complète place {full} photos adaptées parmi les six premières, et la recherche par mot, {words}. La moitié de la planche demande encore un œil humain. Retirer le veto n'a pas changé ce compte sur {briefs} briefs.",
       rows: {
         full: "crIAtiva complète",
         noVeto: "Sans le veto",
@@ -95,8 +99,10 @@ export const fr: Text = {
       axis: "Photos adaptées parmi les six premières",
     },
     learning: {
-      title: "Combien de marques avant de viser juste ?",
+      title: "Les marques améliorent-elles la planche ?",
       text: "J'ai simulé {people} directeurs artistiques avec un goût que l'outil ne connaît pas. À chaque marque, j'ai compté combien des 24 photos de la planche figuraient parmi les 24 préférées de chacun.",
+      finding:
+        "Marquer n'a presque rien changé : la planche est passée de {start} à {end} photos justes. Le brief fait déjà l'essentiel, et régler les poids sur d'autres briefs n'a pas amélioré le résultat. C'est la partie de la règle que je referais en premier.",
       axis: "marques faites",
       unit: "bonnes photos sur la planche, sur 24",
     },
@@ -112,7 +118,7 @@ export const fr: Text = {
       "Les photos viennent d'Open Images, et dans une étude de 2017 plus de 32 % de celles dont le lieu était connu venaient des États-Unis. Cela pèse sur ce qu'elle montre pour « maison » ou « ville ».",
       "Il n'y a ni visage identifiable ni enfant dans le fonds. Qui a besoin d'un portrait sera mal servi.",
       "La règle ne saisit ni l'ironie ni les références à un film, un réalisateur ou une campagne.",
-      "Elle ne cherche pas encore dans les banques d'images. Il faut un serveur et des clés d'accès, qui ne sont pas en ligne.",
+      "La lecture par un modèle et la recherche dans les banques d'images sont écrites et désactivées. Elles n'ont tourné que dans des tests avec des réponses simulées, car il faut un serveur et des clés.",
     ],
   },
   next: {
@@ -127,10 +133,10 @@ export const fr: Text = {
   record: {
     title: "Fiche du projet",
     rows: [
-      ["Statut", "Prototype en construction"],
+      ["Statut", "Prototype fonctionnel, pas encore utilisé par une équipe"],
       ["Période", "2026"],
       ["Rôle", "Produit, règle de décision, contenu et validation"],
-      ["Stack", "TypeScript, React, Astro, Python, SigLIP 2"],
+      ["Stack", "TypeScript, React, Astro, three.js, Python, SigLIP 2"],
       ["Données", "Briefs fictifs et {n} vraies photos sous licence libre"],
       ["Tests", "{tests} automatiques, à chaque changement"],
     ],

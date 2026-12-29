@@ -111,10 +111,10 @@ export const it: Ui = {
   vetoedPeople: "ci sono persone, e il brief le escludeva",
   restore: "Torna al foglio",
   reset: "Torna a quello che chiede il brief",
-  loading: "Caricamento dell'archivio",
   failed: "L'archivio non si è caricato. Controlla la connessione e ricarica la pagina.",
   demo: "Dimostrazione: brief di fantasia e un archivio chiuso di {n} foto con licenza libera.",
-  live: "Banche immagini collegate",
   searchBanks: "Cerca anche nelle banche immagini",
   searching: "Ricerca nelle banche",
+  banksFailed: "Le banche non hanno risposto. Riprova tra qualche minuto.",
+  banksNote: "Le foto delle banche arrivano dalla loro ricerca e non hanno un punteggio crIAtiva.",
 };
