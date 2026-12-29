@@ -55,13 +55,14 @@
     "Astro",
     "three.js",
     "Python",
-    "SigLIP 2"
+    "SigLIP 2",
+    "Openverse API"
   ],
   "conferido": {
     "chaves": true,
     "dados_pessoais": true,
     "clientes": true,
     "em": "2026-12-29",
-    "commit": "dc71510"
+    "commit": "384c094"
   }
 }
