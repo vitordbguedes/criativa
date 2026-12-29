@@ -140,6 +140,6 @@ export const fr: Ui = {
     failed:
       "Openverse n'a pas répondu ou la limite de recherches est atteinte pour l'instant. Réessayez plus tard ou utilisez vos photos.",
     netNote:
-      "Uniquement des photos dont la licence permet l'usage commercial et l'adaptation. Le sujet vient des étiquettes de la personne qui a publié. Avant d'en utiliser une dans une pièce, vérifiez la licence et le droit à l'image sur la page de la photo.",
+      "Uniquement des photos dont la licence permet l'usage commercial et l'adaptation. Le sujet vient des étiquettes de la personne qui a publié. Avant d'en utiliser une dans une pièce, vérifiez la licence et le droit à l'image sur la page de la photo. Openverse accepte environ 10 recherches par jour et par connexion.",
   },
 };

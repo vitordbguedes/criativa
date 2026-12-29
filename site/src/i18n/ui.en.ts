@@ -139,6 +139,6 @@ export const en: Ui = {
     empty: "Nothing found. Try a single word.",
     failed: "Openverse did not answer or the search limit was reached for now. Try later or use your own photos.",
     netNote:
-      "Only photos whose licence allows commercial use and changes. The subject comes from the publisher's tags. Before using one in a piece, check the licence and image rights on the photo's page.",
+      "Only photos whose licence allows commercial use and changes. The subject comes from the publisher's tags. Before using one in a piece, check the licence and image rights on the photo's page. Openverse accepts about 10 searches a day per connection.",
   },
 };

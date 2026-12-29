@@ -139,6 +139,6 @@ export const es: Ui = {
     empty: "No se encontró nada. Prueba con una sola palabra.",
     failed: "Openverse no respondió o se agotó el límite de búsquedas por ahora. Inténtalo más tarde o usa tus fotos.",
     netNote:
-      "Solo fotos con licencia que permite uso comercial y adaptación. El asunto viene de las etiquetas de quien publicó. Antes de usar una en una pieza, revisa la licencia y los derechos de imagen en la página de la foto.",
+      "Solo fotos con licencia que permite uso comercial y adaptación. El asunto viene de las etiquetas de quien publicó. Antes de usar una en una pieza, revisa la licencia y los derechos de imagen en la página de la foto. Openverse acepta unas 10 búsquedas al día por conexión.",
   },
 };

@@ -52,7 +52,7 @@ npm run build
 - No team has used it yet. Less rework is a hypothesis.
 - The collection is small, has no identifiable faces and leans towards the United States.
 - For photos from outside the collection, the tool does not recognise the scene. The subject comes from what someone wrote about it.
-- Openverse limits searches for people without an account.
+- Openverse accepts about 10 searches a day from people without an account.
 - The rules do not understand irony or references to a film or campaign.
 - Reading by a model and searching Unsplash and Pexels (`api/`) are written and switched off. They have only run in tests with simulated answers.
 

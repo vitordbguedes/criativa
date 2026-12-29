@@ -139,6 +139,6 @@ export const it: Ui = {
     empty: "Nessun risultato. Prova con una parola sola.",
     failed: "Openverse non ha risposto o il limite di ricerche è finito per ora. Riprova più tardi o usa le tue foto.",
     netNote:
-      "Solo foto con licenza che permette uso commerciale e modifiche. Il soggetto viene dalle etichette di chi ha pubblicato. Prima di usarne una in un pezzo, controlla la licenza e i diritti d'immagine nella pagina della foto.",
+      "Solo foto con licenza che permette uso commerciale e modifiche. Il soggetto viene dalle etichette di chi ha pubblicato. Prima di usarne una in un pezzo, controlla la licenza e i diritti d'immagine nella pagina della foto. Openverse accetta circa 10 ricerche al giorno per connessione.",
   },
 };

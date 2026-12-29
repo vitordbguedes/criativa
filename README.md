@@ -58,7 +58,7 @@ O acervo já vem pronto. Para refazer, veja [docs/acervo.md](docs/acervo.md).
 - Nunca foi usada por uma equipe. Menos retrabalho é hipótese.
 - O acervo é pequeno, sem rosto identificável e com mais fotos dos Estados Unidos.
 - Em foto de fora do acervo, a ferramenta não reconhece a cena. O assunto vem do que alguém escreveu sobre ela.
-- O Openverse limita as buscas de quem não tem conta.
+- O Openverse aceita cerca de 10 buscas por dia de quem não tem conta.
 - A regra não entende ironia nem referência a filme ou campanha.
 - A leitura por modelo e a busca em Unsplash e Pexels (`api/`) estão escritas e desligadas. Só rodaram em testes com respostas simuladas.
 
