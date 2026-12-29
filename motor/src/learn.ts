@@ -36,11 +36,7 @@ export function learn(
 
   const targets: Partial<Record<Axis, Target>> = {};
   for (const axis of AXES) {
-    const target = moved(
-      direction.targets[axis],
-      liked.map((photo) => photo.axes[axis]),
-      disliked.map((photo) => photo.axes[axis]),
-    );
+    const target = moved(direction.targets[axis], valuesOf(liked, axis), valuesOf(disliked, axis));
     if (target) targets[axis] = target;
   }
   for (const { axis, side } of answers) {
@@ -65,6 +61,10 @@ export function learn(
     direction: { ...direction, targets },
     taste: { liked: liked.map((p) => p.embedding), disliked: disliked.map((p) => p.embedding) },
   };
+}
+
+function valuesOf(photos: Photo[], axis: Axis): number[] {
+  return photos.filter((photo) => !photo.unknown?.includes(axis)).map((photo) => photo.axes[axis]);
 }
 
 function moved(target: Target | undefined, liked: number[], disliked: number[]): Target | undefined {

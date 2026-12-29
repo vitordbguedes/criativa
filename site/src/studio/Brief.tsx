@@ -1,4 +1,5 @@
 import { type Evidence, FORMATS, type Format, MAX_BRIEF } from "@criativa/motor";
+import { useRef } from "react";
 import type { Example } from "../data/examples.ts";
 import type { Ui } from "../i18n/ui.ts";
 import { segments } from "./view.ts";
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function Brief({ ui, brief, evidence, format, examples, example, onBrief, onFormat, onExample }: Props) {
+  const field = useRef<HTMLTextAreaElement>(null);
   return (
     <div className="brief">
       <label className="field" htmlFor="briefing">
@@ -37,6 +39,7 @@ export function Brief({ ui, brief, evidence, format, examples, example, onBrief,
           {"\n"}
         </div>
         <textarea
+          ref={field}
           id="briefing"
           value={brief}
           maxLength={MAX_BRIEF}
@@ -48,6 +51,16 @@ export function Brief({ ui, brief, evidence, format, examples, example, onBrief,
       <div className="choices">
         <fieldset>
           <legend>{ui.examples}</legend>
+          <button
+            type="button"
+            className="own"
+            onClick={() => {
+              onBrief("");
+              field.current?.focus();
+            }}
+          >
+            {ui.writeOwn}
+          </button>
           {examples.map((item) => (
             <button type="button" key={item.id} aria-pressed={item.id === example} onClick={() => onExample(item)}>
               {item.name}

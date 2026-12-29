@@ -16,7 +16,9 @@ Creative direction often reaches design in writing: cozy, modern, full of energy
 4. Takes yes and no marks, asks a question when the text does not decide, and redoes the sheet.
 5. Exports a board with six photos.
 
-Everything runs in the browser, with no key and no server.
+Photos can come from three places: the built-in collection, your own files and Openverse, which gathers openly licensed photos. All of them go through the same measure of light, contrast, colour and space.
+
+Everything runs in the browser, with no key and no server of its own. Your photos never leave your device. Searching Openverse sends only the words you type.
 
 ## How it decides
 
@@ -49,6 +51,8 @@ npm run build
 
 - No team has used it yet. Less rework is a hypothesis.
 - The collection is small, has no identifiable faces and leans towards the United States.
+- For photos from outside the collection, the tool does not recognise the scene. The subject comes from what someone wrote about it.
+- Openverse limits searches for people without an account.
 - The rules do not understand irony or references to a film or campaign.
 - Reading by a model and searching Unsplash and Pexels (`api/`) are written and switched off. They have only run in tests with simulated answers.
 

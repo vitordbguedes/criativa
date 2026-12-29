@@ -6,7 +6,6 @@ export const fr: Text = {
   code: "Code",
   footer:
     "Projet personnel de Vitor Guedes. Construit avec des agents d'IA ; la règle métier, la décision produit et la validation sont les miennes.",
-  by: "Projet de Vitor Guedes",
   portfolio: "Portfolio",
   copyright: "© 2026 Vitor Guedes. Tous droits réservés.",
   problem: {
@@ -118,7 +117,8 @@ export const fr: Text = {
       "Les photos viennent d'Open Images, et dans une étude de 2017 plus de 32 % de celles dont le lieu était connu venaient des États-Unis. Cela pèse sur ce qu'elle montre pour « maison » ou « ville ».",
       "Il n'y a ni visage identifiable ni enfant dans le fonds. Qui a besoin d'un portrait sera mal servi.",
       "La règle ne saisit ni l'ironie ni les références à un film, un réalisateur ou une campagne.",
-      "La lecture par un modèle et la recherche dans les banques d'images sont écrites et désactivées. Elles n'ont tourné que dans des tests avec des réponses simulées, car il faut un serveur et des clés.",
+      "Dans vos photos et celles d'Openverse, elle mesure la lumière, le contraste, la couleur et l'espace, mais ne reconnaît pas la scène. Le sujet vient de ce que quelqu'un a écrit sur la photo.",
+      "La lecture par un modèle et la recherche dans Unsplash et Pexels sont écrites et désactivées. Elles n'ont tourné que dans des tests avec des réponses simulées, car il faut un serveur et des clés.",
     ],
   },
   next: {

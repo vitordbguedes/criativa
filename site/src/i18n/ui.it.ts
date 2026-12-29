@@ -78,7 +78,7 @@ export const it: Ui = {
   freeArea: "L'area chiara è dove sta il titolo.",
   noFreeArea: "In questo taglio non c'è area libera per il titolo.",
   kept: "Il taglio conserva il {n}% del dettaglio della foto.",
-  credit: "Foto di {author}, licenza CC BY 2.0",
+  credit: "Foto di {author}, licenza {license}",
   question: "Una domanda per affinare",
   questionAxis: {
     light: "Più scura o più chiara?",
@@ -117,4 +117,28 @@ export const it: Ui = {
   searching: "Ricerca nelle banche",
   banksFailed: "Le banche non hanno risposto. Riprova tra qualche minuto.",
   banksNote: "Le foto delle banche arrivano dalla loro ricerca e non hanno un punteggio crIAtiva.",
+  writeOwn: "Scrivere il mio",
+  sources: {
+    legend: "Foto da",
+    house: "Archivio",
+    own: "Le mie foto",
+    net: "Internet",
+    pick: "Scegli o trascina qui le foto",
+    privacy:
+      "Fino a 60 foto. Vengono misurate sul tuo dispositivo e non vanno su nessun server. Spariscono quando chiudi la pagina.",
+    measuring: "Misuro le foto",
+    unread: "Foto rimaste fuori: {n}. Il browser non ha aperto il file o il limite è stato raggiunto.",
+    describe: "{n} di {all} foto descritte",
+    describeWhy:
+      "crIAtiva misura luce, contrasto, colore e spazio, ma non riconosce che cosa c'è nella tua foto. Dillo in poche parole e il soggetto entra nel voto.",
+    describeHint: "Es.: corsa, strada, notte",
+    describeOne: "Che cosa mostra la foto {n}",
+    remove: "Togli",
+    query: "Cerca su Openverse, meglio in inglese",
+    search: "Cerca",
+    empty: "Nessun risultato. Prova con una parola sola.",
+    failed: "Openverse non ha risposto o il limite di ricerche è finito per ora. Riprova più tardi o usa le tue foto.",
+    netNote:
+      "Solo foto con licenza che permette uso commerciale e modifiche. Il soggetto viene dalle etichette di chi ha pubblicato. Prima di usarne una in un pezzo, controlla la licenza e i diritti d'immagine nella pagina della foto.",
+  },
 };

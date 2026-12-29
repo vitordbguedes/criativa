@@ -1,6 +1,8 @@
+import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
+const PHOTOS = new URL("../public/acervo/g/", import.meta.url);
 const PAGES = ["", "en.html", "es.html", "it.html", "fr.html"];
 
 /** Erro no console ou arquivo que não veio derruba o teste. */
@@ -121,4 +123,83 @@ test("com servidor ligado, o modelo lê e os bancos aparecem; se ele cai, a regr
   await page.getByRole("button", { name: "Buscar também nos bancos de imagem" }).click();
   await expect(page.getByRole("status")).toContainText("não responderam");
   expect(await photos(page).count()).toBeGreaterThanOrEqual(12);
+});
+
+test("as fotos da pessoa são medidas, descritas e vão para a prancha", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (request) => request.method() !== "GET" && sent.push(request.url()));
+  const loaded = ready(page);
+  await page.goto("");
+  await loaded;
+  await page.getByRole("button", { name: "Escrever o meu" }).click();
+  await page.getByLabel("Briefing", { exact: true }).fill("Corrida de rua à noite, clima escuro.");
+  await page.getByRole("button", { name: "Minhas fotos" }).click();
+  const names = readdirSync(PHOTOS).slice(0, 3);
+  await page.locator(".drop input").setInputFiles([
+    ...names.map((name, i) => ({
+      name: i ? `IMG_00${i}.webp` : "corrida noite.webp",
+      mimeType: "image/webp",
+      buffer: readFileSync(new URL(name, PHOTOS)),
+    })),
+    { name: "quebrada.jpg", mimeType: "image/jpeg", buffer: Buffer.from("isto não é foto") },
+  ]);
+  await expect(photos(page)).toHaveCount(3);
+  await expect(page.locator(".source [role=status]")).toContainText("ficaram de fora: 1");
+  await expect(page.locator(".source summary")).toContainText("1 de 3");
+  await page.getByLabel("O que aparece na foto 2").fill("praia");
+  await expect(page.locator(".source summary")).toContainText("2 de 3");
+  await page.getByRole("button", { name: "É isso: 1", exact: true }).click();
+  await page.getByRole("tab", { name: /Prancha/ }).click();
+  await expect(page.locator(".collage img")).toHaveCount(3);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Baixar imagem" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("criativa-prancha.png");
+  expect(sent).toEqual([]);
+});
+
+test("a busca aberta já vem com o assunto em inglês e mede o que chega", async ({ page }) => {
+  const names = readdirSync(PHOTOS).slice(3, 7);
+  const cors = { "access-control-allow-origin": "*" };
+  let asked = "";
+  let down = false;
+  await page.route("https://api.openverse.org/**", (route) => {
+    const url = new URL(route.request().url());
+    const thumb = /images\/(\d)\/thumb/.exec(url.pathname);
+    if (thumb) {
+      const body = readFileSync(new URL(names[Number(thumb[1])] as string, PHOTOS));
+      return route.fulfill({ headers: cors, contentType: "image/webp", body });
+    }
+    if (down) return route.fulfill({ headers: cors, status: 429, json: { detail: "limite" } });
+    asked = url.search;
+    const results = names.map((_, i) => ({
+      id: String(i),
+      title: `Runner ${i}`,
+      creator: `Autora ${i}`,
+      creator_url: "https://exemplo.org/a",
+      foreign_landing_url: i ? "https://exemplo.org/foto" : "javascript:alert(1)",
+      license: "by-sa",
+      license_version: "2.0",
+      tags: [{ name: "running" }],
+      thumbnail: `https://api.openverse.org/v1/images/${i}/thumb/`,
+    }));
+    return route.fulfill({ headers: cors, json: { results } });
+  });
+  const loaded = ready(page);
+  await page.goto("");
+  await loaded;
+  await page.getByRole("button", { name: "Internet" }).click();
+  await expect(page.locator("#busca")).toHaveValue(/run/);
+  await page.getByRole("button", { name: "Buscar", exact: true }).click();
+  await expect(photos(page)).toHaveCount(4);
+  expect(asked).toContain("license_type=commercial%2Cmodification");
+  await photos(page).first().click();
+  await expect(page.locator("dialog.detail")).toContainText("CC BY-SA 2.0");
+  await page.keyboard.press("Escape");
+  await expect(page.locator('a[href^="javascript"]')).toHaveCount(0);
+  down = true;
+  await page.getByRole("button", { name: "Buscar", exact: true }).click();
+  await expect(page.locator(".source [role=status]")).toContainText("não respondeu");
+  await expect(photos(page)).toHaveCount(4);
 });

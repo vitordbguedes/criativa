@@ -78,7 +78,7 @@ export const fr: Ui = {
   freeArea: "La zone claire est l'endroit où tient le titre.",
   noFreeArea: "Il n'y a pas de zone libre pour un titre dans ce cadrage.",
   kept: "Le cadrage garde {n} % du détail de la photo.",
-  credit: "Photo de {author}, licence CC BY 2.0",
+  credit: "Photo de {author}, licence {license}",
   question: "Une question pour affiner",
   questionAxis: {
     light: "Plus sombre ou plus claire ?",
@@ -117,4 +117,29 @@ export const fr: Ui = {
   searching: "Recherche dans les banques",
   banksFailed: "Les banques n'ont pas répondu. Réessayez dans quelques minutes.",
   banksNote: "Les photos des banques viennent de leur propre recherche et n'ont pas de note crIAtiva.",
+  writeOwn: "Écrire le mien",
+  sources: {
+    legend: "Photos de",
+    house: "Fonds",
+    own: "Mes photos",
+    net: "Internet",
+    pick: "Choisissez ou déposez des photos ici",
+    privacy:
+      "Jusqu'à 60 photos. Elles sont mesurées sur votre appareil et ne vont sur aucun serveur. Elles disparaissent quand vous fermez la page.",
+    measuring: "Mesure des photos",
+    unread: "Photos écartées : {n}. Le navigateur n'a pas ouvert le fichier ou la limite est atteinte.",
+    describe: "{n} photos décrites sur {all}",
+    describeWhy:
+      "crIAtiva mesure la lumière, le contraste, la couleur et l'espace, mais ne reconnaît pas ce qu'il y a dans votre photo. Dites-le en quelques mots et le sujet entre dans la note.",
+    describeHint: "Ex. : course, rue, nuit",
+    describeOne: "Ce que montre la photo {n}",
+    remove: "Retirer",
+    query: "Chercher sur Openverse, plutôt en anglais",
+    search: "Chercher",
+    empty: "Rien trouvé. Essayez un seul mot.",
+    failed:
+      "Openverse n'a pas répondu ou la limite de recherches est atteinte pour l'instant. Réessayez plus tard ou utilisez vos photos.",
+    netNote:
+      "Uniquement des photos dont la licence permet l'usage commercial et l'adaptation. Le sujet vient des étiquettes de la personne qui a publié. Avant d'en utiliser une dans une pièce, vérifiez la licence et le droit à l'image sur la page de la photo.",
+  },
 };

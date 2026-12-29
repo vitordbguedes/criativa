@@ -64,9 +64,12 @@ export function Reading({ ui, direction, manual, frames, missing, label, onAxis,
             <div className={target ? "axis" : "axis quiet"} key={axis}>
               <span className="low">{low}</span>
               <div className="track">
-                {frames.map(({ photo }) => (
-                  <i key={photo.id} style={{ left: `${photo.axes[axis] * 100}%` }} />
-                ))}
+                {frames.map(
+                  ({ photo }) =>
+                    !photo.unknown?.includes(axis) && (
+                      <i key={photo.id} style={{ left: `${photo.axes[axis] * 100}%` }} />
+                    ),
+                )}
                 <input
                   type="range"
                   min={0}

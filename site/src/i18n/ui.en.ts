@@ -78,7 +78,7 @@ export const en: Ui = {
   freeArea: "The light area is where a headline fits.",
   noFreeArea: "There is no free area for a headline in this crop.",
   kept: "The crop keeps {n}% of the detail in the photo.",
-  credit: "Photo by {author}, licensed under CC BY 2.0",
+  credit: "Photo by {author}, licensed under {license}",
   question: "One question to narrow it down",
   questionAxis: {
     light: "Darker or brighter?",
@@ -117,4 +117,28 @@ export const en: Ui = {
   searching: "Searching the banks",
   banksFailed: "The banks did not answer. Try again in a few minutes.",
   banksNote: "Bank photos come from their own search and have no crIAtiva score.",
+  writeOwn: "Write my own",
+  sources: {
+    legend: "Photos from",
+    house: "Collection",
+    own: "My photos",
+    net: "Internet",
+    pick: "Choose or drop photos here",
+    privacy:
+      "Up to 60 photos. They are measured on your device and never go to a server. They are gone when you close the page.",
+    measuring: "Measuring the photos",
+    unread: "Photos left out: {n}. The browser could not open the file or the limit was reached.",
+    describe: "{n} of {all} photos described",
+    describeWhy:
+      "crIAtiva measures light, contrast, colour and space, but does not recognise what is in your photo. Say it in a few words and the subject enters the score.",
+    describeHint: "E.g. running, street, night",
+    describeOne: "What photo {n} shows",
+    remove: "Remove",
+    query: "Search Openverse",
+    search: "Search",
+    empty: "Nothing found. Try a single word.",
+    failed: "Openverse did not answer or the search limit was reached for now. Try later or use your own photos.",
+    netNote:
+      "Only photos whose licence allows commercial use and changes. The subject comes from the publisher's tags. Before using one in a piece, check the licence and image rights on the photo's page.",
+  },
 };

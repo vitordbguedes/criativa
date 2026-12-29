@@ -54,6 +54,10 @@ export interface Photo {
   detail: DetailGrid;
   /** Vetor curto de semelhança entre fotos. Tem comprimento 1. */
   embedding: number[];
+  /** Eixos que ninguém mediu nesta foto. Não entram na conta. */
+  unknown?: readonly Axis[];
+  /** Foto sem descrição: não dá para dizer se ela cumpre o assunto. */
+  unlabelled?: boolean;
 }
 
 export interface Target {

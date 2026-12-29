@@ -72,7 +72,7 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
   <body>
     <a class="skip" href="#ferramenta">{text.skip}</a>
     <header class="top">
-      <a class="author" href={portfolio}><Seal size={20} /> <span>Vitor Guedes</span></a>
+      <a class="author" href={portfolio} aria-label={text.portfolio} title={text.portfolio}><Seal size={22} /></a>
       <span class="name">crIAtiva</span>
       <nav aria-label={text.languages}>
         {
@@ -108,7 +108,6 @@ const htmlLang = lang === "pt" ? "pt-BR" : lang;
         <h1>{ui.title}</h1>
         <div class="under">
           <p class="lead">{ui.lead}</p>
-          <a class="project-of" href={portfolio}><Seal size={18} /> {text.by}</a>
         </div>
       </div>
       <div id="ferramenta">

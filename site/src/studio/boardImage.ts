@@ -1,6 +1,6 @@
 import type { Ui } from "../i18n/ui.ts";
 import { photoUrl } from "./assets.ts";
-import { type BoardContent, PHOTO_AREA } from "./boardContent.ts";
+import { type BoardContent, licenseOf, PHOTO_AREA } from "./boardContent.ts";
 
 const WIDTH = 1920;
 const HEIGHT = 1080;
@@ -77,10 +77,13 @@ export async function boardImage(ui: Ui, board: BoardContent): Promise<Blob> {
   section(ui.avoid, board.care);
 
   // O crédito é condição da licença: fica no rodapé da imagem, sempre.
-  const credits = `${ui.credits}: ${board.frames.map(({ photo }) => photo.credit.author).join(", ")}. CC BY 2.0.`;
+  const names = board.frames
+    .filter(({ photo }) => photo.credit.author)
+    .map(({ photo }) => `${photo.credit.author} (${licenseOf(photo.credit)})`);
+  const credits = names.length ? `${ui.credits}: ${names.join(", ")}.` : "";
   paint.font = `400 14px ${FACE}`;
   paint.fillStyle = SOFT;
-  const rows = wrap(paint, credits, COLUMN.width);
+  const rows = credits ? wrap(paint, credits, COLUMN.width) : [];
   paint.clearRect(COLUMN.x, HEIGHT - MARGIN - rows.length * 19 - 10, COLUMN.width, rows.length * 19 + 10);
   paint.fillStyle = "#ffffff";
   paint.fillRect(COLUMN.x, HEIGHT - MARGIN - rows.length * 19 - 10, COLUMN.width, rows.length * 19 + 10);

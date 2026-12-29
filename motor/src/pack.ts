@@ -5,6 +5,8 @@ export interface Credit {
   authorUrl: string;
   title: string;
   source: string;
+  /** Vazio nas fotos do acervo, que têm todas a mesma licença. */
+  license?: string;
 }
 
 /** Foto do acervo: as medidas do motor mais o que o site mostra dela. */

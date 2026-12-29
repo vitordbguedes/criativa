@@ -6,7 +6,6 @@ export const pt: Text = {
   code: "Código",
   footer:
     "Projeto autoral de Vitor Guedes. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",
-  by: "Projeto de Vitor Guedes",
   portfolio: "Portfólio",
   copyright: "© 2026 Vitor Guedes. Todos os direitos reservados.",
   problem: {
@@ -111,7 +110,8 @@ export const pt: Text = {
       "As fotos vêm do Open Images, e num estudo de 2017 mais de 32% das que tinham lugar conhecido eram dos Estados Unidos. Isso pesa no que ela mostra para “casa” ou “cidade”.",
       "Não há rosto identificável nem criança no acervo. Quem precisa de retrato vai ser mal atendido.",
       "A regra não pega ironia nem referência a filme, diretor ou campanha.",
-      "A leitura por modelo e a busca em bancos de imagem estão escritas e desligadas. Só rodaram em testes com respostas simuladas, porque exigem servidor e chaves.",
+      "Nas suas fotos e nas do Openverse ela mede luz, contraste, cor e espaço, mas não reconhece a cena. O assunto vem do que alguém escreveu sobre a foto.",
+      "A leitura por modelo e a busca em Unsplash e Pexels estão escritas e desligadas. Só rodaram em testes com respostas simuladas, porque exigem servidor e chaves.",
     ],
   },
   next: {

@@ -14,7 +14,17 @@ import { useLive, useModelReading } from "./live.ts";
 import { Question } from "./Question.tsx";
 import { Reading } from "./Reading.tsx";
 import { Sheet } from "./Sheet.tsx";
-import { type Catalog, compute, type Frame, type Input, settle, type View } from "./view.ts";
+import { Sources } from "./Sources.tsx";
+import {
+  type Catalog,
+  compute,
+  type Frame,
+  type GuestPhoto,
+  type Input,
+  type Source,
+  settle,
+  type View,
+} from "./view.ts";
 
 export interface Initial {
   example: Example;
@@ -82,6 +92,8 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<"sheet" | "board">("sheet");
   const [open, setOpen] = useState<string | null>(null);
+  const [source, setSource] = useState<Source>("house");
+  const [guests, setGuests] = useState<GuestPhoto[]>([]);
   const [showVetoed, setShowVetoed] = useState(false);
 
   useEffect(() => {
@@ -95,10 +107,10 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
   const live = useLive();
   const model = useModelReading(live, input.brief, lang, input.example === null);
   const view = useMemo(
-    () => (catalog ? compute(catalog, input, model) : initial.view),
-    [catalog, input, model, initial.view],
+    () => (catalog ? compute(catalog, input, model, source, guests) : initial.view),
+    [catalog, input, model, source, guests, initial.view],
   );
-  const frames = useSettled(view.frames, input);
+  const frames = useSettled(view.frames, input, source);
   const { direction } = view;
 
   const label = useCallback(
@@ -112,8 +124,11 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
 
   useEffect(() => {
     if (!catalog) return;
+    // Foto que só existe nesta aba não viaja no link.
+    const shareable = input.marks.filter((mark) => catalog.byId.has(mark.id));
     const untouched = input.example === initial.example.id && !input.marks.length && !input.answers.length;
-    const hash = untouched && !Object.keys(input.manual).length ? "" : `#${encodeSession({ lang, ...input })}`;
+    const hash =
+      untouched && !Object.keys(input.manual).length ? "" : `#${encodeSession({ lang, ...input, marks: shareable })}`;
     history.replaceState(null, "", location.pathname + location.search + hash);
   }, [catalog, input, initial.example.id, lang]);
 
@@ -206,15 +221,24 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
 
         {tab === "sheet" ? (
           <>
+            <Sources
+              ui={ui}
+              catalog={catalog}
+              direction={direction}
+              source={source}
+              guests={guests}
+              onSource={setSource}
+              onGuests={setGuests}
+            />
             <Sheet ui={ui} frames={frames} onOpen={setOpen} onMark={mark} reason={reason} />
-            <p className="legend">{ui.legend}</p>
+            {frames.length > 0 && <p className="legend">{ui.legend}</p>}
             {view.question && (
               <Question
                 ui={ui}
                 axis={view.question.axis}
                 low={view.question.low}
                 high={view.question.high}
-                alt={catalog?.alt ?? {}}
+                alt={{ ...catalog?.alt, ...Object.fromEntries(guests.map(({ id, alt }) => [id, alt])) }}
                 onAnswer={(axis, side) => act({ type: "answer", axis, side })}
               />
             )}
@@ -260,14 +284,14 @@ export default function Studio({ lang, ui, notes, examples, initial }: Props) {
 }
 
 /** Mantém no lugar as fotos que continuam na folha quando só as marcas mudaram. */
-function useSettled(frames: Frame[], input: State): Frame[] {
+function useSettled(frames: Frame[], input: State, source: Source): Frame[] {
   const last = useRef<{ key: string; order: string[] }>({ key: "", order: [] });
   return useMemo(() => {
-    const key = `${input.brief}|${input.format}|${JSON.stringify(input.manual)}|${input.answers.length}`;
+    const key = `${source}|${input.brief}|${input.format}|${JSON.stringify(input.manual)}|${input.answers.length}`;
     const ids = frames.map((frame) => frame.photo.id);
     const order = key === last.current.key ? settle(last.current.order, ids) : ids;
     last.current = { key, order };
     const byId = new Map(frames.map((frame) => [frame.photo.id, frame]));
     return order.flatMap((id) => byId.get(id) ?? []);
-  }, [frames, input]);
+  }, [frames, input, source]);
 }

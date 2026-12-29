@@ -78,7 +78,7 @@ export const es: Ui = {
   freeArea: "El área clara es donde cabe el título.",
   noFreeArea: "No hay área libre para el título en este corte.",
   kept: "El corte guarda el {n}% del detalle de la foto.",
-  credit: "Foto de {author}, licencia CC BY 2.0",
+  credit: "Foto de {author}, licencia {license}",
   question: "Una pregunta para afinar",
   questionAxis: {
     light: "¿Más oscura o más clara?",
@@ -117,4 +117,28 @@ export const es: Ui = {
   searching: "Buscando en los bancos",
   banksFailed: "Los bancos no respondieron. Inténtalo de nuevo en unos minutos.",
   banksNote: "Las fotos de los bancos vienen de su propia búsqueda y no tienen nota de crIAtiva.",
+  writeOwn: "Escribir el mío",
+  sources: {
+    legend: "Fotos de",
+    house: "Colección",
+    own: "Mis fotos",
+    net: "Internet",
+    pick: "Elige o suelta fotos aquí",
+    privacy:
+      "Hasta 60 fotos. Se miden en tu dispositivo y no van a ningún servidor. Desaparecen cuando cierras la página.",
+    measuring: "Midiendo las fotos",
+    unread: "Fotos que quedaron fuera: {n}. El navegador no abrió el archivo o se llegó al límite.",
+    describe: "{n} de {all} fotos descritas",
+    describeWhy:
+      "crIAtiva mide luz, contraste, color y espacio, pero no reconoce lo que hay en tu foto. Dilo en pocas palabras y el asunto entra en la nota.",
+    describeHint: "Ej.: correr, calle, noche",
+    describeOne: "Qué aparece en la foto {n}",
+    remove: "Quitar",
+    query: "Buscar en Openverse, mejor en inglés",
+    search: "Buscar",
+    empty: "No se encontró nada. Prueba con una sola palabra.",
+    failed: "Openverse no respondió o se agotó el límite de búsquedas por ahora. Inténtalo más tarde o usa tus fotos.",
+    netNote:
+      "Solo fotos con licencia que permite uso comercial y adaptación. El asunto viene de las etiquetas de quien publicó. Antes de usar una en una pieza, revisa la licencia y los derechos de imagen en la página de la foto.",
+  },
 };

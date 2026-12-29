@@ -1,6 +1,6 @@
 import { FORMAT_RULES, fitFormat } from "./crop.ts";
+import type { Strengths } from "./guests.ts";
 import { AXES, type Axis, type Direction, type Photo } from "./types.ts";
-import type { WordIndex } from "./words.ts";
 
 /**
  * Aderência de uma foto ao briefing, de 0 a 100. É uma média ponderada de até
@@ -53,7 +53,7 @@ export function account(
   photo: Photo,
   position: number,
   direction: Direction,
-  words: WordIndex,
+  words: Strengths,
   taste: Taste = { liked: [], disliked: [] },
 ): Account {
   const found = direction.subjects
@@ -61,14 +61,14 @@ export function account(
     .sort((a, b) => b.weight * b.strength - a.weight * a.strength);
   const axes = AXES.flatMap((axis) => {
     const target = direction.targets[axis];
-    if (!target || target.weight <= 0) return [];
+    if (!target || target.weight <= 0 || photo.unknown?.includes(axis)) return [];
     const has = photo.axes[axis];
     const closeness = Math.max(0, 1 - Math.abs(has - target.value) / TOLERANCE);
     return [{ axis, asked: target.value, has, weight: target.weight, closeness }];
   });
 
   const values: Partial<Record<PartName, number>> = {};
-  if (found.length) values.subject = subjectValue(found);
+  if (found.length && !photo.unlabelled) values.subject = subjectValue(found);
   if (axes.length) values.mood = average(axes.map((a) => [a.closeness, a.weight]));
   if (direction.format) values.format = fitFormat(photo, FORMAT_RULES[direction.format]).fit;
   const seen = taste.liked.length + taste.disliked.length;

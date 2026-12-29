@@ -204,7 +204,8 @@ mark.out {
 }
 
 .top .author {
-  padding: 0 16px 0 11px;
+  justify-content: center;
+  width: 40px;
 }
 
 .top .name {
@@ -319,18 +320,6 @@ mark.out {
   line-height: 1.45;
   color: #dedbd4;
   text-wrap: pretty;
-}
-
-.project-of {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.project-of:hover {
-  text-decoration: underline 1px;
 }
 
 @media (max-width: 720px) {

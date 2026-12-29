@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Notes } from "../data/notes.ts";
 import type { Ui } from "../i18n/ui.ts";
 import { photoUrl } from "./assets.ts";
+import { creditLine } from "./boardContent.ts";
 import { Circle, CircleIcon, CrossIcon } from "./Pencil.tsx";
 import type { Frame } from "./view.ts";
 
@@ -165,11 +166,13 @@ export function Detail(props: Props) {
             {ui.kept.replace("{n}", String(Math.round(crop.kept * 100)))} {crop.free ? ui.freeArea : ui.noFreeArea}
           </p>
         )}
-        <p className="small credit">
-          <a href={photo.credit.source} rel="noreferrer" target="_blank">
-            {ui.credit.replace("{author}", photo.credit.author)}
-          </a>
-        </p>
+        {photo.credit.author && (
+          <p className="small credit">
+            <a href={photo.credit.source || undefined} rel="noreferrer" target="_blank">
+              {creditLine(ui, photo.credit)}
+            </a>
+          </p>
+        )}
       </div>
     </dialog>
   );

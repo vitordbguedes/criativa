@@ -6,7 +6,6 @@ export const en: Text = {
   code: "Code",
   footer:
     "Personal project by Vitor Guedes. Built with AI agents; the business rules, the product decisions and the validation are mine.",
-  by: "A project by Vitor Guedes",
   portfolio: "Portfolio",
   copyright: "© 2026 Vitor Guedes. All rights reserved.",
   problem: {
@@ -114,7 +113,8 @@ export const en: Text = {
       "The photos come from Open Images, and in a 2017 study more than 32% of those with a known location were from the United States. That weighs on what it shows for “home” or “city”.",
       "There are no identifiable faces and no children in the collection. Anyone who needs a portrait will be poorly served.",
       "The rules do not catch irony or references to a film, a director or a campaign.",
-      "Reading by a model and searching image banks are written and switched off. They have only run in tests with simulated answers, because they need a server and keys.",
+      "In your photos and those from Openverse it measures light, contrast, colour and space, but does not recognise the scene. The subject comes from what someone wrote about the photo.",
+      "Reading by a model and searching Unsplash and Pexels are written and switched off. They have only run in tests with simulated answers, because they need a server and keys.",
     ],
   },
   next: {

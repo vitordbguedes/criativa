@@ -87,6 +87,29 @@ export interface Ui {
   searching: string;
   banksFailed: string;
   banksNote: string;
+  writeOwn: string;
+  sources: {
+    legend: string;
+    house: string;
+    own: string;
+    net: string;
+    pick: string;
+    privacy: string;
+    measuring: string;
+    /** {n} fotos não abriram. */
+    unread: string;
+    /** {n} de {all} fotos têm descrição. */
+    describe: string;
+    describeWhy: string;
+    describeHint: string;
+    describeOne: string;
+    remove: string;
+    query: string;
+    search: string;
+    empty: string;
+    failed: string;
+    netNote: string;
+  };
 }
 
 export const LANG_NAMES: Record<Lang, string> = {

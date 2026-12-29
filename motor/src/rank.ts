@@ -1,6 +1,6 @@
+import type { Strengths } from "./guests.ts";
 import { type Account, account, dot, type Taste } from "./score.ts";
 import type { Direction, Photo } from "./types.ts";
-import type { WordIndex } from "./words.ts";
 
 export interface Ranked {
   photo: Photo;
@@ -33,11 +33,12 @@ export const RELEVANCE = 0.9;
  * O que o briefing manda evitar elimina a foto. Se fosse desconto, uma foto de
  * hospital com luz perfeita ainda entraria na folha.
  */
-export function vetoOf(photo: Photo, position: number, direction: Direction, words: WordIndex): Vetoed | null {
-  if (direction.noPeople && photo.axes.people > PEOPLE_LIMIT) return { photo, because: null };
+export function vetoOf(photo: Photo, position: number, direction: Direction, words: Strengths): Vetoed | null {
+  if (direction.noPeople && !photo.unknown?.includes("people") && photo.axes.people > PEOPLE_LIMIT)
+    return { photo, because: null };
   let worst: { word: string; strength: number } | null = null;
   for (const { word } of direction.avoid) {
-    const strength = words.strength(word, position);
+    const strength = words.refusal?.(word, position) ?? words.strength(word, position);
     if (strength >= VETO && strength > (worst?.strength ?? 0)) worst = { word, strength };
   }
   return worst ? { photo, because: worst.word } : null;
@@ -48,13 +49,18 @@ export interface RankOptions {
   taste?: Taste;
   /** Fotos recusadas nesta sessão: ficam fora da folha. */
   out?: ReadonlySet<string>;
+  /** Quais fotos concorrem. Sem isto, todas. */
+  only?: (photo: Photo) => boolean;
 }
 
-export function rank(photos: Photo[], direction: Direction, words: WordIndex, options: RankOptions): Sheet {
-  const { size, taste, out } = options;
+export function rank(photos: Photo[], direction: Direction, words: Strengths, options: RankOptions): Sheet {
+  const { size, taste, out, only } = options;
   const vetoed: Vetoed[] = [];
   const pool: Ranked[] = [];
+  let all = 0;
   photos.forEach((photo, position) => {
+    if (only && !only(photo)) return;
+    all++;
     const veto = vetoOf(photo, position, direction, words);
     if (veto) vetoed.push(veto);
     else pool.push({ photo, position, account: account(photo, position, direction, words, taste) });
@@ -66,7 +72,7 @@ export function rank(photos: Photo[], direction: Direction, words: WordIndex, op
     ),
     vetoed,
     counts: {
-      all: photos.length,
+      all,
       allowed: pool.length,
       onSubject: pool.filter((item) => item.account.words.length > 0).length,
     },

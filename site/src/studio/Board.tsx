@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type { Notes } from "../data/notes.ts";
 import type { Ui } from "../i18n/ui.ts";
 import { photoUrl } from "./assets.ts";
-import { boardContent, boardText, PHOTO_AREA } from "./boardContent.ts";
+import { boardContent, boardText, licenseOf, PHOTO_AREA } from "./boardContent.ts";
 import { boardImage } from "./boardImage.ts";
 import type { Frame } from "./view.ts";
 
@@ -21,6 +21,8 @@ export function Board({ ui, lang, notes, frames, direction, label, onOpen }: Pro
   const board = useMemo(() => boardContent(ui, notes, frames, direction, label), [ui, notes, frames, direction, label]);
   const [done, setDone] = useState<"text" | "link" | "busy" | null>(null);
   const own = board.frames.filter((frame) => frame.choice === "yes").length;
+
+  const credited = board.frames.filter(({ photo }) => photo.credit.author);
 
   async function copy(kind: "text" | "link") {
     await navigator.clipboard.writeText(kind === "text" ? boardText(ui, lang, board) : location.href);
@@ -123,20 +125,22 @@ export function Board({ ui, lang, notes, frames, direction, label, onOpen }: Pro
               </ul>
             </section>
           )}
-          <section className="small">
-            <h3>{ui.credits}</h3>
-            <p>
-              {board.frames.map(({ photo }, i) => (
-                <span key={photo.id}>
-                  {i > 0 && ", "}
-                  <a href={photo.credit.source} target="_blank" rel="noreferrer">
-                    {photo.credit.author}
-                  </a>
-                </span>
-              ))}
-              . CC BY 2.0.
-            </p>
-          </section>
+          {credited.length > 0 && (
+            <section className="small">
+              <h3>{ui.credits}</h3>
+              <p>
+                {credited.map(({ photo }, i) => (
+                  <span key={photo.id}>
+                    {i > 0 && ", "}
+                    <a href={photo.credit.source || undefined} target="_blank" rel="noreferrer">
+                      {photo.credit.author}
+                    </a>{" "}
+                    ({licenseOf(photo.credit)})
+                  </span>
+                ))}
+              </p>
+            </section>
+          )}
         </div>
       </div>
       <div className="deliver">

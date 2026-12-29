@@ -7,6 +7,8 @@ import {
   type Direction,
   type Evidence,
   type Format,
+  type Guest,
+  GuestWords,
   type Lang,
   learn,
   type Mark,
@@ -34,6 +36,16 @@ export interface Catalog {
   words: WordIndex;
   /** Descrição de cada foto no idioma da página. */
   alt: Record<string, string>;
+}
+
+/** De onde vêm as fotos que concorrem na folha. */
+export type Source = "house" | "own" | "net";
+
+/** Foto que a pessoa trouxe ou buscou nesta visita. */
+export interface GuestPhoto extends Guest {
+  source: Exclude<Source, "house">;
+  photo: CatalogPhoto;
+  alt: string;
 }
 
 /** O que a pessoa fez. É tudo o que precisa ser guardado para refazer a folha. */
@@ -68,8 +80,19 @@ export interface View {
   missing: string[];
 }
 
-export function compute(catalog: Catalog, input: Input, model: ModelReading | null = null): View {
-  const { photos, byId, words, alt } = catalog;
+export function compute(
+  catalog: Catalog,
+  input: Input,
+  model: ModelReading | null = null,
+  source: Source = "house",
+  guests: GuestPhoto[] = [],
+): View {
+  const { words } = catalog;
+  const photos = [...catalog.photos, ...guests.map(({ photo }) => photo)];
+  const byId = new Map([...catalog.byId, ...guests.map(({ id, photo }) => [id, photo] as const)]);
+  const alt: Record<string, string> = { ...catalog.alt, ...Object.fromEntries(guests.map((g) => [g.id, g.alt])) };
+  const from = new Map(guests.map((guest) => [guest.id, guest.source]));
+  const strengths = new GuestWords(words, catalog.photos.length, guests);
   const byRules = readBrief(input.brief, catalog.lang, words);
   const reading = model ? mergeReading(input.brief, model, byRules, words) : byRules;
   const asked: Direction = { ...reading.direction, format: input.format ?? reading.direction.format };
@@ -78,12 +101,16 @@ export function compute(catalog: Catalog, input: Input, model: ModelReading | nu
   const yes = new Set(input.marks.filter((mark) => mark.kind === "yes").map((mark) => mark.id));
 
   // Folga na lista para a pergunta olhar além do que está na folha.
-  const sheet = rank(photos, direction, words, { size: SHEET_SIZE * 2, taste, out });
+  // O que a pessoa já aprovou continua na folha quando ela troca de fonte.
+  const only = ({ id }: { id: string }) => (from.get(id) ?? "house") === source || yes.has(id);
+  const sheet = rank(photos, direction, strengths, { size: SHEET_SIZE * 2, taste, out, only });
   const chosen = sheet.picks.filter((pick) => yes.has(pick.photo.id));
   const others = sheet.picks.filter((pick) => !yes.has(pick.photo.id));
   const floor = WORTH_SHOWING * Math.max(0, ...sheet.picks.map((pick) => pick.account.score));
   const picks = [...chosen, ...others]
-    .filter((pick, at) => at < Math.max(SMALLEST_SHEET, chosen.length) || pick.account.score >= floor)
+    .filter(
+      (pick, at) => source === "own" || at < Math.max(SMALLEST_SHEET, chosen.length) || pick.account.score >= floor,
+    )
     .slice(0, SHEET_SIZE)
     .sort((a, b) => b.account.score - a.account.score);
   const suggested = new Set(others.slice(0, Math.max(0, BOARD_SIZE - chosen.length)).map((pick) => pick.photo.id));
@@ -109,7 +136,9 @@ export function compute(catalog: Catalog, input: Input, model: ModelReading | nu
       low: strip(byId.get(question.low.id) as CatalogPhoto),
       high: strip(byId.get(question.high.id) as CatalogPhoto),
     },
-    missing: asked.subjects.filter(({ word }) => words.best(word) < COVERED).map(({ word }) => word),
+    missing: (source === "house" ? asked.subjects : [])
+      .filter(({ word }) => words.best(word) < COVERED)
+      .map(({ word }) => word),
   };
 }
 

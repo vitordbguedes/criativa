@@ -1,5 +1,13 @@
 # Histórico
 
+## 1.1.0, 29/12/2026
+
+- Fotos de quem usa: até 60, medidas no aparelho, com descrição que entra na nota.
+- Busca no Openverse, com a consulta já traduzida para o inglês a partir do briefing.
+- Crédito e licença de cada foto na prancha.
+- Botão para começar um briefing do zero.
+- Novo símbolo de autoria. O nome completo fica só no rodapé.
+
 ## 1.0.0, 29/12/2026
 
 - Ferramenta completa no navegador, em cinco idiomas, com 417 fotos.

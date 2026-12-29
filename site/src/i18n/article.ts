@@ -10,7 +10,6 @@ export interface Text {
   languages: string;
   code: string;
   footer: string;
-  by: string;
   portfolio: string;
   copyright: string;
   problem: {

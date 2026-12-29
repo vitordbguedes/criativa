@@ -45,6 +45,15 @@ export function boardContent(
   };
 }
 
+/** As fotos do acervo têm todas a mesma licença. As de fora dizem a sua. */
+export function creditLine(ui: Ui, credit: Frame["photo"]["credit"]): string {
+  return ui.credit.replace("{author}", credit.author).replace("{license}", licenseOf(credit));
+}
+
+export function licenseOf(credit: Frame["photo"]["credit"]): string {
+  return credit.license ?? "CC BY 2.0";
+}
+
 /** O que se repete em mais fotos vem primeiro: é o que elas têm em comum. */
 function common(codes: string[][]): string[] {
   const counts = new Map<string, number>();
@@ -71,8 +80,8 @@ export function boardText(ui: Ui, lang: Lang, board: BoardContent): string {
     block(ui.avoid, board.care),
     block(
       ui.credits,
-      board.frames.map(
-        ({ photo, alt }) => `${alt} ${ui.credit.replace("{author}", photo.credit.author)}. ${photo.credit.source}`,
+      board.frames.flatMap(({ photo, alt }) =>
+        photo.credit.author ? [`${alt} ${creditLine(ui, photo.credit)}. ${photo.credit.source}`] : [],
       ),
     ),
   ]

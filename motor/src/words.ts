@@ -121,6 +121,10 @@ export class WordIndex implements Vocabulary {
     return null;
   }
 
+  keys(): string[] {
+    return Object.keys(this.file.words);
+  }
+
   spelling(key: string): string {
     return this.file.spelling[key] ?? key;
   }
