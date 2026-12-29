@@ -12,7 +12,7 @@
   },
   "site": "p/criativa/",
   "repo": "https://github.com/vitordbguedes/criativa",
-  "repo_publico": false,
+  "repo_publico": true,
   "dados": "ficticios",
   "numeros": [
     {
