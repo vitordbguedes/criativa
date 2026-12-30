@@ -25,7 +25,14 @@ export function Board({ ui, lang, notes, frames, direction, label, onOpen }: Pro
   const credited = board.frames.filter(({ photo }) => photo.credit.author);
 
   async function copy(kind: "text" | "link") {
-    await navigator.clipboard.writeText(kind === "text" ? boardText(ui, lang, board) : location.href);
+    const text = kind === "text" ? boardText(ui, lang, board) : location.href;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Navegador dentro de outro aplicativo às vezes proíbe copiar: o menu de compartilhar resolve.
+      await navigator.share?.({ text }).catch(() => {});
+      return;
+    }
     setDone(kind);
     setTimeout(() => setDone(null), 1800);
   }
@@ -33,7 +40,9 @@ export function Board({ ui, lang, notes, frames, direction, label, onOpen }: Pro
   async function download() {
     setDone("busy");
     try {
-      const url = URL.createObjectURL(await boardImage(ui, board));
+      const image = await boardImage(ui, board);
+      if (await saveOnApple(image)) return;
+      const url = URL.createObjectURL(image);
       const link = Object.assign(document.createElement("a"), { href: url, download: "criativa-prancha.png" });
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
@@ -161,6 +170,22 @@ export function Board({ ui, lang, notes, frames, direction, label, onOpen }: Pro
     </div>
   );
 }
+
+/** No iPhone e no iPad a imagem vai para Fotos pelo menu do sistema. Nos outros, ela baixa. */
+async function saveOnApple(image: Blob): Promise<boolean> {
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && hasTouch());
+  const files = [new File([image], "criativa-prancha.png", { type: "image/png" })];
+  if (!apple || !navigator.canShare?.({ files })) return false;
+  try {
+    await navigator.share({ files });
+    return true;
+  } catch (error) {
+    // Fechar o menu sem escolher não é erro.
+    return error instanceof DOMException && error.name === "AbortError";
+  }
+}
+
+const hasTouch = () => navigator.maxTouchPoints > 1;
 
 function fill(text: string, yes: number, more: number): string {
   return text.replace("{yes}", String(yes)).replace("{more}", String(more));

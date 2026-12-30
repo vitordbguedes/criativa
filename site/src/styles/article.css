@@ -62,7 +62,7 @@
   margin-top: clamp(32px, 4vw, 56px);
 }
 
-.ask {
+.problem .ask {
   font-size: 20px;
   font-weight: 600;
 }
@@ -326,8 +326,10 @@
   text-decoration-color: #ffffff50;
 }
 
-.links a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 @media (max-width: 860px) {
@@ -359,6 +361,13 @@
   .meter {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+/* Celular deitado: as quatro fotos cabem lado a lado. */
+@media (min-width: 560px) and (max-width: 860px) {
+  .same ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

@@ -21,9 +21,13 @@ interface Props {
   onMark(kind: "yes" | "no" | null): void;
 }
 
+/** Distância, em px, para o dedo trocar de foto em vez de só tocar nela. */
+const SWIPE = 48;
+
 export function Detail(props: Props) {
   const { ui, notes, frame, number, total, reason, label, onClose, onStep, onMark } = props;
   const dialog = useRef<HTMLDialogElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const [cut, setCut] = useState<Format | null>(props.format);
   const { photo, account, alt, choice } = frame;
   const crop = cut ? fitFormat(photo, FORMAT_RULES[cut]) : null;
@@ -46,7 +50,21 @@ export function Detail(props: Props) {
         else if (event.key.toLowerCase() === "x") onMark("no");
       }}
     >
-      <div className="stage">
+      <div
+        className="stage"
+        onTouchStart={({ touches }) => {
+          const finger = touches.length === 1 ? touches[0] : undefined;
+          touch.current = finger ? { x: finger.clientX, y: finger.clientY } : null;
+        }}
+        onTouchEnd={({ changedTouches }) => {
+          const from = touch.current;
+          const to = changedTouches[0];
+          touch.current = null;
+          if (!from || !to) return;
+          const [dx, dy] = [to.clientX - from.x, to.clientY - from.y];
+          if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) onStep(dx < 0 ? 1 : -1);
+        }}
+      >
         <figure
           style={
             {

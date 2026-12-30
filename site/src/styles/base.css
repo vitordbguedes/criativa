@@ -97,8 +97,10 @@ a {
   text-underline-offset: 0.18em;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 button,
@@ -142,8 +144,10 @@ mark.out {
   text-underline-offset: 0.2em;
 }
 
-.link:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .small {
@@ -247,14 +251,18 @@ mark.out {
     color 0.25s;
 }
 
-.top .author:hover,
-.top .code:hover {
-  background: #ffffff26;
+@media (hover: hover) {
+  .top .author:hover,
+  .top .code:hover {
+    background: #ffffff26;
+  }
 }
 
-.top nav a:not([aria-current]):hover {
-  background: #ffffff1c;
-  color: var(--ink);
+@media (hover: hover) {
+  .top nav a:not([aria-current]):hover {
+    background: #ffffff1c;
+    color: var(--ink);
+  }
 }
 
 /* Abertura: título grande sobre a luz que vaza no filme. */

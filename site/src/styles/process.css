@@ -111,7 +111,7 @@
   opacity: 1;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait) {
   .step {
     justify-content: flex-end;
     max-width: none;
@@ -141,6 +141,49 @@
     position: absolute;
     inset: 42% 0 0;
     background: linear-gradient(transparent, #0b0c0ef0 38%);
+  }
+}
+
+/* Celular deitado: texto à esquerda e cena à direita, como no computador, em corpo menor. */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .step {
+    max-width: 41vw;
+  }
+
+  .step h2,
+  .step h3 {
+    font-size: 30px;
+  }
+
+  .step .count {
+    margin-bottom: 4px;
+  }
+
+  .step p {
+    margin-top: 8px;
+    font-size: 15.5px;
+    line-height: 1.4;
+  }
+
+  .step .reading {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 14px;
+  }
+}
+
+/* Os menores, deitados: o texto usa a altura toda e as palavras dos eixos saem da frente dele. */
+@media (max-width: 640px) and (max-height: 500px) and (orientation: landscape) {
+  .step p {
+    font-size: 14px;
+  }
+
+  .step .reading {
+    font-size: 13px;
+  }
+
+  .scene .tag {
+    display: none;
   }
 }
 

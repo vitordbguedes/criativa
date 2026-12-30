@@ -188,6 +188,7 @@ function Net({
         <input
           id="busca"
           type="search"
+          enterKeyHint="search"
           value={query}
           maxLength={120}
           onChange={(event) => {

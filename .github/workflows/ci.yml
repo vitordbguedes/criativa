@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, "teste/**"]
   pull_request:
 
 permissions:
@@ -23,5 +23,5 @@ jobs:
       - run: npm test
       - run: node avaliacao/medir.ts
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run e2e

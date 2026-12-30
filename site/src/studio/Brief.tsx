@@ -78,6 +78,13 @@ export function Brief({ ui, brief, evidence, format, examples, example, onBrief,
             ))}
           </select>
         </label>
+        <button
+          type="button"
+          className="jump"
+          onClick={() => document.querySelector(".table")?.scrollIntoView({ block: "start" })}
+        >
+          {ui.sheet} <span aria-hidden="true">↓</span>
+        </button>
       </div>
     </div>
   );

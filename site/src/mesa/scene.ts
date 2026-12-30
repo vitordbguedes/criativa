@@ -248,7 +248,8 @@ export async function play(host: HTMLElement, plan: Plan, ends: string[][]): Pro
   function resize() {
     const { width, height } = host.getBoundingClientRect();
     if (!width || !height) return;
-    if (narrow !== innerWidth < NARROW) {
+    // Deitado, o celular tem lugar para texto e cena lado a lado, como o computador.
+    if (narrow !== (innerWidth <= NARROW && height > width)) {
       narrow = !narrow;
       spots = layouts(plan, narrow);
     }
@@ -256,8 +257,8 @@ export async function play(host: HTMLElement, plan: Plan, ends: string[][]): Pro
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // No computador o texto ocupa a esquerda, então a cena sai do meio. No celular ela sobe.
-    if (narrow) camera.setViewOffset(width, height, 0, height * 0.17, width, height);
-    else camera.setViewOffset(width, height, -width * 0.185, 0, width, height);
+    if (narrow) camera.setViewOffset(width, height, 0, height * 0.21, width, height);
+    else camera.setViewOffset(width, height, -width * (height < 500 ? 0.235 : 0.185), 0, width, height);
     camera.updateProjectionMatrix();
     (back.uniforms.aspect as { value: number }).value = width / height;
     draw(performance.now());
@@ -317,7 +318,10 @@ export async function play(host: HTMLElement, plan: Plan, ends: string[][]): Pro
       element.style.opacity = String(shown);
       if (!shown) continue;
       place.copy(at).applyMatrix4(cards.matrixWorld).project(camera);
-      element.style.transform = `translate(-50%, -50%) translate(${((place.x + 1) / 2) * clientWidth}px, ${((1 - place.y) / 2) * clientHeight}px)`;
+      // A palavra nunca sai pela borda da tela.
+      const half = element.offsetWidth / 2 + 6;
+      const x = Math.min(clientWidth - half, Math.max(half, ((place.x + 1) / 2) * clientWidth));
+      element.style.transform = `translate(-50%, -50%) translate(${x}px, ${((1 - place.y) / 2) * clientHeight}px)`;
     }
   }
 
