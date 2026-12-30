@@ -49,6 +49,22 @@ test("digitar um briefing refaz a leitura e a folha", async ({ page }) => {
   await expect(page.locator(".terms mark.out").first()).toBeVisible();
 });
 
+test("o que a pessoa escreve antes de a ferramenta ligar não se perde", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/Studio\..*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("", { waitUntil: "commit" });
+  await page.getByLabel("Briefing", { exact: true }).fill("Hotel na montanha com neve.");
+  release();
+  await expect(page.locator(".terms")).toContainText("neve");
+  await expect(page.getByLabel("Briefing", { exact: true })).toHaveValue("Hotel na montanha com neve.");
+});
+
 test("marcar muda a folha, e o link guarda a sessão", async ({ page, context }) => {
   const loaded = ready(page);
   await page.goto("");

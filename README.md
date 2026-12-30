@@ -47,7 +47,7 @@ npm ci
 npm run dev                 # site em http://localhost:4321/criativa/
 npm test                    # testes automáticos
 npm run build               # gera site/dist
-npm run e2e                 # navegador, no computador e no celular (depois do build)
+npm run e2e                 # computador e celular; no CI, também Safari e Firefox (depois do build)
 node avaliacao/medir.ts     # falha se os números piorarem
 ```
 

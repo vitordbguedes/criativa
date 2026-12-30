@@ -1,5 +1,5 @@
 import { type Evidence, FORMATS, type Format, MAX_BRIEF } from "@criativa/motor";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Example } from "../data/examples.ts";
 import type { Ui } from "../i18n/ui.ts";
 import { segments } from "./view.ts";
@@ -18,6 +18,12 @@ interface Props {
 
 export function Brief({ ui, brief, evidence, format, examples, example, onBrief, onFormat, onExample }: Props) {
   const field = useRef<HTMLTextAreaElement>(null);
+  // Em rede lenta a pessoa escreve antes de a ferramenta ligar. Sem isto, o React devolveria o exemplo.
+  const [early] = useState(() => (typeof document === "undefined" ? null : earlyText()));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só vale para o que já estava no campo ao ligar.
+  useEffect(() => {
+    if (early !== null && early !== brief) onBrief(early);
+  }, []);
   return (
     <div className="brief">
       <label className="field" htmlFor="briefing">
@@ -89,3 +95,5 @@ export function Brief({ ui, brief, evidence, format, examples, example, onBrief,
     </div>
   );
 }
+
+const earlyText = () => document.querySelector<HTMLTextAreaElement>("#briefing")?.value ?? null;
